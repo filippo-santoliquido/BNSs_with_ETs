@@ -43,10 +43,13 @@ injection_parameters = dict(
 injection_parameters['mass_ratio'] = bilby.gw.conversion.component_masses_to_mass_ratio(injection_parameters['mass_1_source'], injection_parameters['mass_2_source'])
 
 z = bilby.gw.conversion.luminosity_distance_to_redshift(injection_parameters['luminosity_distance'], cosmology=cosmology)
-logger.info(f"Source injected at redshift = {z:.2f}")
+logger.info(f"Source injected at redshift = {z:.3f}")
 
 injection_parameters['mass_1'] = injection_parameters['mass_1_source'] * (1+z)
 injection_parameters['mass_2'] = injection_parameters['mass_2_source'] * (1+z)
+injection_parameters['total_mass'] = injection_parameters['mass_1'] + injection_parameters['mass_2']
+f_isco = 4_700 / injection_parameters['total_mass']
+logger.info(f"f_{{ISCO}} = {f_isco:.1f} Hz")
 
 injection_parameters['chirp_mass'] = bilby.gw.conversion.component_masses_to_chirp_mass(injection_parameters['mass_1'], injection_parameters['mass_2'])
 
@@ -67,7 +70,7 @@ duration = bilby.gw.detector.get_safe_signal_duration(mass_1 = injection_paramet
                                                       flow=minimum_frequency)
 logger.info(f"Source duration = {duration} s")
 
-for key in ['mass_1', 'mass_1_source', 'mass_2', 'mass_2_source']:
+for key in ['total_mass', 'mass_1', 'mass_1_source', 'mass_2', 'mass_2_source']:
     injection_parameters.pop(key, None)
 
 start_time = injection_parameters["geocent_time"] + 2 - duration
@@ -122,7 +125,6 @@ for ifo in ifos:
 
     snr = ifo.optimal_snr_squared(signal=ifo.frequency_domain_strain)
     snr = np.sqrt(snr.real)
-    log_likelihood_ratio_at_injected_value = 0.5 * snr ** 2
     logger.info(f"Injected optimal SNR in {ifo.name} is {snr:.1f}.")
     network_snr += snr**2
 

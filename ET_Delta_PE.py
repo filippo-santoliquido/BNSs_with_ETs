@@ -14,7 +14,7 @@ import pickle
 bilby.core.utils.random.seed(42)
 
 # Specify the output directory and the name of the simulation.
-outdir = "ET_Delta"
+outdir = "ET_Delta_fmin_6Hz"
 label = "BNS"
 bilby.core.utils.setup_logger(outdir=outdir, label=label)
 
@@ -51,7 +51,7 @@ injection_parameters['mass_2'] = injection_parameters['mass_2_source'] * (1+z)
 injection_parameters['chirp_mass'] = bilby.gw.conversion.component_masses_to_chirp_mass(injection_parameters['mass_1'], injection_parameters['mass_2'])
 
  
-minimum_frequency = 10
+minimum_frequency = 6
 maximum_frequency = 4096
 sampling_frequency = maximum_frequency * 2
 reference_frequency = 20
@@ -213,8 +213,3 @@ result.plot_corner(priors=priors)
 
 # Make a sky map
 result.plot_skymap(maxpts=2_000, jobs=5)
-
-# Make a plot of the data and waveform
-result.plot_interferometer_waveform_posterior(interferometer=ifos[0], save=True, n_samples = 2_000)
-
-

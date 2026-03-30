@@ -159,6 +159,9 @@ for ifo in ifos:
 
 logger.info(f"Network optimal SNR is {np.sqrt(network_snr):.1f}.")
 
+logger.info(f"Saving data")
+ifos.save_data(outdir)
+
 # construct priors
 priors = bilby.gw.prior.BBHPriorDict(aligned_spin=True)
 for key in ["mass_1", "mass_2"]: #, "lambda_1", "lambda_2"]:
@@ -234,9 +237,6 @@ result = bilby.run_sampler(
 ### Make some plots
 # Make a corner plot.
 result.plot_corner(priors=priors)
-
-# Make a plot of the data and waveform
-result.plot_interferometer_waveform_posterior(interferometer=ifos[0], save=True, n_samples = 2_000)
 
 # Make a sky map
 result.plot_skymap(maxpts=2_000, jobs=5)

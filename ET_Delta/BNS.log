@@ -824,3 +824,49 @@ ln_bayes_factor: 248.479 +/-  0.149
   parameter_conversion: bilby.gw.conversion.convert_to_lal_binary_black_hole_parameters
 09:07 INFO    : Injection parameters = {'ra': 3.44616, 'dec': -0.408084, 'theta_jn': 2.5596915857494036, 'psi': 1.57, 'phase': 1.57, 'geocent_time': 1187008882.4, 'luminosity_distance': 1000, 'chi_1': 0.0029, 'chi_2': 0.0014, 'mass_ratio': 0.8648648648648649, 'chirp_mass': 1.4344739953079455, 'total_mass': 3.305982627258497, 'mass_1': 1.7727732928777447, 'mass_2': 1.5332093343807522, 'a_1': 0.0029, 'cos_tilt_1': 1.0, 'a_2': 0.0014, 'cos_tilt_2': 1.0, 'phi_jl': 0.0, 'phi_12': 0.0, 'tilt_1': 0.0, 'tilt_2': 0.0}
 09:08 INFO    : Injected optimal SNR in ET-delta1 is 13.0.
+09:08 INFO    : Injected optimal SNR in ET-delta2 is 16.3.
+09:09 INFO    : Injected optimal SNR in ET-delta3 is 11.1.
+09:09 INFO    : Network optimal SNR is 23.6.
+09:09 INFO    : Saving data
+09:10 INFO    : Using aligned spin prior
+09:10 INFO    : No prior given, using default BBH priors in /data03/santoliquido/BNSs_with_ETs/bilby-x-g/bilby/gw/prior_files/aligned_spins_bbh.prior.
+09:10 INFO    : Running for label 'BNS', output will be saved to 'ET_Delta'
+09:10 WARNING : Parameter fiducial has no default prior and is set to 0, this will not be sampled and may cause an error.
+09:10 INFO    : Using lal version 7.6.0
+09:10 INFO    : Using lal git version Branch: None;Tag: lal-v7.6.0;Id: 43d3b7d8137d11b0dd40905636c9f1628d5cbde2;;Builder: Adam Mercer <adam.mercer@ligo.org>;Repository status: CLEAN: All modifications committed
+09:10 INFO    : Using lalsimulation version 6.0.0
+09:10 INFO    : Using lalsimulation git version Branch: None;Tag: lalsimulation-v6.0.0;Id: 5fd08c4d441c0684ae5ab3bffaad442240e30461;;Builder: Adam Mercer <adam.mercer@ligo.org>;Repository status: CLEAN: All modifications committed
+09:10 INFO    : Analysis priors:
+09:10 INFO    : mass_ratio=Uniform(minimum=0.5, maximum=1, name='mass_ratio', latex_label='$q$', unit=None, boundary=None)
+09:10 INFO    : chirp_mass=Uniform(minimum=1.4334739953079456, maximum=1.4354739953079454, name='chirp_mass', latex_label='$\\mathcal{M}$', unit='M$_\\odot$', boundary=None)
+09:10 INFO    : luminosity_distance=bilby.gw.prior.UniformSourceFrame(minimum=50.0, maximum=3000.0, cosmology='Planck18', name='luminosity_distance', latex_label='$D_\\mathrm{L}$', unit='Mpc', boundary=None)
+09:10 INFO    : dec=Cosine(minimum=-1.5707963267948966, maximum=1.5707963267948966, name='dec', latex_label='$\\mathrm{DEC}$', unit=None, boundary=None)
+09:10 INFO    : ra=Uniform(minimum=0, maximum=6.283185307179586, name='ra', latex_label='$\\mathrm{RA}$', unit=None, boundary='periodic')
+09:10 INFO    : theta_jn=Sine(minimum=0, maximum=3.141592653589793, name='theta_jn', latex_label='$\\theta_{JN}$', unit=None, boundary=None)
+09:10 INFO    : psi=Uniform(minimum=0, maximum=3.141592653589793, name='psi', latex_label='$\\psi$', unit=None, boundary='periodic')
+09:10 INFO    : phase=Uniform(minimum=0, maximum=6.283185307179586, name='phase', latex_label='$\\phi$', unit=None, boundary='periodic')
+09:10 INFO    : geocent_time=Uniform(minimum=1187008882.3000002, maximum=1187008882.5, name='geocent_time', latex_label='$t_{\\mathrm{geocent}}$', unit='$s$', boundary=None)
+09:10 INFO    : chi_1=0.0029
+09:10 INFO    : chi_2=0.0014
+09:10 INFO    : Analysis likelihood class: <class 'bilby.gw.likelihood.relative.RelativeBinningGravitationalWaveTransientNextGenerationModebyMode'>
+09:10 INFO    : Analysis likelihood noise evidence: -277.514200967708
+09:10 INFO    : Single likelihood evaluation took 1.225e-02 s
+09:10 WARNING : Using cached result
+09:10 INFO    : Summary of results:
+nsamples: 4654
+ln_noise_evidence: -277.514
+ln_evidence: -29.035 +/-  0.149
+ln_bayes_factor: 248.479 +/-  0.149
+
+09:10 INFO    : Reading samples for skymap
+09:10 INFO    : Taking random subsample of chain
+09:10 INFO    : Initialising skymap class
+09:10 INFO    : Pickling skymap to /data03/santoliquido/BNSs_with_ETs/ET_Delta/BNS_skypost.obj
+09:10 INFO    : Making skymap
+09:10 INFO    : Saving skymap fits-file to /data03/santoliquido/BNSs_with_ETs/ET_Delta/BNS_skymap.fits
+09:10 INFO    : Generating 2D projected skymap to /data03/santoliquido/BNSs_with_ETs/ET_Delta/BNS_skymap.png
+09:10 INFO    : Generating waveform figure for ET-delta1
+09:10 INFO    : Waveform generator initiated with
+  frequency_domain_source_model: bilby.gw.source.lal_binary_black_hole_relative_binning_individual_modes
+  time_domain_source_model: None
+  parameter_conversion: bilby.gw.conversion.convert_to_lal_binary_black_hole_parameters

@@ -302,3 +302,69 @@ ln_bayes_factor: 379.416 +/-  0.162
   frequency_domain_source_model: bilby.gw.source.lal_binary_black_hole_relative_binning_individual_modes
   time_domain_source_model: None
   parameter_conversion: bilby.gw.conversion.convert_to_lal_binary_black_hole_parameters
+09:12 INFO    : Source injected at redshift = 0.20
+09:12 INFO    : Source duration = 1024 s
+09:12 INFO    : Waveform generator initiated with
+  frequency_domain_source_model: bilby.gw.source.lal_binary_black_hole_individual_modes
+  time_domain_source_model: None
+  parameter_conversion: bilby.gw.conversion.convert_to_lal_binary_black_hole_parameters
+09:12 INFO    : Injection parameters = {'ra': 3.44616, 'dec': -0.408084, 'theta_jn': 2.5596915857494036, 'psi': 1.57, 'phase': 1.57, 'geocent_time': 1187008882.4, 'luminosity_distance': 1000, 'chi_1': 0.0029, 'chi_2': 0.0014, 'mass_ratio': 0.8648648648648649, 'chirp_mass': 1.4344739953079455, 'total_mass': 3.305982627258497, 'mass_1': 1.7727732928777447, 'mass_2': 1.5332093343807522, 'a_1': 0.0029, 'cos_tilt_1': 1.0, 'a_2': 0.0014, 'cos_tilt_2': 1.0, 'phi_jl': 0.0, 'phi_12': 0.0, 'tilt_1': 0.0, 'tilt_2': 0.0}
+09:13 INFO    : Injected optimal SNR in ET_1L_IT is 19.8.
+09:13 INFO    : Injected optimal SNR in ET_1L_DE is 20.7.
+09:13 INFO    : Network optimal SNR is 28.6.
+09:13 INFO    : Saving data
+09:14 INFO    : Using aligned spin prior
+09:14 INFO    : No prior given, using default BBH priors in /data03/santoliquido/BNSs_with_ETs/bilby-x-g/bilby/gw/prior_files/aligned_spins_bbh.prior.
+09:14 INFO    : Running for label 'BNS', output will be saved to 'ET_2L_MisA'
+09:14 WARNING : Parameter fiducial has no default prior and is set to 0, this will not be sampled and may cause an error.
+09:14 INFO    : Using lal version 7.6.0
+09:14 INFO    : Using lal git version Branch: None;Tag: lal-v7.6.0;Id: 43d3b7d8137d11b0dd40905636c9f1628d5cbde2;;Builder: Adam Mercer <adam.mercer@ligo.org>;Repository status: CLEAN: All modifications committed
+09:14 INFO    : Using lalsimulation version 6.0.0
+09:14 INFO    : Using lalsimulation git version Branch: None;Tag: lalsimulation-v6.0.0;Id: 5fd08c4d441c0684ae5ab3bffaad442240e30461;;Builder: Adam Mercer <adam.mercer@ligo.org>;Repository status: CLEAN: All modifications committed
+09:14 INFO    : Analysis priors:
+09:14 INFO    : mass_ratio=Uniform(minimum=0.5, maximum=1, name='mass_ratio', latex_label='$q$', unit=None, boundary=None)
+09:14 INFO    : chirp_mass=Uniform(minimum=1.4334739953079456, maximum=1.4354739953079454, name='chirp_mass', latex_label='$\\mathcal{M}$', unit='M$_\\odot$', boundary=None)
+09:14 INFO    : luminosity_distance=bilby.gw.prior.UniformSourceFrame(minimum=50.0, maximum=3000.0, cosmology='Planck18', name='luminosity_distance', latex_label='$D_\\mathrm{L}$', unit='Mpc', boundary=None)
+09:14 INFO    : dec=Cosine(minimum=-1.5707963267948966, maximum=1.5707963267948966, name='dec', latex_label='$\\mathrm{DEC}$', unit=None, boundary=None)
+09:14 INFO    : ra=Uniform(minimum=0, maximum=6.283185307179586, name='ra', latex_label='$\\mathrm{RA}$', unit=None, boundary='periodic')
+09:14 INFO    : theta_jn=Sine(minimum=0, maximum=3.141592653589793, name='theta_jn', latex_label='$\\theta_{JN}$', unit=None, boundary=None)
+09:14 INFO    : psi=Uniform(minimum=0, maximum=3.141592653589793, name='psi', latex_label='$\\psi$', unit=None, boundary='periodic')
+09:14 INFO    : phase=Uniform(minimum=0, maximum=6.283185307179586, name='phase', latex_label='$\\phi$', unit=None, boundary='periodic')
+09:14 INFO    : geocent_time=Uniform(minimum=1187008882.3000002, maximum=1187008882.5, name='geocent_time', latex_label='$t_{\\mathrm{geocent}}$', unit='$s$', boundary=None)
+09:14 INFO    : chi_1=0.0029
+09:14 INFO    : chi_2=0.0014
+09:14 INFO    : Analysis likelihood class: <class 'bilby.gw.likelihood.relative.RelativeBinningGravitationalWaveTransientNextGenerationModebyMode'>
+09:14 INFO    : Analysis likelihood noise evidence: -409.6343029498802
+09:14 INFO    : Single likelihood evaluation took 9.241e-03 s
+09:14 INFO    : Using sampler Nessai with kwargs {'n_steps': 10, 'n_accept': None, 'step_type': 'gaussian', 'step_kwargs': None, 'plot_chain': False, 'plot_history': False, 'enforce_likelihood_threshold': False, 'ensemble_fraction': 0.5, 'rng': None, 'flow_config': None, 'training_config': None, 'output': 'ET_2L_MisA/BNS_nessai/', 'poolsize': 1000, 'plot': True, 'check_acceptance': False, 'max_poolsize_scale': 10, 'update_poolsize': True, 'accumulate_weights': False, 'save_training_data': False, 'reparameterisations': None, 'fallback_reparameterisation': 'zscore', 'use_default_reparameterisations': None, 'reverse_reparameterisations': False, 'map_to_unit_hypercube': False, 'max_n_clusters': None, 'latent_prior': 'truncated_gaussian', 'latent_temperature': None, 'constant_volume_mode': True, 'volume_fraction': 0.95, 'fuzz': 1.0, 'fixed_radius': False, 'drawsize': None, 'truncate_log_q': False, 'expansion_fraction': 4.0, 'min_radius': False, 'max_radius': 50.0, 'compute_radius_with_all': False, 'augment_dims': 1, 'generate_augment': 'gaussian', 'marginalise_augment': False, 'n_marg': 50, 'nlive': 1000, 'stopping': 0.1, 'max_iteration': None, 'checkpointing': True, 'checkpoint_interval': 600, 'checkpoint_on_iteration': False, 'checkpoint_on_training': False, 'checkpoint_callback': None, 'logging_interval': 60, 'log_on_iteration': False, 'resume_file': 'nested_sampler_resume.pkl', 'seed': None, 'pool': None, 'close_pool': None, 'n_pool': 16, 'proposal_plots': False, 'prior_sampling': False, 'analytic_priors': False, 'maximum_uninformed': None, 'uninformed_proposal': None, 'uninformed_acceptance_threshold': None, 'uninformed_proposal_kwargs': None, 'flow_proposal_class': None, 'flow_class': None, 'training_frequency': None, 'train_on_empty': True, 'cooldown': 200, 'memory': False, 'reset_weights': False, 'reset_permutations': False, 'reset_flow': False, 'retrain_acceptance': True, 'reset_acceptance': False, 'acceptance_threshold': 0.01, 'shrinkage_expectation': 'logt', 'trace_parameters': None, 'importance_nested_sampler': False, 'resume': True, 'resume_data': None, 'weights_file': None, 'weights_path': None, 'exit_code': 130, 'pytorch_threads': 1, 'eps': None, 'torch_dtype': None, 'disable_vectorisation': False, 'likelihood_chunksize': None, 'allow_multi_valued_likelihood': None, 'parallelise_prior': None, 'result_extension': 'hdf5', 'plot_indices': True, 'plot_posterior': False, 'plot_logXlogL': True, 'posterior_sampling_method': None, 'nessai_log_level': None, 'nessai_logging_stream': 'stdout', 'nessai_plot': True}
+03-30 09:14 nessai INFO    : Running Nessai version 0.15.2
+03-30 09:14 nessai INFO    : Starting multiprocessing pool with 16 processes
+03-30 09:14 nessai INFO    : Trying to resume sampler from ET_2L_MisA/BNS_nessai/nested_sampler_resume.pkl
+03-30 09:14 nessai INFO    : Resuming NestedSampler from ET_2L_MisA/BNS_nessai/nested_sampler_resume.pkl
+03-30 09:14 nessai INFO    : Resuming instance of NestedSampler
+03-30 09:14 nessai WARNING : Signal handling is disabled. nessai will not automatically checkpoint when exited.
+03-30 09:14 nessai INFO    : Run has already finished!
+03-30 09:14 nessai INFO    : Total sampling time: 1:28:51.513618
+03-30 09:14 nessai INFO    : Total likelihood evaluations: 3204651
+03-30 09:14 nessai INFO    : Starting post processing
+03-30 09:14 nessai INFO    : Computing posterior samples
+03-30 09:14 nessai INFO    : Effective sample size: 7051.8
+03-30 09:14 nessai INFO    : Producing posterior samples using rejection sampling
+03-30 09:14 nessai INFO    : Expect 4949.321038520009 samples from rejection sampling
+03-30 09:14 nessai INFO    : Returned 4902 posterior samples
+03-30 09:14 nessai INFO    : Starting to close worker pool.
+03-30 09:14 nessai INFO    : Finished closing worker pool.
+09:14 INFO    : Sampling time: 1:28:51.513618
+09:14 INFO    : Summary of results:
+nsamples: 4902
+ln_noise_evidence: -409.634
+ln_evidence: -30.219 +/-  0.162
+ln_bayes_factor: 379.416 +/-  0.162
+
+09:14 INFO    : Reading samples for skymap
+09:14 INFO    : Taking random subsample of chain
+09:14 INFO    : Initialising skymap class
+09:14 INFO    : Pickling skymap to /data03/santoliquido/BNSs_with_ETs/ET_2L_MisA/BNS_skypost.obj
+09:14 INFO    : Making skymap
+09:15 INFO    : Saving skymap fits-file to /data03/santoliquido/BNSs_with_ETs/ET_2L_MisA/BNS_skymap.fits
+09:15 INFO    : Generating 2D projected skymap to /data03/santoliquido/BNSs_with_ETs/ET_2L_MisA/BNS_skymap.png

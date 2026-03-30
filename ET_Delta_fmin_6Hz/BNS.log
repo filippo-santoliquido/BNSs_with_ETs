@@ -301,3 +301,8 @@
 03-30 15:57 nessai INFO    : it: 25751: n eval: 10452561 H: 22.03 dlogZ: 0.826 logZ: 251.374 +/- 0.148 logLmax: 277.37
 03-30 15:58 nessai INFO    : it: 25777: n eval: 10512561 H: 22.03 dlogZ: 0.809 logZ: 251.379 +/- 0.148 logLmax: 277.37
 03-30 15:59 nessai INFO    : it: 25805: n eval: 10572561 H: 22.04 dlogZ: 0.791 logZ: 251.385 +/- 0.148 logLmax: 277.37
+03-30 16:01 nessai INFO    : it: 25844: n eval: 10632561 H: 22.04 dlogZ: 0.766 logZ: 251.392 +/- 0.148 logLmax: 277.37
+03-30 16:02 nessai INFO    : it: 25876: n eval: 10682561 H: 22.05 dlogZ: 0.746 logZ: 251.398 +/- 0.148 logLmax: 277.37
+03-30 16:02 nessai INFO    : Checkpointing nested sampling
+03-30 16:03 nessai INFO    : it: 25908: n eval: 10742561 H: 22.06 dlogZ: 0.726 logZ: 251.403 +/- 0.149 logLmax: 277.37
+03-30 16:04 nessai INFO    : it: 25934: n eval: 10792561 H: 22.06 dlogZ: 0.710 logZ: 251.408 +/- 0.149 logLmax: 277.37

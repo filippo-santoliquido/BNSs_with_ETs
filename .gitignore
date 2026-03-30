@@ -1,0 +1,15 @@
+bilby-x-g
+.ipynb_checkpoints/
+nohup.out
+ce_pe.py
+*.json
+*.dat
+*.fits
+*.obj
+*.json.old
+*.pickle
+*.pkl
+*.pkl.old
+*.pt
+*.pt.old
+*.hdf5

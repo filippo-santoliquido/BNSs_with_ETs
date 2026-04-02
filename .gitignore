@@ -13,3 +13,8 @@ ce_pe.py
 *.pt
 *.pt.old
 *.hdf5
+*.npy
+Bin/
+HF_psd_and_injection_parameters/et-sensitivity-curves/
+diagnostics/
+proposal/

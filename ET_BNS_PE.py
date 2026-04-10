@@ -18,9 +18,12 @@ if __name__ == "__main__":
 
     # Set up a random seed for result reproducibility.
     bilby.core.utils.random.seed(42)
+
+    detectors = '2L_MisA' # either '2L_MisA' or 'Delta'
+    # update version in outidr
     
     # Specify the output directory and the name of the simulation.
-    outdir = "ET_2L_MisA_v3"
+    outdir = f"ET_{detectors}_v11"
     label = "BNS"
     bilby.core.utils.setup_logger(outdir=outdir, label=label)
     
@@ -35,7 +38,7 @@ if __name__ == "__main__":
         psi = 1.57, #rad
         phase = 1.57, #rad
         geocent_time = 1187008882.4, #s # GW170817
-        luminosity_distance = 200, #Mpc #### If you change d_L check prior
+        luminosity_distance = 2000, #Mpc #### If you change d_L check prior
         chi_1 = 0.0029, # median of GW170817
         chi_2 = 0.0014, # median of GW170817
     )
@@ -60,15 +63,16 @@ if __name__ == "__main__":
     reference_frequency = 20
     waveform_approximant = 'IMRPhenomXHM'
     mode_array = [[2,2],[3,2],[3,3],[4,4]]
-    
+
+    litle_extra_time = 400
     duration = bilby.gw.detector.get_safe_signal_duration(mass_1 = injection_parameters['mass_1'], 
                                                           mass_2 = injection_parameters['mass_2'], 
                                                           a_1 = np.abs(injection_parameters['chi_1']),
                                                           a_2 = np.abs(injection_parameters['chi_2']), 
                                                           tilt_1 = np.arccos(np.sign(injection_parameters['chi_1'])), 
                                                           tilt_2 = np.arccos(np.sign(injection_parameters['chi_2'])), 
-                                                          flow=minimum_frequency) + 100
-    logger.info(f"Source duration = {duration} s + 100 s")
+                                                          flow=minimum_frequency) + litle_extra_time
+    logger.info(f"Source duration = {duration} s + {litle_extra_time} s")
     
     for key in ['total_mass', 'mass_1', 'mass_1_source', 'mass_2', 'mass_2_source']:
         injection_parameters.pop(key, None)
@@ -87,8 +91,10 @@ if __name__ == "__main__":
     
     ### Set up interferometers.  
     ### IFOs
-    #ifo_list = ['ET-EMR']
-    ifo_list = ['ET_1L_IT','ET_1L_DE']
+    if detectors == 'Delta':
+        ifo_list = ['ET-EMR']
+    elif detectors == '2L_MisA':
+        ifo_list = ['ET_1L_IT','ET_1L_DE']
     ifos = bilby.gw.detector.InterferometerList(ifo_list)
     data_filenames = []
     for ifo in ifos:
@@ -113,7 +119,7 @@ if __name__ == "__main__":
         freqs = frequencies[idxs_above_minimum_frequency]
         
         converted_injection_parameters, _ = waveform_generator.parameter_conversion(injection_parameters)
-        logger.info(f"Generating waveform with these injection parameters = {converted_injection_parameters}")
+        logger.info(f"Generating waveform with injection parameters = {converted_injection_parameters}")
         waveform_polarizations = waveform_generator.frequency_domain_strain(converted_injection_parameters) 
         waveform_polarizations_reduced = {}
 
@@ -168,7 +174,7 @@ if __name__ == "__main__":
     
     priors["chirp_mass"] = bilby.core.prior.Uniform(name='chirp_mass', minimum=chirp_mass_min, maximum=chirp_mass_max, unit = 'M$_\odot$')
     priors["mass_ratio"] = bilby.core.prior.Uniform(name='mass_ratio', minimum=0.5, maximum=1)
-    priors["luminosity_distance"] = bilby.gw.prior.UniformSourceFrame(minimum=20, maximum=1_000.0, cosmology=cosmology,
+    priors["luminosity_distance"] = bilby.gw.prior.UniformSourceFrame(minimum=15, maximum=4000.0, cosmology=cosmology,
                                                                       name='luminosity_distance', latex_label='$D_\mathrm{L}$',
                                                                       unit='Mpc', boundary=None)
     
@@ -284,7 +290,7 @@ if __name__ == "__main__":
         return _likelihood.log_likelihood()
     
     result_subset = deepcopy(result)
-    result_subset.posterior = result.posterior.sample(n=200, random_state=42).reset_index(drop=True)
+    result_subset.posterior = result.posterior.sample(n=500, random_state=42).reset_index(drop=True)
     param_records = result_subset.posterior.to_dict(orient="records")
     n = len(param_records)
     

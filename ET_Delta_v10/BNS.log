@@ -1,0 +1,22 @@
+08:11 INFO    : Source injected at redshift = 0.283
+08:11 INFO    : f_{ISCO} = 1327.1 Hz
+08:11 INFO    : Source duration = 4496 s + 400 s
+08:11 INFO    : Waveform generator initiated with
+  frequency_domain_source_model: bilby.gw.source.lal_binary_black_hole_individual_modes
+  time_domain_source_model: None
+  parameter_conversion: bilby.gw.conversion.convert_to_lal_binary_black_hole_parameters
+08:11 INFO    : Generating waveform with injection parameters = {'ra': 3.44616, 'dec': -0.408084, 'theta_jn': 0.3490658503988659, 'psi': 1.57, 'phase': 1.57, 'geocent_time': 1187008882.4, 'luminosity_distance': 1500, 'chi_1': 0.0029, 'chi_2': 0.0014, 'mass_ratio': 0.8648648648648649, 'chirp_mass': 1.5367461806101146, 'total_mass': 3.5416857971776894, 'mass_1': 1.8991648477619494, 'mass_2': 1.64252094941574, 'a_1': 0.0029, 'cos_tilt_1': 1.0, 'a_2': 0.0014, 'cos_tilt_2': 1.0, 'phi_jl': 0.0, 'phi_12': 0.0, 'tilt_1': 0.0, 'tilt_2': 0.0}
+08:17 INFO    : Saving data
+08:21 INFO    : Injected optimal SNR in ET-EMR1 is 9.4.
+08:22 INFO    : Injected optimal SNR in ET-EMR2 is 12.4.
+08:22 INFO    : Injected optimal SNR in ET-EMR3 is 5.3.
+08:23 INFO    : Network optimal SNR is 16.4.
+08:23 INFO    : Using aligned spin prior
+08:23 INFO    : No prior given, using default BBH priors in /data03/santoliquido/BNSs_with_ETs/bilby-x-g/bilby/gw/prior_files/aligned_spins_bbh.prior.
+08:23 INFO    : validate_prior = True
+08:23 INFO    : Waveform generator initiated with
+  frequency_domain_source_model: bilby.gw.source.lal_binary_black_hole_relative_binning_individual_modes
+  time_domain_source_model: None
+  parameter_conversion: bilby.gw.conversion.convert_to_lal_binary_black_hole_parameters
+08:26 INFO    : Initial fiducial waveforms set up
+08:26 INFO    : Set up 626 bins between 6 Hz and 4089.999777580071 Hz

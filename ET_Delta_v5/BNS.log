@@ -900,3 +900,376 @@
 04-10 08:38 nessai INFO    : it: 91897: n eval: 6569006 H: 32.25 dlogZ: 0.503 logZ: 1407.895 +/- 0.114 logLmax: 1444.23
 04-10 08:43 nessai INFO    : Checkpointing nested sampling
 04-10 08:43 nessai INFO    : it: 91925: n eval: 6579006 H: 32.25 dlogZ: 0.498 logZ: 1407.897 +/- 0.114 logLmax: 1444.23
+04-10 08:48 nessai INFO    : it: 91944: n eval: 6589006 H: 32.25 dlogZ: 0.495 logZ: 1407.898 +/- 0.114 logLmax: 1444.23
+04-10 08:54 nessai INFO    : Checkpointing nested sampling
+04-10 08:54 nessai INFO    : it: 91981: n eval: 6599006 H: 32.25 dlogZ: 0.488 logZ: 1407.899 +/- 0.114 logLmax: 1444.23
+04-10 08:59 nessai INFO    : it: 92007: n eval: 6609006 H: 32.26 dlogZ: 0.484 logZ: 1407.900 +/- 0.114 logLmax: 1444.23
+04-10 09:04 nessai INFO    : it: 92053: n eval: 6619006 H: 32.26 dlogZ: 0.476 logZ: 1407.902 +/- 0.114 logLmax: 1444.23
+04-10 09:09 nessai INFO    : Checkpointing nested sampling
+04-10 09:09 nessai INFO    : it: 92083: n eval: 6629006 H: 32.26 dlogZ: 0.471 logZ: 1407.904 +/- 0.114 logLmax: 1444.23
+04-10 09:15 nessai INFO    : it: 92101: n eval: 6639006 H: 32.26 dlogZ: 0.468 logZ: 1407.904 +/- 0.114 logLmax: 1444.23
+04-10 09:21 nessai INFO    : Checkpointing nested sampling
+04-10 09:21 nessai INFO    : it: 92135: n eval: 6649006 H: 32.26 dlogZ: 0.462 logZ: 1407.906 +/- 0.114 logLmax: 1444.23
+04-10 09:26 nessai INFO    : it: 92148: n eval: 6659006 H: 32.26 dlogZ: 0.460 logZ: 1407.906 +/- 0.114 logLmax: 1444.23
+04-10 09:32 nessai INFO    : Checkpointing nested sampling
+04-10 09:32 nessai INFO    : it: 92191: n eval: 6669006 H: 32.27 dlogZ: 0.453 logZ: 1407.908 +/- 0.114 logLmax: 1444.23
+04-10 09:37 nessai INFO    : it: 92249: n eval: 6679006 H: 32.27 dlogZ: 0.444 logZ: 1407.911 +/- 0.114 logLmax: 1444.23
+04-10 09:43 nessai INFO    : Checkpointing nested sampling
+04-10 09:43 nessai INFO    : it: 92274: n eval: 6689006 H: 32.27 dlogZ: 0.440 logZ: 1407.912 +/- 0.114 logLmax: 1444.23
+04-10 09:48 nessai INFO    : it: 92306: n eval: 6699006 H: 32.27 dlogZ: 0.435 logZ: 1407.913 +/- 0.114 logLmax: 1444.23
+04-10 09:54 nessai INFO    : Checkpointing nested sampling
+04-10 09:54 nessai INFO    : it: 92343: n eval: 6709006 H: 32.28 dlogZ: 0.429 logZ: 1407.915 +/- 0.114 logLmax: 1444.23
+04-10 10:00 nessai INFO    : it: 92376: n eval: 6719006 H: 32.28 dlogZ: 0.424 logZ: 1407.916 +/- 0.114 logLmax: 1444.23
+04-10 10:07 nessai INFO    : Checkpointing nested sampling
+04-10 10:07 nessai INFO    : it: 92402: n eval: 6729006 H: 32.28 dlogZ: 0.420 logZ: 1407.917 +/- 0.114 logLmax: 1444.23
+04-10 10:13 nessai INFO    : it: 92410: n eval: 6739006 H: 32.28 dlogZ: 0.419 logZ: 1407.917 +/- 0.114 logLmax: 1444.23
+04-10 10:19 nessai INFO    : Checkpointing nested sampling
+04-10 10:19 nessai INFO    : it: 92415: n eval: 6749006 H: 32.28 dlogZ: 0.418 logZ: 1407.917 +/- 0.114 logLmax: 1444.23
+04-10 10:26 nessai INFO    : it: 92439: n eval: 6759006 H: 32.28 dlogZ: 0.415 logZ: 1407.918 +/- 0.114 logLmax: 1444.23
+04-10 10:32 nessai INFO    : Checkpointing nested sampling
+04-10 10:32 nessai INFO    : it: 92460: n eval: 6769006 H: 32.28 dlogZ: 0.412 logZ: 1407.919 +/- 0.114 logLmax: 1444.23
+04-10 10:39 nessai INFO    : it: 92479: n eval: 6779006 H: 32.28 dlogZ: 0.409 logZ: 1407.920 +/- 0.114 logLmax: 1444.23
+04-10 10:39 nessai INFO    : it: 92500: Rolling KS test: D=0.0236, p-value=0.06077
+04-10 10:45 nessai INFO    : Checkpointing nested sampling
+04-10 10:45 nessai INFO    : it: 92505: n eval: 6789006 H: 32.28 dlogZ: 0.405 logZ: 1407.921 +/- 0.114 logLmax: 1444.23
+04-10 10:52 nessai INFO    : it: 92532: n eval: 6799006 H: 32.29 dlogZ: 0.401 logZ: 1407.922 +/- 0.114 logLmax: 1444.23
+04-10 10:59 nessai INFO    : Checkpointing nested sampling
+04-10 10:59 nessai INFO    : it: 92563: n eval: 6809006 H: 32.29 dlogZ: 0.397 logZ: 1407.923 +/- 0.114 logLmax: 1444.23
+04-10 11:05 nessai INFO    : it: 92579: n eval: 6819006 H: 32.29 dlogZ: 0.394 logZ: 1407.924 +/- 0.114 logLmax: 1444.23
+04-10 11:12 nessai INFO    : Checkpointing nested sampling
+04-10 11:12 nessai INFO    : it: 92596: n eval: 6829006 H: 32.29 dlogZ: 0.392 logZ: 1407.924 +/- 0.114 logLmax: 1444.23
+04-10 11:19 nessai INFO    : it: 92608: n eval: 6839006 H: 32.29 dlogZ: 0.390 logZ: 1407.925 +/- 0.114 logLmax: 1444.23
+04-10 11:26 nessai INFO    : Checkpointing nested sampling
+04-10 11:26 nessai INFO    : it: 92635: n eval: 6849006 H: 32.29 dlogZ: 0.387 logZ: 1407.926 +/- 0.114 logLmax: 1444.23
+04-10 11:32 nessai INFO    : it: 92653: n eval: 6859006 H: 32.29 dlogZ: 0.384 logZ: 1407.927 +/- 0.114 logLmax: 1444.23
+04-10 11:39 nessai INFO    : Checkpointing nested sampling
+04-10 11:39 nessai INFO    : it: 92675: n eval: 6869006 H: 32.29 dlogZ: 0.381 logZ: 1407.927 +/- 0.114 logLmax: 1444.23
+04-10 11:46 nessai INFO    : it: 92709: n eval: 6879006 H: 32.29 dlogZ: 0.376 logZ: 1407.929 +/- 0.114 logLmax: 1444.23
+04-10 11:53 nessai INFO    : Checkpointing nested sampling
+04-10 11:53 nessai INFO    : it: 92735: n eval: 6889006 H: 32.30 dlogZ: 0.373 logZ: 1407.930 +/- 0.114 logLmax: 1444.23
+04-10 12:00 nessai INFO    : it: 92774: n eval: 6899006 H: 32.30 dlogZ: 0.367 logZ: 1407.931 +/- 0.114 logLmax: 1444.23
+04-10 12:08 nessai INFO    : Checkpointing nested sampling
+04-10 12:08 nessai INFO    : it: 92792: n eval: 6909006 H: 32.30 dlogZ: 0.365 logZ: 1407.932 +/- 0.114 logLmax: 1444.23
+04-10 12:15 nessai INFO    : it: 92809: n eval: 6919006 H: 32.30 dlogZ: 0.363 logZ: 1407.932 +/- 0.114 logLmax: 1444.23
+04-10 12:23 nessai INFO    : Checkpointing nested sampling
+04-10 12:23 nessai INFO    : it: 92834: n eval: 6929006 H: 32.30 dlogZ: 0.359 logZ: 1407.933 +/- 0.114 logLmax: 1444.23
+04-10 12:31 nessai INFO    : it: 92848: n eval: 6939006 H: 32.30 dlogZ: 0.358 logZ: 1407.934 +/- 0.114 logLmax: 1444.23
+04-10 12:38 nessai INFO    : Checkpointing nested sampling
+04-10 12:38 nessai INFO    : it: 92865: n eval: 6949006 H: 32.30 dlogZ: 0.355 logZ: 1407.934 +/- 0.114 logLmax: 1444.23
+04-10 12:46 nessai INFO    : it: 92879: n eval: 6959006 H: 32.30 dlogZ: 0.354 logZ: 1407.935 +/- 0.114 logLmax: 1444.23
+04-10 12:55 nessai INFO    : Checkpointing nested sampling
+04-10 12:55 nessai INFO    : it: 92908: n eval: 6969006 H: 32.30 dlogZ: 0.350 logZ: 1407.936 +/- 0.114 logLmax: 1444.23
+04-10 13:04 nessai INFO    : it: 92920: n eval: 6979006 H: 32.31 dlogZ: 0.348 logZ: 1407.936 +/- 0.114 logLmax: 1444.23
+04-10 13:12 nessai INFO    : Checkpointing nested sampling
+04-10 13:12 nessai INFO    : it: 92937: n eval: 6989006 H: 32.31 dlogZ: 0.346 logZ: 1407.937 +/- 0.114 logLmax: 1444.23
+04-10 13:21 nessai INFO    : it: 92962: n eval: 6999006 H: 32.31 dlogZ: 0.343 logZ: 1407.938 +/- 0.114 logLmax: 1444.23
+04-10 13:29 nessai INFO    : Checkpointing nested sampling
+04-10 13:29 nessai INFO    : it: 92968: n eval: 7009006 H: 32.31 dlogZ: 0.342 logZ: 1407.938 +/- 0.114 logLmax: 1444.23
+04-10 13:38 nessai INFO    : it: 92983: n eval: 7019006 H: 32.31 dlogZ: 0.340 logZ: 1407.938 +/- 0.114 logLmax: 1444.23
+04-10 13:47 nessai INFO    : Checkpointing nested sampling
+04-10 13:47 nessai INFO    : it: 93002: n eval: 7029006 H: 32.31 dlogZ: 0.338 logZ: 1407.939 +/- 0.114 logLmax: 1444.23
+04-10 13:56 nessai INFO    : it: 93020: n eval: 7039006 H: 32.31 dlogZ: 0.336 logZ: 1407.940 +/- 0.114 logLmax: 1444.23
+04-10 14:06 nessai INFO    : Checkpointing nested sampling
+04-10 14:06 nessai INFO    : it: 93032: n eval: 7049006 H: 32.31 dlogZ: 0.334 logZ: 1407.940 +/- 0.114 logLmax: 1444.23
+04-10 14:16 nessai INFO    : it: 93039: n eval: 7059006 H: 32.31 dlogZ: 0.333 logZ: 1407.940 +/- 0.114 logLmax: 1444.23
+04-10 14:25 nessai INFO    : Checkpointing nested sampling
+04-10 14:25 nessai INFO    : it: 93049: n eval: 7069006 H: 32.31 dlogZ: 0.332 logZ: 1407.941 +/- 0.114 logLmax: 1444.23
+04-10 14:34 nessai INFO    : it: 93062: n eval: 7079006 H: 32.31 dlogZ: 0.331 logZ: 1407.941 +/- 0.114 logLmax: 1444.23
+04-10 14:43 nessai INFO    : Checkpointing nested sampling
+04-10 14:43 nessai INFO    : it: 93072: n eval: 7089006 H: 32.31 dlogZ: 0.329 logZ: 1407.942 +/- 0.114 logLmax: 1444.23
+04-10 14:52 nessai INFO    : it: 93090: n eval: 7099006 H: 32.31 dlogZ: 0.327 logZ: 1407.942 +/- 0.114 logLmax: 1444.23
+04-10 15:03 nessai INFO    : Checkpointing nested sampling
+04-10 15:03 nessai INFO    : it: 93112: n eval: 7109006 H: 32.31 dlogZ: 0.324 logZ: 1407.943 +/- 0.114 logLmax: 1444.23
+04-10 15:13 nessai INFO    : Checkpointing nested sampling
+04-10 15:13 nessai INFO    : it: 93117: n eval: 7119006 H: 32.32 dlogZ: 0.324 logZ: 1407.943 +/- 0.114 logLmax: 1444.23
+04-10 15:24 nessai INFO    : Checkpointing nested sampling
+04-10 15:24 nessai INFO    : it: 93119: n eval: 7129006 H: 32.32 dlogZ: 0.324 logZ: 1407.943 +/- 0.114 logLmax: 1444.23
+04-10 15:34 nessai INFO    : it: 93130: n eval: 7139006 H: 32.32 dlogZ: 0.322 logZ: 1407.943 +/- 0.114 logLmax: 1444.23
+04-10 15:44 nessai INFO    : Checkpointing nested sampling
+04-10 15:44 nessai INFO    : it: 93142: n eval: 7149006 H: 32.32 dlogZ: 0.321 logZ: 1407.944 +/- 0.114 logLmax: 1444.23
+04-10 15:55 nessai INFO    : Checkpointing nested sampling
+04-10 15:55 nessai INFO    : it: 93149: n eval: 7159006 H: 32.32 dlogZ: 0.320 logZ: 1407.944 +/- 0.114 logLmax: 1444.23
+04-10 16:05 nessai INFO    : Checkpointing nested sampling
+04-10 16:05 nessai INFO    : it: 93158: n eval: 7169006 H: 32.32 dlogZ: 0.319 logZ: 1407.944 +/- 0.114 logLmax: 1444.23
+04-10 16:15 nessai INFO    : Checkpointing nested sampling
+04-10 16:15 nessai INFO    : it: 93171: n eval: 7179006 H: 32.32 dlogZ: 0.317 logZ: 1407.945 +/- 0.114 logLmax: 1444.23
+04-10 16:26 nessai INFO    : Checkpointing nested sampling
+04-10 16:26 nessai INFO    : it: 93180: n eval: 7189006 H: 32.32 dlogZ: 0.316 logZ: 1407.945 +/- 0.114 logLmax: 1444.23
+04-10 16:36 nessai INFO    : Checkpointing nested sampling
+04-10 16:36 nessai INFO    : it: 93190: n eval: 7199006 H: 32.32 dlogZ: 0.315 logZ: 1407.945 +/- 0.114 logLmax: 1444.23
+04-10 16:47 nessai INFO    : Checkpointing nested sampling
+04-10 16:47 nessai INFO    : it: 93198: n eval: 7209006 H: 32.32 dlogZ: 0.314 logZ: 1407.946 +/- 0.114 logLmax: 1444.23
+04-10 16:57 nessai INFO    : Checkpointing nested sampling
+04-10 16:57 nessai INFO    : it: 93209: n eval: 7219006 H: 32.32 dlogZ: 0.313 logZ: 1407.946 +/- 0.114 logLmax: 1444.23
+04-10 17:08 nessai INFO    : Checkpointing nested sampling
+04-10 17:08 nessai INFO    : it: 93222: n eval: 7229006 H: 32.32 dlogZ: 0.312 logZ: 1407.947 +/- 0.114 logLmax: 1444.23
+04-10 17:19 nessai INFO    : Checkpointing nested sampling
+04-10 17:19 nessai INFO    : it: 93227: n eval: 7239006 H: 32.32 dlogZ: 0.311 logZ: 1407.947 +/- 0.114 logLmax: 1444.23
+04-10 17:30 nessai INFO    : Checkpointing nested sampling
+04-10 17:30 nessai INFO    : it: 93233: n eval: 7249006 H: 32.32 dlogZ: 0.310 logZ: 1407.947 +/- 0.114 logLmax: 1444.23
+04-10 17:41 nessai INFO    : Checkpointing nested sampling
+04-10 17:41 nessai INFO    : it: 93246: n eval: 7259006 H: 32.32 dlogZ: 0.309 logZ: 1407.947 +/- 0.114 logLmax: 1444.23
+04-10 17:51 nessai INFO    : Checkpointing nested sampling
+04-10 17:51 nessai INFO    : it: 93257: n eval: 7269006 H: 32.32 dlogZ: 0.307 logZ: 1407.948 +/- 0.114 logLmax: 1444.23
+04-10 18:01 nessai INFO    : Checkpointing nested sampling
+04-10 18:01 nessai INFO    : it: 93269: n eval: 7279006 H: 32.32 dlogZ: 0.306 logZ: 1407.948 +/- 0.114 logLmax: 1444.23
+04-10 18:12 nessai INFO    : Checkpointing nested sampling
+04-10 18:12 nessai INFO    : it: 93279: n eval: 7289006 H: 32.32 dlogZ: 0.305 logZ: 1407.948 +/- 0.114 logLmax: 1444.23
+04-10 18:23 nessai INFO    : Checkpointing nested sampling
+04-10 18:23 nessai INFO    : it: 93286: n eval: 7299006 H: 32.32 dlogZ: 0.304 logZ: 1407.949 +/- 0.114 logLmax: 1444.23
+04-10 18:34 nessai INFO    : Checkpointing nested sampling
+04-10 18:34 nessai INFO    : it: 93294: n eval: 7309006 H: 32.32 dlogZ: 0.303 logZ: 1407.949 +/- 0.114 logLmax: 1444.23
+04-10 18:44 nessai INFO    : Checkpointing nested sampling
+04-10 18:44 nessai INFO    : it: 93295: n eval: 7319006 H: 32.32 dlogZ: 0.303 logZ: 1407.949 +/- 0.114 logLmax: 1444.23
+04-10 18:56 nessai INFO    : Checkpointing nested sampling
+04-10 18:56 nessai INFO    : it: 93302: n eval: 7329006 H: 32.32 dlogZ: 0.302 logZ: 1407.949 +/- 0.114 logLmax: 1444.23
+04-10 19:07 nessai INFO    : Checkpointing nested sampling
+04-10 19:07 nessai INFO    : it: 93308: n eval: 7339006 H: 32.32 dlogZ: 0.302 logZ: 1407.949 +/- 0.114 logLmax: 1444.23
+04-10 19:18 nessai INFO    : Checkpointing nested sampling
+04-10 19:18 nessai INFO    : it: 93320: n eval: 7349006 H: 32.32 dlogZ: 0.300 logZ: 1407.950 +/- 0.114 logLmax: 1444.23
+04-10 19:30 nessai INFO    : Checkpointing nested sampling
+04-10 19:30 nessai INFO    : it: 93339: n eval: 7359006 H: 32.33 dlogZ: 0.298 logZ: 1407.950 +/- 0.114 logLmax: 1444.23
+04-10 19:41 nessai INFO    : Checkpointing nested sampling
+04-10 19:41 nessai INFO    : it: 93343: n eval: 7369006 H: 32.33 dlogZ: 0.298 logZ: 1407.950 +/- 0.114 logLmax: 1444.23
+04-10 19:53 nessai INFO    : Checkpointing nested sampling
+04-10 19:53 nessai INFO    : it: 93353: n eval: 7379006 H: 32.33 dlogZ: 0.297 logZ: 1407.951 +/- 0.114 logLmax: 1444.23
+04-10 20:03 nessai INFO    : Checkpointing nested sampling
+04-10 20:03 nessai INFO    : it: 93358: n eval: 7389006 H: 32.33 dlogZ: 0.296 logZ: 1407.951 +/- 0.114 logLmax: 1444.23
+04-10 20:15 nessai INFO    : Checkpointing nested sampling
+04-10 20:15 nessai INFO    : it: 93365: n eval: 7399006 H: 32.33 dlogZ: 0.295 logZ: 1407.951 +/- 0.114 logLmax: 1444.23
+04-10 20:26 nessai INFO    : Checkpointing nested sampling
+04-10 20:26 nessai INFO    : it: 93371: n eval: 7409006 H: 32.33 dlogZ: 0.295 logZ: 1407.951 +/- 0.114 logLmax: 1444.23
+04-10 20:37 nessai INFO    : Checkpointing nested sampling
+04-10 20:37 nessai INFO    : it: 93378: n eval: 7419006 H: 32.33 dlogZ: 0.294 logZ: 1407.952 +/- 0.114 logLmax: 1444.23
+04-10 20:48 nessai INFO    : Checkpointing nested sampling
+04-10 20:48 nessai INFO    : it: 93387: n eval: 7429006 H: 32.33 dlogZ: 0.293 logZ: 1407.952 +/- 0.114 logLmax: 1444.23
+04-10 20:59 nessai INFO    : Checkpointing nested sampling
+04-10 20:59 nessai INFO    : it: 93396: n eval: 7439006 H: 32.33 dlogZ: 0.292 logZ: 1407.952 +/- 0.114 logLmax: 1444.23
+04-10 21:10 nessai INFO    : Checkpointing nested sampling
+04-10 21:10 nessai INFO    : it: 93410: n eval: 7449006 H: 32.33 dlogZ: 0.290 logZ: 1407.953 +/- 0.114 logLmax: 1444.23
+04-10 21:21 nessai INFO    : Checkpointing nested sampling
+04-10 21:21 nessai INFO    : it: 93429: n eval: 7459006 H: 32.33 dlogZ: 0.288 logZ: 1407.953 +/- 0.114 logLmax: 1444.23
+04-10 21:32 nessai INFO    : Checkpointing nested sampling
+04-10 21:32 nessai INFO    : it: 93436: n eval: 7469006 H: 32.33 dlogZ: 0.288 logZ: 1407.953 +/- 0.114 logLmax: 1444.23
+04-10 21:43 nessai INFO    : Checkpointing nested sampling
+04-10 21:43 nessai INFO    : it: 93445: n eval: 7479006 H: 32.33 dlogZ: 0.287 logZ: 1407.954 +/- 0.114 logLmax: 1444.23
+04-10 21:54 nessai INFO    : Checkpointing nested sampling
+04-10 21:54 nessai INFO    : it: 93455: n eval: 7489006 H: 32.33 dlogZ: 0.286 logZ: 1407.954 +/- 0.114 logLmax: 1444.23
+04-10 22:05 nessai INFO    : Checkpointing nested sampling
+04-10 22:05 nessai INFO    : it: 93459: n eval: 7499006 H: 32.33 dlogZ: 0.285 logZ: 1407.954 +/- 0.114 logLmax: 1444.23
+04-10 22:17 nessai INFO    : Checkpointing nested sampling
+04-10 22:17 nessai INFO    : it: 93460: n eval: 7509006 H: 32.33 dlogZ: 0.285 logZ: 1407.954 +/- 0.114 logLmax: 1444.23
+04-10 22:28 nessai INFO    : Checkpointing nested sampling
+04-10 22:28 nessai INFO    : it: 93477: n eval: 7519006 H: 32.33 dlogZ: 0.283 logZ: 1407.955 +/- 0.114 logLmax: 1444.23
+04-10 22:38 nessai INFO    : Checkpointing nested sampling
+04-10 22:38 nessai INFO    : it: 93481: n eval: 7529006 H: 32.33 dlogZ: 0.283 logZ: 1407.955 +/- 0.114 logLmax: 1444.23
+04-10 22:49 nessai INFO    : Checkpointing nested sampling
+04-10 22:49 nessai INFO    : it: 93490: n eval: 7539006 H: 32.33 dlogZ: 0.282 logZ: 1407.955 +/- 0.114 logLmax: 1444.23
+04-10 22:59 nessai INFO    : Checkpointing nested sampling
+04-10 22:59 nessai INFO    : it: 93498: n eval: 7549006 H: 32.33 dlogZ: 0.281 logZ: 1407.955 +/- 0.114 logLmax: 1444.23
+04-10 23:10 nessai INFO    : Checkpointing nested sampling
+04-10 23:10 nessai INFO    : it: 93501: n eval: 7559006 H: 32.33 dlogZ: 0.281 logZ: 1407.955 +/- 0.114 logLmax: 1444.23
+04-10 23:20 nessai INFO    : Checkpointing nested sampling
+04-10 23:20 nessai INFO    : it: 93513: n eval: 7569006 H: 32.33 dlogZ: 0.279 logZ: 1407.956 +/- 0.114 logLmax: 1444.23
+04-10 23:31 nessai INFO    : Checkpointing nested sampling
+04-10 23:31 nessai INFO    : it: 93519: n eval: 7579006 H: 32.33 dlogZ: 0.279 logZ: 1407.956 +/- 0.114 logLmax: 1444.23
+04-10 23:42 nessai INFO    : Checkpointing nested sampling
+04-10 23:42 nessai INFO    : it: 93537: n eval: 7589006 H: 32.34 dlogZ: 0.277 logZ: 1407.956 +/- 0.114 logLmax: 1444.23
+04-10 23:52 nessai INFO    : Checkpointing nested sampling
+04-10 23:52 nessai INFO    : it: 93544: n eval: 7599006 H: 32.34 dlogZ: 0.276 logZ: 1407.957 +/- 0.114 logLmax: 1444.23
+04-11 00:03 nessai INFO    : Checkpointing nested sampling
+04-11 00:03 nessai INFO    : it: 93559: n eval: 7609006 H: 32.34 dlogZ: 0.275 logZ: 1407.957 +/- 0.114 logLmax: 1444.23
+04-11 00:13 nessai INFO    : Checkpointing nested sampling
+04-11 00:14 nessai INFO    : it: 93568: n eval: 7619006 H: 32.34 dlogZ: 0.274 logZ: 1407.957 +/- 0.114 logLmax: 1444.23
+04-11 00:24 nessai INFO    : Checkpointing nested sampling
+04-11 00:24 nessai INFO    : it: 93578: n eval: 7629006 H: 32.34 dlogZ: 0.273 logZ: 1407.958 +/- 0.114 logLmax: 1444.23
+04-11 00:37 nessai INFO    : Checkpointing nested sampling
+04-11 00:37 nessai INFO    : it: 93581: n eval: 7639006 H: 32.34 dlogZ: 0.272 logZ: 1407.958 +/- 0.114 logLmax: 1444.23
+04-11 00:48 nessai INFO    : Checkpointing nested sampling
+04-11 00:48 nessai INFO    : it: 93590: n eval: 7649006 H: 32.34 dlogZ: 0.271 logZ: 1407.958 +/- 0.114 logLmax: 1444.23
+04-11 00:58 nessai INFO    : Checkpointing nested sampling
+04-11 00:58 nessai INFO    : it: 93597: n eval: 7659006 H: 32.34 dlogZ: 0.271 logZ: 1407.958 +/- 0.114 logLmax: 1444.23
+04-11 01:09 nessai INFO    : Checkpointing nested sampling
+04-11 01:09 nessai INFO    : it: 93602: n eval: 7669006 H: 32.34 dlogZ: 0.270 logZ: 1407.958 +/- 0.114 logLmax: 1444.23
+04-11 01:19 nessai INFO    : Checkpointing nested sampling
+04-11 01:20 nessai INFO    : it: 93604: n eval: 7679006 H: 32.34 dlogZ: 0.270 logZ: 1407.958 +/- 0.114 logLmax: 1444.23
+04-11 01:31 nessai INFO    : Checkpointing nested sampling
+04-11 01:31 nessai INFO    : it: 93610: n eval: 7689006 H: 32.34 dlogZ: 0.269 logZ: 1407.959 +/- 0.114 logLmax: 1444.23
+04-11 01:42 nessai INFO    : Checkpointing nested sampling
+04-11 01:42 nessai INFO    : it: 93612: n eval: 7699006 H: 32.34 dlogZ: 0.269 logZ: 1407.959 +/- 0.114 logLmax: 1444.23
+04-11 01:53 nessai INFO    : Checkpointing nested sampling
+04-11 01:53 nessai INFO    : it: 93622: n eval: 7709006 H: 32.34 dlogZ: 0.268 logZ: 1407.959 +/- 0.114 logLmax: 1444.23
+04-11 02:04 nessai INFO    : Checkpointing nested sampling
+04-11 02:04 nessai INFO    : it: 93629: n eval: 7719006 H: 32.34 dlogZ: 0.267 logZ: 1407.959 +/- 0.114 logLmax: 1444.23
+04-11 02:15 nessai INFO    : Checkpointing nested sampling
+04-11 02:15 nessai INFO    : it: 93638: n eval: 7729006 H: 32.34 dlogZ: 0.267 logZ: 1407.959 +/- 0.114 logLmax: 1444.23
+04-11 02:26 nessai INFO    : Checkpointing nested sampling
+04-11 02:26 nessai INFO    : it: 93650: n eval: 7739006 H: 32.34 dlogZ: 0.265 logZ: 1407.960 +/- 0.114 logLmax: 1444.23
+04-11 02:38 nessai INFO    : Checkpointing nested sampling
+04-11 02:38 nessai INFO    : it: 93659: n eval: 7749006 H: 32.34 dlogZ: 0.264 logZ: 1407.960 +/- 0.114 logLmax: 1444.23
+04-11 02:49 nessai INFO    : Checkpointing nested sampling
+04-11 02:49 nessai INFO    : it: 93665: n eval: 7759006 H: 32.34 dlogZ: 0.264 logZ: 1407.960 +/- 0.114 logLmax: 1444.23
+04-11 03:00 nessai INFO    : Checkpointing nested sampling
+04-11 03:00 nessai INFO    : it: 93675: n eval: 7769006 H: 32.34 dlogZ: 0.263 logZ: 1407.961 +/- 0.114 logLmax: 1444.23
+04-11 03:11 nessai INFO    : Checkpointing nested sampling
+04-11 03:11 nessai INFO    : it: 93689: n eval: 7779006 H: 32.34 dlogZ: 0.261 logZ: 1407.961 +/- 0.114 logLmax: 1444.23
+04-11 03:22 nessai INFO    : Checkpointing nested sampling
+04-11 03:22 nessai INFO    : it: 93694: n eval: 7789006 H: 32.34 dlogZ: 0.261 logZ: 1407.961 +/- 0.114 logLmax: 1444.23
+04-11 03:33 nessai INFO    : Checkpointing nested sampling
+04-11 03:33 nessai INFO    : it: 93708: n eval: 7799006 H: 32.34 dlogZ: 0.260 logZ: 1407.962 +/- 0.114 logLmax: 1444.23
+04-11 03:44 nessai INFO    : Checkpointing nested sampling
+04-11 03:44 nessai INFO    : it: 93716: n eval: 7809006 H: 32.34 dlogZ: 0.259 logZ: 1407.962 +/- 0.114 logLmax: 1444.23
+04-11 03:56 nessai INFO    : Checkpointing nested sampling
+04-11 03:56 nessai INFO    : it: 93724: n eval: 7819006 H: 32.34 dlogZ: 0.258 logZ: 1407.962 +/- 0.114 logLmax: 1444.23
+04-11 04:08 nessai INFO    : Checkpointing nested sampling
+04-11 04:08 nessai INFO    : it: 93751: n eval: 7829006 H: 32.34 dlogZ: 0.255 logZ: 1407.963 +/- 0.114 logLmax: 1444.23
+04-11 04:20 nessai INFO    : Checkpointing nested sampling
+04-11 04:20 nessai INFO    : it: 93761: n eval: 7839006 H: 32.34 dlogZ: 0.254 logZ: 1407.963 +/- 0.114 logLmax: 1444.23
+04-11 04:32 nessai INFO    : Checkpointing nested sampling
+04-11 04:32 nessai INFO    : it: 93775: n eval: 7849006 H: 32.35 dlogZ: 0.253 logZ: 1407.963 +/- 0.114 logLmax: 1444.23
+04-11 04:44 nessai INFO    : Checkpointing nested sampling
+04-11 04:44 nessai INFO    : it: 93779: n eval: 7859006 H: 32.35 dlogZ: 0.253 logZ: 1407.964 +/- 0.114 logLmax: 1444.23
+04-11 04:56 nessai INFO    : Checkpointing nested sampling
+04-11 04:56 nessai INFO    : it: 93785: n eval: 7869006 H: 32.35 dlogZ: 0.252 logZ: 1407.964 +/- 0.114 logLmax: 1444.23
+04-11 05:08 nessai INFO    : Checkpointing nested sampling
+04-11 05:08 nessai INFO    : it: 93796: n eval: 7879006 H: 32.35 dlogZ: 0.251 logZ: 1407.964 +/- 0.114 logLmax: 1444.23
+04-11 05:19 nessai INFO    : Checkpointing nested sampling
+04-11 05:19 nessai INFO    : it: 93812: n eval: 7889006 H: 32.35 dlogZ: 0.250 logZ: 1407.964 +/- 0.114 logLmax: 1444.23
+04-11 05:31 nessai INFO    : Checkpointing nested sampling
+04-11 05:31 nessai INFO    : it: 93824: n eval: 7899006 H: 32.35 dlogZ: 0.248 logZ: 1407.965 +/- 0.114 logLmax: 1444.23
+04-11 05:43 nessai INFO    : Checkpointing nested sampling
+04-11 05:43 nessai INFO    : it: 93838: n eval: 7909006 H: 32.35 dlogZ: 0.247 logZ: 1407.965 +/- 0.114 logLmax: 1444.23
+04-11 05:55 nessai INFO    : Checkpointing nested sampling
+04-11 05:55 nessai INFO    : it: 93846: n eval: 7919006 H: 32.35 dlogZ: 0.246 logZ: 1407.965 +/- 0.114 logLmax: 1444.23
+04-11 06:07 nessai INFO    : Checkpointing nested sampling
+04-11 06:07 nessai INFO    : it: 93858: n eval: 7929006 H: 32.35 dlogZ: 0.245 logZ: 1407.966 +/- 0.114 logLmax: 1444.23
+04-11 06:19 nessai INFO    : Checkpointing nested sampling
+04-11 06:19 nessai INFO    : it: 93880: n eval: 7939006 H: 32.35 dlogZ: 0.243 logZ: 1407.966 +/- 0.114 logLmax: 1444.23
+04-11 06:31 nessai INFO    : Checkpointing nested sampling
+04-11 06:32 nessai INFO    : it: 93898: n eval: 7949006 H: 32.35 dlogZ: 0.242 logZ: 1407.967 +/- 0.114 logLmax: 1444.23
+04-11 06:43 nessai INFO    : Checkpointing nested sampling
+04-11 06:43 nessai INFO    : it: 93909: n eval: 7959006 H: 32.35 dlogZ: 0.241 logZ: 1407.967 +/- 0.114 logLmax: 1444.23
+04-11 06:56 nessai INFO    : Checkpointing nested sampling
+04-11 06:56 nessai INFO    : it: 93924: n eval: 7969006 H: 32.35 dlogZ: 0.239 logZ: 1407.968 +/- 0.114 logLmax: 1444.23
+04-11 07:09 nessai INFO    : Checkpointing nested sampling
+04-11 07:09 nessai INFO    : it: 93932: n eval: 7979006 H: 32.35 dlogZ: 0.238 logZ: 1407.968 +/- 0.114 logLmax: 1444.23
+04-11 07:21 nessai INFO    : Checkpointing nested sampling
+04-11 07:21 nessai INFO    : it: 93948: n eval: 7989006 H: 32.35 dlogZ: 0.237 logZ: 1407.968 +/- 0.114 logLmax: 1444.23
+04-11 07:33 nessai INFO    : Checkpointing nested sampling
+04-11 07:33 nessai INFO    : it: 93971: n eval: 7999006 H: 32.35 dlogZ: 0.235 logZ: 1407.969 +/- 0.114 logLmax: 1444.23
+04-11 07:45 nessai INFO    : Checkpointing nested sampling
+04-11 07:45 nessai INFO    : it: 93986: n eval: 8009006 H: 32.35 dlogZ: 0.234 logZ: 1407.969 +/- 0.114 logLmax: 1444.23
+04-11 07:58 nessai INFO    : Checkpointing nested sampling
+04-11 07:58 nessai INFO    : it: 94011: n eval: 8019006 H: 32.36 dlogZ: 0.231 logZ: 1407.970 +/- 0.114 logLmax: 1444.23
+04-11 08:11 nessai INFO    : Checkpointing nested sampling
+04-11 08:11 nessai INFO    : it: 94019: n eval: 8029006 H: 32.36 dlogZ: 0.231 logZ: 1407.970 +/- 0.114 logLmax: 1444.23
+04-11 08:23 nessai INFO    : Checkpointing nested sampling
+04-11 08:23 nessai INFO    : it: 94040: n eval: 8039006 H: 32.36 dlogZ: 0.229 logZ: 1407.971 +/- 0.114 logLmax: 1444.23
+04-11 08:34 nessai INFO    : Checkpointing nested sampling
+04-11 08:35 nessai INFO    : it: 94068: n eval: 8049006 H: 32.36 dlogZ: 0.226 logZ: 1407.971 +/- 0.114 logLmax: 1444.23
+04-11 08:47 nessai INFO    : Checkpointing nested sampling
+04-11 08:47 nessai INFO    : it: 94088: n eval: 8059006 H: 32.36 dlogZ: 0.225 logZ: 1407.972 +/- 0.114 logLmax: 1444.23
+04-11 08:54 nessai INFO    : it: 94103: n eval: 8069006 H: 32.36 dlogZ: 0.223 logZ: 1407.972 +/- 0.114 logLmax: 1444.23
+04-11 09:06 nessai INFO    : Checkpointing nested sampling
+04-11 09:06 nessai INFO    : it: 94238: n eval: 8079006 H: 32.36 dlogZ: 0.212 logZ: 1407.976 +/- 0.114 logLmax: 1444.23
+04-11 09:18 nessai INFO    : Checkpointing nested sampling
+04-11 09:18 nessai INFO    : it: 94303: n eval: 8089006 H: 32.37 dlogZ: 0.207 logZ: 1407.977 +/- 0.114 logLmax: 1444.23
+04-11 09:31 nessai INFO    : Checkpointing nested sampling
+04-11 09:31 nessai INFO    : it: 94347: n eval: 8099006 H: 32.37 dlogZ: 0.204 logZ: 1407.979 +/- 0.114 logLmax: 1444.23
+04-11 09:43 nessai INFO    : Checkpointing nested sampling
+04-11 09:43 nessai INFO    : it: 94394: n eval: 8109006 H: 32.37 dlogZ: 0.200 logZ: 1407.980 +/- 0.114 logLmax: 1444.23
+04-11 09:56 nessai INFO    : Checkpointing nested sampling
+04-11 09:56 nessai INFO    : it: 94435: n eval: 8119006 H: 32.37 dlogZ: 0.197 logZ: 1407.981 +/- 0.114 logLmax: 1444.23
+04-11 10:07 nessai INFO    : Checkpointing nested sampling
+04-11 10:07 nessai INFO    : it: 94460: n eval: 8129006 H: 32.37 dlogZ: 0.195 logZ: 1407.981 +/- 0.114 logLmax: 1444.23
+04-11 10:19 nessai INFO    : Checkpointing nested sampling
+04-11 10:19 nessai INFO    : it: 94553: n eval: 8139006 H: 32.38 dlogZ: 0.188 logZ: 1407.983 +/- 0.114 logLmax: 1444.23
+04-11 10:32 nessai INFO    : Checkpointing nested sampling
+04-11 10:32 nessai INFO    : it: 94607: n eval: 8149006 H: 32.38 dlogZ: 0.184 logZ: 1407.985 +/- 0.114 logLmax: 1444.23
+04-11 10:38 nessai INFO    : it: 94682: n eval: 8159006 H: 32.38 dlogZ: 0.194 logZ: 1407.986 +/- 0.114 logLmax: 1444.32
+04-11 10:49 nessai INFO    : Checkpointing nested sampling
+04-11 10:49 nessai INFO    : it: 94864: n eval: 8169006 H: 32.39 dlogZ: 0.182 logZ: 1407.990 +/- 0.114 logLmax: 1444.33
+04-11 10:59 nessai INFO    : it: 94943: n eval: 8179006 H: 32.39 dlogZ: 0.177 logZ: 1407.992 +/- 0.114 logLmax: 1444.33
+04-11 10:59 nessai INFO    : it: 95000: Rolling KS test: D=0.0356, p-value=0.001726
+04-11 11:08 nessai INFO    : Checkpointing nested sampling
+04-11 11:08 nessai INFO    : it: 95073: n eval: 8189006 H: 32.40 dlogZ: 0.168 logZ: 1407.995 +/- 0.114 logLmax: 1444.33
+04-11 11:17 nessai INFO    : it: 95217: n eval: 8199006 H: 32.40 dlogZ: 0.159 logZ: 1407.998 +/- 0.114 logLmax: 1444.33
+04-11 11:23 nessai INFO    : Checkpointing nested sampling
+04-11 11:24 nessai INFO    : it: 95341: n eval: 8209006 H: 32.40 dlogZ: 0.151 logZ: 1408.000 +/- 0.114 logLmax: 1444.33
+04-11 11:32 nessai INFO    : it: 95452: n eval: 8219006 H: 32.41 dlogZ: 0.145 logZ: 1408.002 +/- 0.114 logLmax: 1444.33
+04-11 11:40 nessai INFO    : Checkpointing nested sampling
+04-11 11:40 nessai INFO    : it: 95586: n eval: 8229006 H: 32.41 dlogZ: 0.138 logZ: 1408.005 +/- 0.114 logLmax: 1444.33
+04-11 11:48 nessai INFO    : it: 95708: n eval: 8239006 H: 32.42 dlogZ: 0.131 logZ: 1408.007 +/- 0.114 logLmax: 1444.33
+04-11 11:53 nessai INFO    : Checkpointing nested sampling
+04-11 11:53 nessai INFO    : it: 95855: n eval: 8249006 H: 32.42 dlogZ: 0.124 logZ: 1408.009 +/- 0.114 logLmax: 1444.33
+04-11 11:59 nessai INFO    : it: 95930: n eval: 8259006 H: 32.42 dlogZ: 0.120 logZ: 1408.010 +/- 0.114 logLmax: 1444.33
+04-11 12:05 nessai INFO    : Checkpointing nested sampling
+04-11 12:05 nessai INFO    : it: 96082: n eval: 8269006 H: 32.43 dlogZ: 0.113 logZ: 1408.013 +/- 0.114 logLmax: 1444.33
+04-11 12:10 nessai INFO    : it: 96334: n eval: 8278856 H: 32.43 dlogZ: 0.103 logZ: 1408.017 +/- 0.114 logLmax: 1444.33
+04-11 12:10 nessai INFO    : Stopping with difference_log_evidence=0.100
+04-11 12:10 nessai INFO    : Finalising
+04-11 12:10 nessai INFO    : Final ln-evidence: 1408.063 +/- 0.114
+04-11 12:10 nessai INFO    : Information: 32.53
+04-11 12:10 nessai INFO    : Final KS test: D=0.008593, p-value=6.515e-07
+04-11 12:10 nessai WARNING : Final p-value for the insertion indices is less than 0.05, this could be an indication of problems during sampling. Consider checking the diagnostic plots.
+04-11 12:10 nessai INFO    : Checkpointing nested sampling
+04-11 12:10 nessai INFO    : Total sampling time: 2 days, 2:25:50.855862
+04-11 12:10 nessai INFO    : Total training time: 0:17:04.032643
+04-11 12:10 nessai INFO    : Total population time: 1 day, 23:11:25.201021
+04-11 12:10 nessai INFO    : Total likelihood evaluations: 8278856
+04-11 12:10 nessai INFO    : Time spent evaluating likelihood: 2:55:12.166864
+04-11 12:10 nessai INFO    : Total sampling time: 2 days, 2:25:50.855862
+04-11 12:10 nessai INFO    : Total likelihood evaluations: 8278856
+04-11 12:10 nessai INFO    : Starting post processing
+04-11 12:10 nessai INFO    : Computing posterior samples
+04-11 12:10 nessai INFO    : Effective sample size: 17717.6
+04-11 12:10 nessai INFO    : Producing posterior samples using rejection sampling
+04-11 12:10 nessai INFO    : Expect 12259.61621982932 samples from rejection sampling
+04-11 12:10 nessai INFO    : Returned 12305 posterior samples
+04-11 12:10 nessai INFO    : Starting to close worker pool.
+04-11 12:10 nessai INFO    : Finished closing worker pool.
+12:10 INFO    : Sampling time: 2 days, 2:25:50.855862
+12:10 INFO    : Computing per-detector log likelihoods.
+12:10 INFO    : Using a pool with size 6 for nsamples=12305
+12:11 INFO    : Generating sky frame parameters.
+12:11 INFO    : Computing SNRs for every sample.
+12:11 INFO    : Using a pool with size 6 for nsamples=12305
+12:11 INFO    : Summary of results:
+nsamples: 12305
+ln_noise_evidence: -1444.622
+ln_evidence: -36.559 +/-  0.114
+ln_bayes_factor: 1408.063 +/-  0.114
+
+12:11 INFO    : Reading samples for skymap
+12:11 INFO    : Taking random subsample of chain
+12:11 INFO    : Initialising skymap class
+12:12 INFO    : Pickling skymap to /data03/santoliquido/BNSs_with_ETs/ET_Delta_v5/BNS_skypost.obj
+12:12 INFO    : Making skymap
+12:12 INFO    : Saving skymap fits-file to /data03/santoliquido/BNSs_with_ETs/ET_Delta_v5/BNS_skymap.fits
+12:12 INFO    : Generating 2D projected skymap to /data03/santoliquido/BNSs_with_ETs/ET_Delta_v5/BNS_skymap.png
+12:12 INFO    : Evaluating correct likelihood for a subset of posterior samples
+12:12 INFO    : Waveform generator initiated with
+  frequency_domain_source_model: bilby.gw.source.lal_binary_black_hole_individual_modes
+  time_domain_source_model: None
+  parameter_conversion: bilby.gw.conversion.convert_to_lal_binary_black_hole_parameters
+12:12 INFO    : Waveform generator initiated with
+  frequency_domain_source_model: bilby.gw.source.lal_binary_black_hole_individual_modes
+  time_domain_source_model: None
+  parameter_conversion: bilby.gw.conversion.convert_to_lal_binary_black_hole_parameters
+12:12 INFO    : Waveform generator initiated with
+  frequency_domain_source_model: bilby.gw.source.lal_binary_black_hole_individual_modes
+  time_domain_source_model: None
+  parameter_conversion: bilby.gw.conversion.convert_to_lal_binary_black_hole_parameters
+12:12 INFO    : Waveform generator initiated with
+  frequency_domain_source_model: bilby.gw.source.lal_binary_black_hole_individual_modes
+  time_domain_source_model: None
+  parameter_conversion: bilby.gw.conversion.convert_to_lal_binary_black_hole_parameters
+12:12 INFO    : Waveform generator initiated with
+  frequency_domain_source_model: bilby.gw.source.lal_binary_black_hole_individual_modes
+  time_domain_source_model: None
+  parameter_conversion: bilby.gw.conversion.convert_to_lal_binary_black_hole_parameters
+12:12 INFO    : Waveform generator initiated with
+  frequency_domain_source_model: bilby.gw.source.lal_binary_black_hole_individual_modes
+  time_domain_source_model: None
+  parameter_conversion: bilby.gw.conversion.convert_to_lal_binary_black_hole_parameters
+13:07 INFO    : Samples saved to ET_Delta_v5/BNS_reweight_result_subset.json.

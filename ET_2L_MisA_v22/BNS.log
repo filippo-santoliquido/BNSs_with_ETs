@@ -1,0 +1,92 @@
+13:08 INFO    : Source injected at redshift = 0.009
+13:08 INFO    : f_{ISCO} = 1687.8 Hz
+13:08 INFO    : Source duration = 4496 s + 400 s
+13:08 INFO    : Waveform generator initiated with
+  frequency_domain_source_model: bilby.gw.source.lal_binary_black_hole_individual_modes
+  time_domain_source_model: None
+  parameter_conversion: bilby.gw.conversion.convert_to_lal_binary_black_hole_parameters
+13:08 INFO    : Generating waveform with injection parameters = {'ra': 3.44616, 'dec': -0.408084, 'theta_jn': 0.3490658503988659, 'psi': 1.57, 'phase': 1.57, 'geocent_time': 1187008882.4, 'luminosity_distance': 40, 'chi_1': 0.0029, 'chi_2': 0.0014, 'mass_ratio': 0.8648648648648649, 'chirp_mass': 1.2083083904233556, 'total_mass': 2.7847465762199057, 'mass_1': 1.4932699031903842, 'mass_2': 1.2914766730295215, 'a_1': 0.0029, 'cos_tilt_1': 1.0, 'a_2': 0.0014, 'cos_tilt_2': 1.0, 'phi_jl': 0.0, 'phi_12': 0.0, 'tilt_1': 0.0, 'tilt_2': 0.0}
+13:09 INFO    : Saving data
+13:12 INFO    : Injected optimal SNR in ET_1L_IT is 489.6.
+13:12 INFO    : Injected optimal SNR in ET_1L_DE is 530.5.
+13:13 INFO    : Network optimal SNR is 721.9.
+13:13 INFO    : Using aligned spin prior
+13:13 INFO    : No prior given, using default BBH priors in /data03/santoliquido/BNSs_with_ETs/bilby-x-g/bilby/gw/prior_files/aligned_spins_bbh.prior.
+13:13 INFO    : validate_prior = True
+13:13 INFO    : Waveform generator initiated with
+  frequency_domain_source_model: bilby.gw.source.lal_binary_black_hole_relative_binning_individual_modes
+  time_domain_source_model: None
+  parameter_conversion: bilby.gw.conversion.convert_to_lal_binary_black_hole_parameters
+13:14 INFO    : Initial fiducial waveforms set up
+13:14 INFO    : Set up 1253 bins between 6 Hz and 4089.999777580071 Hz
+13:41 INFO    : Summary Data Obtained
+13:41 INFO    : Fiducial likelihood: 260551.4732
+13:41 INFO    : Running for label 'BNS', output will be saved to 'ET_2L_MisA_v22'
+13:41 INFO    : Using lal version 7.6.0
+13:41 INFO    : Using lal git version Branch: None;Tag: lal-v7.6.0;Id: 43d3b7d8137d11b0dd40905636c9f1628d5cbde2;;Builder: Adam Mercer <adam.mercer@ligo.org>;Repository status: CLEAN: All modifications committed
+13:41 INFO    : Using lalsimulation version 6.0.0
+13:41 INFO    : Using lalsimulation git version Branch: None;Tag: lalsimulation-v6.0.0;Id: 5fd08c4d441c0684ae5ab3bffaad442240e30461;;Builder: Adam Mercer <adam.mercer@ligo.org>;Repository status: CLEAN: All modifications committed
+13:41 INFO    : Analysis priors:
+13:41 INFO    : mass_ratio=Uniform(minimum=0.5, maximum=1, name='mass_ratio', latex_label='$q$', unit=None, boundary=None)
+13:41 INFO    : chirp_mass=Uniform(minimum=1.2073083904233557, maximum=1.2093083904233555, name='chirp_mass', latex_label='$\\mathcal{M}$', unit='M$_\\odot$', boundary=None)
+13:41 INFO    : luminosity_distance=bilby.gw.prior.UniformSourceFrame(minimum=25.0, maximum=4000.0, cosmology='Planck18', name='luminosity_distance', latex_label='$D_\\mathrm{L}$', unit='Mpc', boundary=None)
+13:41 INFO    : dec=Cosine(minimum=-1.5707963267948966, maximum=1.5707963267948966, name='dec', latex_label='$\\mathrm{DEC}$', unit=None, boundary=None)
+13:41 INFO    : ra=Uniform(minimum=0, maximum=6.283185307179586, name='ra', latex_label='$\\mathrm{RA}$', unit=None, boundary='periodic')
+13:41 INFO    : theta_jn=Sine(minimum=0, maximum=3.141592653589793, name='theta_jn', latex_label='$\\theta_{JN}$', unit=None, boundary=None)
+13:41 INFO    : psi=Uniform(minimum=0, maximum=3.141592653589793, name='psi', latex_label='$\\psi$', unit=None, boundary='periodic')
+13:41 INFO    : phase=Uniform(minimum=0, maximum=6.283185307179586, name='phase', latex_label='$\\phi$', unit=None, boundary='periodic')
+13:41 INFO    : chi_1=bilby.gw.prior.AlignedSpin(a_prior=Uniform(minimum=0, maximum=0.05, name=None, latex_label=None, unit=None, boundary=None), z_prior=Uniform(minimum=-1, maximum=1, name=None, latex_label=None, unit=None, boundary=None), name='chi_1', latex_label='$\\chi_1$', unit=None, boundary=None, minimum=-0.05, maximum=0.05)
+13:41 INFO    : chi_2=bilby.gw.prior.AlignedSpin(a_prior=Uniform(minimum=0, maximum=0.05, name=None, latex_label=None, unit=None, boundary=None), z_prior=Uniform(minimum=-1, maximum=1, name=None, latex_label=None, unit=None, boundary=None), name='chi_2', latex_label='$\\chi_2$', unit=None, boundary=None, minimum=-0.05, maximum=0.05)
+13:41 INFO    : geocent_time=Uniform(minimum=1187008882.3000002, maximum=1187008882.5, name='geocent_time', latex_label='$t_{\\mathrm{geocent}}$', unit='$s$', boundary=None)
+13:41 INFO    : fiducial=0
+13:41 INFO    : Analysis likelihood class: <class 'bilby.gw.likelihood.relative.RelativeBinningGravitationalWaveTransientNextGenerationModebyMode'>
+13:41 INFO    : Analysis likelihood noise evidence: -260551.48101572256
+13:41 INFO    : Single likelihood evaluation took 7.790e-03 s
+13:41 INFO    : Using sampler Nessai with kwargs {'n_steps': 10, 'n_accept': None, 'step_type': 'gaussian', 'step_kwargs': None, 'plot_chain': False, 'plot_history': False, 'enforce_likelihood_threshold': False, 'ensemble_fraction': 0.5, 'rng': None, 'flow_config': None, 'training_config': None, 'output': 'ET_2L_MisA_v22/BNS_nessai/', 'poolsize': 1000, 'plot': True, 'check_acceptance': False, 'max_poolsize_scale': 10, 'update_poolsize': True, 'accumulate_weights': False, 'save_training_data': False, 'reparameterisations': None, 'fallback_reparameterisation': 'zscore', 'use_default_reparameterisations': None, 'reverse_reparameterisations': False, 'map_to_unit_hypercube': False, 'max_n_clusters': None, 'latent_prior': 'truncated_gaussian', 'latent_temperature': None, 'constant_volume_mode': True, 'volume_fraction': 0.95, 'fuzz': 1.0, 'fixed_radius': False, 'drawsize': None, 'truncate_log_q': False, 'expansion_fraction': 4.0, 'min_radius': False, 'max_radius': 50.0, 'compute_radius_with_all': False, 'augment_dims': 1, 'generate_augment': 'gaussian', 'marginalise_augment': False, 'n_marg': 50, 'nlive': 2500, 'stopping': 0.1, 'max_iteration': None, 'checkpointing': True, 'checkpoint_interval': 600, 'checkpoint_on_iteration': False, 'checkpoint_on_training': False, 'checkpoint_callback': None, 'logging_interval': 60, 'log_on_iteration': False, 'resume_file': 'nested_sampler_resume.pkl', 'seed': None, 'pool': None, 'close_pool': None, 'n_pool': 6, 'proposal_plots': False, 'prior_sampling': False, 'analytic_priors': False, 'maximum_uninformed': None, 'uninformed_proposal': None, 'uninformed_acceptance_threshold': None, 'uninformed_proposal_kwargs': None, 'flow_proposal_class': None, 'flow_class': None, 'training_frequency': None, 'train_on_empty': True, 'cooldown': 200, 'memory': False, 'reset_weights': False, 'reset_permutations': False, 'reset_flow': False, 'retrain_acceptance': True, 'reset_acceptance': False, 'acceptance_threshold': 0.01, 'shrinkage_expectation': 'logt', 'trace_parameters': None, 'importance_nested_sampler': False, 'resume': True, 'resume_data': None, 'weights_file': None, 'weights_path': None, 'exit_code': 130, 'pytorch_threads': 1, 'eps': None, 'torch_dtype': None, 'disable_vectorisation': False, 'likelihood_chunksize': None, 'allow_multi_valued_likelihood': None, 'parallelise_prior': None, 'result_extension': 'hdf5', 'plot_indices': True, 'plot_posterior': False, 'plot_logXlogL': True, 'posterior_sampling_method': None, 'nessai_log_level': None, 'nessai_logging_stream': 'stdout', 'nessai_plot': True}
+04-20 13:41 nessai INFO    : Running Nessai version 0.15.2
+04-20 13:41 nessai INFO    : Starting multiprocessing pool with 6 processes
+04-20 13:41 nessai INFO    : Initialising nested sampler
+04-20 13:41 nessai WARNING : Multiprocessing pool has already been configured.
+04-20 13:41 nessai WARNING : Removing unused keyword arguments ({'step_type', 'ensemble_fraction', 'augment_dims', 'n_steps', 'generate_augment', 'max_n_clusters', 'plot_chain', 'marginalise_augment', 'step_kwargs', 'n_marg', 'plot_history', 'n_accept'}) from kwargs for FlowProposal. These are valid keyword arguments but correspond to other proposal classes.
+04-20 13:41 nessai INFO    : Passing kwargs to FlowProposal: {'enforce_likelihood_threshold': False, 'training_config': None, 'poolsize': 1000, 'check_acceptance': False, 'max_poolsize_scale': 10, 'update_poolsize': True, 'accumulate_weights': False, 'save_training_data': False, 'reparameterisations': None, 'fallback_reparameterisation': 'zscore', 'use_default_reparameterisations': None, 'reverse_reparameterisations': False, 'map_to_unit_hypercube': False, 'latent_prior': 'truncated_gaussian', 'latent_temperature': None, 'constant_volume_mode': True, 'volume_fraction': 0.95, 'fuzz': 1.0, 'fixed_radius': False, 'drawsize': None, 'truncate_log_q': False, 'expansion_fraction': 4.0, 'min_radius': False, 'max_radius': 50.0, 'compute_radius_with_all': False}
+04-20 13:41 nessai WARNING : Signal handling is disabled. nessai will not automatically checkpoint when exited.
+04-20 13:41 nessai INFO    : No reparameterisations provided, using default reparameterisations included in FlowProposal
+04-20 13:41 nessai INFO    : Adding reparameterisations from: {}
+04-20 13:41 nessai INFO    : Assuming fallback reparameterisation (ScaleAndShift) for ['mass_ratio', 'chirp_mass', 'luminosity_distance', 'dec', 'ra', 'theta_jn', 'psi', 'phase', 'chi_1', 'chi_2', 'geocent_time'] with kwargs: {'estimate_scale': True, 'estimate_shift': True, 'prior_bounds': {'mass_ratio': array([0.5, 1. ]), 'chirp_mass': array([1.20730839, 1.20930839]), 'luminosity_distance': array([  25., 4000.]), 'dec': array([-1.57079633,  1.57079633]), 'ra': array([0.        , 6.28318531]), 'theta_jn': array([0.        , 3.14159265]), 'psi': array([0.        , 3.14159265]), 'phase': array([0.        , 6.28318531]), 'chi_1': array([-0.05,  0.05]), 'chi_2': array([-0.05,  0.05]), 'geocent_time': array([1.18700888e+09, 1.18700888e+09])}}.
+04-20 13:41 nessai INFO    : x space parameters: ['mass_ratio', 'chirp_mass', 'luminosity_distance', 'dec', 'ra', 'theta_jn', 'psi', 'phase', 'chi_1', 'chi_2', 'geocent_time']
+04-20 13:41 nessai INFO    : x prime space parameters: ['mass_ratio_prime', 'chirp_mass_prime', 'luminosity_distance_prime', 'dec_prime', 'ra_prime', 'theta_jn_prime', 'psi_prime', 'phase_prime', 'chi_1_prime', 'chi_2_prime', 'geocent_time_prime']
+04-20 13:41 nessai INFO    : Overwriting fuzz factor with expansion fraction
+04-20 13:41 nessai INFO    : New fuzz factor: 1.1575579117706545
+04-20 13:41 nessai INFO    : Verifying rescaling functions
+04-20 13:41 nessai INFO    : Rescaling functions are invertible
+04-20 13:41 nessai INFO    : Populating initial live points
+04-20 13:41 nessai INFO    : Populated 250 / 2500 live points
+04-20 13:41 nessai INFO    : Populated 500 / 2500 live points
+04-20 13:41 nessai INFO    : Populated 750 / 2500 live points
+04-20 13:41 nessai INFO    : Populated 1000 / 2500 live points
+04-20 13:41 nessai INFO    : Populated 1250 / 2500 live points
+04-20 13:41 nessai INFO    : Populated 1500 / 2500 live points
+04-20 13:41 nessai INFO    : Populated 1750 / 2500 live points
+04-20 13:41 nessai INFO    : Populated 2000 / 2500 live points
+04-20 13:41 nessai INFO    : Populated 2250 / 2500 live points
+04-20 13:41 nessai INFO    : Populated 2500 / 2500 live points
+04-20 13:41 nessai INFO    : Starting nested sampling loop
+04-20 13:42 nessai INFO    : it:  2500: Rolling KS test: D=0.0252, p-value=0.04108
+04-20 13:42 nessai INFO    : it:  5000: Rolling KS test: D=0.0108, p-value=0.5541
+04-20 13:42 nessai INFO    : Switching to FlowProposal
+04-20 13:43 nessai INFO    : it:  5420: n eval: 24954 H: 7.28 dlogZ: 11983.399 logZ: 195.482 +/- 0.054 logLmax: 12181.05
+04-20 13:44 nessai INFO    : it:  6752: n eval: 33145 H: 7.92 dlogZ: 24176.795 logZ: 475.298 +/- 0.056 logLmax: 24654.79
+04-20 13:45 nessai INFO    : it:  7500: Rolling KS test: D=0.0204, p-value=0.1231
+04-20 13:45 nessai INFO    : it:  7580: n eval: 39544 H: 8.65 dlogZ: 23973.621 logZ: 678.141 +/- 0.059 logLmax: 24654.79
+04-20 13:46 nessai INFO    : it:  8325: n eval: 46443 H: 9.06 dlogZ: 23758.651 logZ: 892.814 +/- 0.060 logLmax: 24654.79
+04-20 13:48 nessai INFO    : it:  9081: n eval: 53955 H: 9.14 dlogZ: 23526.147 logZ: 1125.016 +/- 0.060 logLmax: 24654.79
+04-20 13:49 nessai INFO    : it:  9834: n eval: 61748 H: 9.84 dlogZ: 23250.239 logZ: 1400.622 +/- 0.063 logLmax: 24654.79
+04-20 13:49 nessai INFO    : it: 10000: Rolling KS test: D=0.0176, p-value=0.21
+04-20 13:51 nessai INFO    : it: 10543: n eval: 70221 H: 9.66 dlogZ: 22999.060 logZ: 1651.518 +/- 0.062 logLmax: 24654.79
+04-20 13:52 nessai INFO    : Checkpointing nested sampling
+04-20 13:53 nessai INFO    : it: 11214: n eval: 80735 H: 10.72 dlogZ: 22731.413 logZ: 1918.896 +/- 0.065 logLmax: 24654.79
+04-20 13:54 nessai INFO    : it: 11591: n eval: 86174 H: 10.28 dlogZ: 22561.833 logZ: 2088.326 +/- 0.064 logLmax: 24654.79
+04-20 13:56 nessai INFO    : it: 12279: n eval: 96546 H: 10.58 dlogZ: 30524.791 logZ: 2387.971 +/- 0.065 logLmax: 32917.67
+04-20 13:56 nessai INFO    : it: 12500: Rolling KS test: D=0.0256, p-value=0.0371
+04-20 13:58 nessai INFO    : it: 12909: n eval: 107317 H: 11.52 dlogZ: 32898.299 logZ: 2704.346 +/- 0.068 logLmax: 35607.81
+04-20 13:59 nessai INFO    : it: 13206: n eval: 114046 H: 11.46 dlogZ: 32730.656 logZ: 2871.870 +/- 0.068 logLmax: 35607.81

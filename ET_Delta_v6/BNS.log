@@ -909,3 +909,114 @@
 04-10 08:39 nessai INFO    : it: 85390: n eval: 6697566 H: 28.71 dlogZ: 0.194 logZ: 647.647 +/- 0.107 logLmax: 680.26
 04-10 08:41 nessai INFO    : it: 85455: n eval: 6707566 H: 28.71 dlogZ: 0.190 logZ: 647.648 +/- 0.107 logLmax: 680.26
 04-10 08:43 nessai INFO    : it: 85490: n eval: 6717566 H: 28.72 dlogZ: 0.187 logZ: 647.649 +/- 0.107 logLmax: 680.26
+04-10 08:45 nessai INFO    : it: 85548: n eval: 6727566 H: 28.72 dlogZ: 0.183 logZ: 647.650 +/- 0.107 logLmax: 680.26
+04-10 08:47 nessai INFO    : it: 85590: n eval: 6737566 H: 28.72 dlogZ: 0.180 logZ: 647.651 +/- 0.107 logLmax: 680.26
+04-10 08:49 nessai INFO    : Checkpointing nested sampling
+04-10 08:49 nessai INFO    : it: 85645: n eval: 6747566 H: 28.72 dlogZ: 0.176 logZ: 647.652 +/- 0.107 logLmax: 680.26
+04-10 08:51 nessai INFO    : it: 85700: n eval: 6757566 H: 28.72 dlogZ: 0.173 logZ: 647.654 +/- 0.107 logLmax: 680.26
+04-10 08:53 nessai INFO    : it: 85755: n eval: 6767566 H: 28.72 dlogZ: 0.169 logZ: 647.655 +/- 0.107 logLmax: 680.26
+04-10 08:55 nessai INFO    : it: 85802: n eval: 6777566 H: 28.73 dlogZ: 0.166 logZ: 647.656 +/- 0.107 logLmax: 680.26
+04-10 08:58 nessai INFO    : it: 85850: n eval: 6787566 H: 28.73 dlogZ: 0.163 logZ: 647.657 +/- 0.107 logLmax: 680.26
+04-10 09:00 nessai INFO    : Checkpointing nested sampling
+04-10 09:00 nessai INFO    : it: 85893: n eval: 6797566 H: 28.73 dlogZ: 0.160 logZ: 647.657 +/- 0.107 logLmax: 680.26
+04-10 09:02 nessai INFO    : it: 85929: n eval: 6807566 H: 28.73 dlogZ: 0.158 logZ: 647.658 +/- 0.107 logLmax: 680.26
+04-10 09:04 nessai INFO    : it: 85959: n eval: 6817566 H: 28.73 dlogZ: 0.156 logZ: 647.659 +/- 0.107 logLmax: 680.26
+04-10 09:06 nessai INFO    : it: 86016: n eval: 6827566 H: 28.73 dlogZ: 0.153 logZ: 647.660 +/- 0.107 logLmax: 680.26
+04-10 09:08 nessai INFO    : it: 86047: n eval: 6837566 H: 28.73 dlogZ: 0.151 logZ: 647.660 +/- 0.107 logLmax: 680.26
+04-10 09:10 nessai INFO    : Checkpointing nested sampling
+04-10 09:10 nessai INFO    : it: 86081: n eval: 6847566 H: 28.73 dlogZ: 0.149 logZ: 647.661 +/- 0.107 logLmax: 680.26
+04-10 09:12 nessai INFO    : it: 86124: n eval: 6857566 H: 28.74 dlogZ: 0.146 logZ: 647.662 +/- 0.107 logLmax: 680.26
+04-10 09:14 nessai INFO    : it: 86166: n eval: 6867566 H: 28.74 dlogZ: 0.144 logZ: 647.663 +/- 0.107 logLmax: 680.26
+04-10 09:16 nessai INFO    : it: 86207: n eval: 6877566 H: 28.74 dlogZ: 0.142 logZ: 647.663 +/- 0.107 logLmax: 680.26
+04-10 09:18 nessai INFO    : it: 86245: n eval: 6887566 H: 28.74 dlogZ: 0.140 logZ: 647.664 +/- 0.107 logLmax: 680.26
+04-10 09:20 nessai INFO    : Checkpointing nested sampling
+04-10 09:20 nessai INFO    : it: 86292: n eval: 6897566 H: 28.74 dlogZ: 0.137 logZ: 647.665 +/- 0.107 logLmax: 680.26
+04-10 09:22 nessai INFO    : it: 86340: n eval: 6907566 H: 28.74 dlogZ: 0.135 logZ: 647.666 +/- 0.107 logLmax: 680.26
+04-10 09:24 nessai INFO    : it: 86388: n eval: 6917566 H: 28.74 dlogZ: 0.132 logZ: 647.666 +/- 0.107 logLmax: 680.26
+04-10 09:26 nessai INFO    : it: 86433: n eval: 6927566 H: 28.74 dlogZ: 0.130 logZ: 647.667 +/- 0.107 logLmax: 680.26
+04-10 09:28 nessai INFO    : it: 86478: n eval: 6937566 H: 28.75 dlogZ: 0.128 logZ: 647.668 +/- 0.107 logLmax: 680.26
+04-10 09:30 nessai INFO    : Checkpointing nested sampling
+04-10 09:30 nessai INFO    : it: 86524: n eval: 6947566 H: 28.75 dlogZ: 0.125 logZ: 647.669 +/- 0.107 logLmax: 680.26
+04-10 09:33 nessai INFO    : it: 86562: n eval: 6957566 H: 28.75 dlogZ: 0.123 logZ: 647.669 +/- 0.107 logLmax: 680.26
+04-10 09:35 nessai INFO    : it: 86580: n eval: 6967566 H: 28.75 dlogZ: 0.123 logZ: 647.670 +/- 0.107 logLmax: 680.26
+04-10 09:37 nessai INFO    : it: 86610: n eval: 6977566 H: 28.75 dlogZ: 0.121 logZ: 647.670 +/- 0.107 logLmax: 680.26
+04-10 09:39 nessai INFO    : it: 86633: n eval: 6987566 H: 28.75 dlogZ: 0.120 logZ: 647.670 +/- 0.107 logLmax: 680.26
+04-10 09:41 nessai INFO    : Checkpointing nested sampling
+04-10 09:41 nessai INFO    : it: 86682: n eval: 6997566 H: 28.75 dlogZ: 0.118 logZ: 647.671 +/- 0.107 logLmax: 680.26
+04-10 09:43 nessai INFO    : it: 86727: n eval: 7007566 H: 28.75 dlogZ: 0.116 logZ: 647.672 +/- 0.107 logLmax: 680.26
+04-10 09:45 nessai INFO    : it: 86772: n eval: 7017566 H: 28.75 dlogZ: 0.114 logZ: 647.673 +/- 0.107 logLmax: 680.26
+04-10 09:47 nessai INFO    : it: 86820: n eval: 7027566 H: 28.75 dlogZ: 0.112 logZ: 647.673 +/- 0.107 logLmax: 680.26
+04-10 09:49 nessai INFO    : it: 86881: n eval: 7037566 H: 28.76 dlogZ: 0.109 logZ: 647.674 +/- 0.107 logLmax: 680.26
+04-10 09:51 nessai INFO    : Checkpointing nested sampling
+04-10 09:51 nessai INFO    : it: 86923: n eval: 7047566 H: 28.76 dlogZ: 0.107 logZ: 647.675 +/- 0.107 logLmax: 680.26
+04-10 09:53 nessai INFO    : it: 86970: n eval: 7057566 H: 28.76 dlogZ: 0.105 logZ: 647.675 +/- 0.107 logLmax: 680.26
+04-10 09:56 nessai INFO    : it: 87017: n eval: 7067566 H: 28.76 dlogZ: 0.103 logZ: 647.676 +/- 0.107 logLmax: 680.26
+04-10 09:58 nessai INFO    : it: 87042: n eval: 7077566 H: 28.76 dlogZ: 0.102 logZ: 647.676 +/- 0.107 logLmax: 680.26
+04-10 10:00 nessai INFO    : it: 87092: n eval: 7087566 H: 28.76 dlogZ: 0.100 logZ: 647.677 +/- 0.107 logLmax: 680.26
+04-10 10:00 nessai INFO    : Stopping with difference_log_evidence=0.100
+04-10 10:00 nessai INFO    : Finalising
+04-10 10:00 nessai INFO    : Final ln-evidence: 647.721 +/- 0.107
+04-10 10:00 nessai INFO    : Information: 28.85
+04-10 10:00 nessai INFO    : Final KS test: D=0.006806, p-value=0.0003118
+04-10 10:00 nessai WARNING : Final p-value for the insertion indices is less than 0.05, this could be an indication of problems during sampling. Consider checking the diagnostic plots.
+04-10 10:00 nessai INFO    : Checkpointing nested sampling
+04-10 10:00 nessai INFO    : Total sampling time: 1 day, 0:16:48.727745
+04-10 10:00 nessai INFO    : Total training time: 0:15:28.774550
+04-10 10:00 nessai INFO    : Total population time: 21:31:04.432400
+04-10 10:00 nessai INFO    : Total likelihood evaluations: 7087566
+04-10 10:00 nessai INFO    : Time spent evaluating likelihood: 2:28:25.217034
+04-10 10:00 nessai INFO    : Total sampling time: 1 day, 0:16:48.727745
+04-10 10:00 nessai INFO    : Total likelihood evaluations: 7087566
+04-10 10:00 nessai INFO    : Starting post processing
+04-10 10:00 nessai INFO    : Computing posterior samples
+04-10 10:00 nessai INFO    : Effective sample size: 17534.3
+04-10 10:00 nessai INFO    : Producing posterior samples using rejection sampling
+04-10 10:00 nessai INFO    : Expect 12299.638639913997 samples from rejection sampling
+04-10 10:00 nessai INFO    : Returned 12257 posterior samples
+04-10 10:00 nessai INFO    : Starting to close worker pool.
+04-10 10:00 nessai INFO    : Finished closing worker pool.
+10:00 INFO    : Sampling time: 1 day, 0:16:48.727745
+10:00 INFO    : Computing per-detector log likelihoods.
+10:00 INFO    : Using a pool with size 6 for nsamples=12257
+10:00 INFO    : Generating sky frame parameters.
+10:00 INFO    : Computing SNRs for every sample.
+10:00 INFO    : Using a pool with size 6 for nsamples=12257
+10:01 INFO    : Summary of results:
+nsamples: 12257
+ln_noise_evidence: -680.456
+ln_evidence: -32.735 +/-  0.107
+ln_bayes_factor: 647.721 +/-  0.107
+
+10:01 INFO    : Reading samples for skymap
+10:01 INFO    : Taking random subsample of chain
+10:01 INFO    : Initialising skymap class
+10:01 INFO    : Pickling skymap to /data03/santoliquido/BNSs_with_ETs/ET_Delta_v6/BNS_skypost.obj
+10:01 INFO    : Making skymap
+10:01 INFO    : Saving skymap fits-file to /data03/santoliquido/BNSs_with_ETs/ET_Delta_v6/BNS_skymap.fits
+10:01 INFO    : Generating 2D projected skymap to /data03/santoliquido/BNSs_with_ETs/ET_Delta_v6/BNS_skymap.png
+10:01 INFO    : Evaluating correct likelihood for a subset of posterior samples
+10:02 INFO    : Waveform generator initiated with
+  frequency_domain_source_model: bilby.gw.source.lal_binary_black_hole_individual_modes
+  time_domain_source_model: None
+  parameter_conversion: bilby.gw.conversion.convert_to_lal_binary_black_hole_parameters
+10:02 INFO    : Waveform generator initiated with
+  frequency_domain_source_model: bilby.gw.source.lal_binary_black_hole_individual_modes
+  time_domain_source_model: None
+  parameter_conversion: bilby.gw.conversion.convert_to_lal_binary_black_hole_parameters
+10:02 INFO    : Waveform generator initiated with
+  frequency_domain_source_model: bilby.gw.source.lal_binary_black_hole_individual_modes
+  time_domain_source_model: None
+  parameter_conversion: bilby.gw.conversion.convert_to_lal_binary_black_hole_parameters
+10:02 INFO    : Waveform generator initiated with
+  frequency_domain_source_model: bilby.gw.source.lal_binary_black_hole_individual_modes
+  time_domain_source_model: None
+  parameter_conversion: bilby.gw.conversion.convert_to_lal_binary_black_hole_parameters
+10:02 INFO    : Waveform generator initiated with
+  frequency_domain_source_model: bilby.gw.source.lal_binary_black_hole_individual_modes
+  time_domain_source_model: None
+  parameter_conversion: bilby.gw.conversion.convert_to_lal_binary_black_hole_parameters
+10:02 INFO    : Waveform generator initiated with
+  frequency_domain_source_model: bilby.gw.source.lal_binary_black_hole_individual_modes
+  time_domain_source_model: None
+  parameter_conversion: bilby.gw.conversion.convert_to_lal_binary_black_hole_parameters
+11:02 INFO    : Samples saved to ET_Delta_v6/BNS_reweight_result_subset.json.

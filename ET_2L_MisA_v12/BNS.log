@@ -1,0 +1,401 @@
+10:50 INFO    : Source injected at redshift = 0.198
+10:50 INFO    : f_{ISCO} = 1421.7 Hz
+10:50 INFO    : Source duration = 4496 s + 400 s
+10:50 INFO    : Waveform generator initiated with
+  frequency_domain_source_model: bilby.gw.source.lal_binary_black_hole_individual_modes
+  time_domain_source_model: None
+  parameter_conversion: bilby.gw.conversion.convert_to_lal_binary_black_hole_parameters
+10:50 INFO    : Generating waveform with injection parameters = {'ra': 3.44616, 'dec': -0.408084, 'theta_jn': 0.6981317007977318, 'psi': 1.57, 'phase': 1.57, 'geocent_time': 1187008882.4, 'luminosity_distance': 1000, 'chi_1': 0.0029, 'chi_2': 0.0014, 'mass_ratio': 0.8648648648648649, 'chirp_mass': 1.4344739953079455, 'total_mass': 3.305982627258497, 'mass_1': 1.7727732928777447, 'mass_2': 1.5332093343807522, 'a_1': 0.0029, 'cos_tilt_1': 1.0, 'a_2': 0.0014, 'cos_tilt_2': 1.0, 'phi_jl': 0.0, 'phi_12': 0.0, 'tilt_1': 0.0, 'tilt_2': 0.0}
+10:52 INFO    : Injected optimal SNR in ET_1L_IT is 18.7.
+10:52 INFO    : Injected optimal SNR in ET_1L_DE is 20.2.
+10:52 INFO    : Network optimal SNR is 27.5.
+10:52 INFO    : Using aligned spin prior
+10:52 INFO    : No prior given, using default BBH priors in /data03/santoliquido/BNSs_with_ETs/bilby-x-g/bilby/gw/prior_files/aligned_spins_bbh.prior.
+10:53 INFO    : validate_prior = True
+10:53 INFO    : Waveform generator initiated with
+  frequency_domain_source_model: bilby.gw.source.lal_binary_black_hole_relative_binning_individual_modes
+  time_domain_source_model: None
+  parameter_conversion: bilby.gw.conversion.convert_to_lal_binary_black_hole_parameters
+10:54 INFO    : Initial fiducial waveforms set up
+10:54 INFO    : Set up 626 bins between 6 Hz and 4089.999777580071 Hz
+11:08 INFO    : Summary Data Obtained
+11:08 INFO    : Fiducial likelihood: 378.7602
+11:08 INFO    : Running for label 'BNS', output will be saved to 'ET_2L_MisA_v12'
+11:08 INFO    : Using lal version 7.6.0
+11:08 INFO    : Using lal git version Branch: None;Tag: lal-v7.6.0;Id: 43d3b7d8137d11b0dd40905636c9f1628d5cbde2;;Builder: Adam Mercer <adam.mercer@ligo.org>;Repository status: CLEAN: All modifications committed
+11:08 INFO    : Using lalsimulation version 6.0.0
+11:08 INFO    : Using lalsimulation git version Branch: None;Tag: lalsimulation-v6.0.0;Id: 5fd08c4d441c0684ae5ab3bffaad442240e30461;;Builder: Adam Mercer <adam.mercer@ligo.org>;Repository status: CLEAN: All modifications committed
+11:08 INFO    : Analysis priors:
+11:08 INFO    : mass_ratio=Uniform(minimum=0.5, maximum=1, name='mass_ratio', latex_label='$q$', unit=None, boundary=None)
+11:08 INFO    : chirp_mass=Uniform(minimum=1.4334739953079456, maximum=1.4354739953079454, name='chirp_mass', latex_label='$\\mathcal{M}$', unit='M$_\\odot$', boundary=None)
+11:08 INFO    : luminosity_distance=bilby.gw.prior.UniformSourceFrame(minimum=15.0, maximum=4000.0, cosmology='Planck18', name='luminosity_distance', latex_label='$D_\\mathrm{L}$', unit='Mpc', boundary=None)
+11:08 INFO    : dec=Cosine(minimum=-1.5707963267948966, maximum=1.5707963267948966, name='dec', latex_label='$\\mathrm{DEC}$', unit=None, boundary=None)
+11:08 INFO    : ra=Uniform(minimum=0, maximum=6.283185307179586, name='ra', latex_label='$\\mathrm{RA}$', unit=None, boundary='periodic')
+11:08 INFO    : theta_jn=Sine(minimum=0, maximum=3.141592653589793, name='theta_jn', latex_label='$\\theta_{JN}$', unit=None, boundary=None)
+11:08 INFO    : psi=Uniform(minimum=0, maximum=3.141592653589793, name='psi', latex_label='$\\psi$', unit=None, boundary='periodic')
+11:08 INFO    : phase=Uniform(minimum=0, maximum=6.283185307179586, name='phase', latex_label='$\\phi$', unit=None, boundary='periodic')
+11:08 INFO    : chi_1=bilby.gw.prior.AlignedSpin(a_prior=Uniform(minimum=0, maximum=0.05, name=None, latex_label=None, unit=None, boundary=None), z_prior=Uniform(minimum=-1, maximum=1, name=None, latex_label=None, unit=None, boundary=None), name='chi_1', latex_label='$\\chi_1$', unit=None, boundary=None, minimum=-0.05, maximum=0.05)
+11:08 INFO    : chi_2=bilby.gw.prior.AlignedSpin(a_prior=Uniform(minimum=0, maximum=0.05, name=None, latex_label=None, unit=None, boundary=None), z_prior=Uniform(minimum=-1, maximum=1, name=None, latex_label=None, unit=None, boundary=None), name='chi_2', latex_label='$\\chi_2$', unit=None, boundary=None, minimum=-0.05, maximum=0.05)
+11:08 INFO    : geocent_time=Uniform(minimum=1187008882.3000002, maximum=1187008882.5, name='geocent_time', latex_label='$t_{\\mathrm{geocent}}$', unit='$s$', boundary=None)
+11:08 INFO    : fiducial=0
+11:08 INFO    : Analysis likelihood class: <class 'bilby.gw.likelihood.relative.RelativeBinningGravitationalWaveTransientNextGenerationModebyMode'>
+11:08 INFO    : Analysis likelihood noise evidence: -378.7601671275647
+11:08 INFO    : Single likelihood evaluation took 4.926e-03 s
+11:08 INFO    : Using sampler Nessai with kwargs {'n_steps': 10, 'n_accept': None, 'step_type': 'gaussian', 'step_kwargs': None, 'plot_chain': False, 'plot_history': False, 'enforce_likelihood_threshold': False, 'ensemble_fraction': 0.5, 'rng': None, 'flow_config': None, 'training_config': None, 'output': 'ET_2L_MisA_v12/BNS_nessai/', 'poolsize': 1000, 'plot': True, 'check_acceptance': False, 'max_poolsize_scale': 10, 'update_poolsize': True, 'accumulate_weights': False, 'save_training_data': False, 'reparameterisations': None, 'fallback_reparameterisation': 'zscore', 'use_default_reparameterisations': None, 'reverse_reparameterisations': False, 'map_to_unit_hypercube': False, 'max_n_clusters': None, 'latent_prior': 'truncated_gaussian', 'latent_temperature': None, 'constant_volume_mode': True, 'volume_fraction': 0.95, 'fuzz': 1.0, 'fixed_radius': False, 'drawsize': None, 'truncate_log_q': False, 'expansion_fraction': 4.0, 'min_radius': False, 'max_radius': 50.0, 'compute_radius_with_all': False, 'augment_dims': 1, 'generate_augment': 'gaussian', 'marginalise_augment': False, 'n_marg': 50, 'nlive': 2500, 'stopping': 0.1, 'max_iteration': None, 'checkpointing': True, 'checkpoint_interval': 600, 'checkpoint_on_iteration': False, 'checkpoint_on_training': False, 'checkpoint_callback': None, 'logging_interval': 60, 'log_on_iteration': False, 'resume_file': 'nested_sampler_resume.pkl', 'seed': None, 'pool': None, 'close_pool': None, 'n_pool': 6, 'proposal_plots': False, 'prior_sampling': False, 'analytic_priors': False, 'maximum_uninformed': None, 'uninformed_proposal': None, 'uninformed_acceptance_threshold': None, 'uninformed_proposal_kwargs': None, 'flow_proposal_class': None, 'flow_class': None, 'training_frequency': None, 'train_on_empty': True, 'cooldown': 200, 'memory': False, 'reset_weights': False, 'reset_permutations': False, 'reset_flow': False, 'retrain_acceptance': True, 'reset_acceptance': False, 'acceptance_threshold': 0.01, 'shrinkage_expectation': 'logt', 'trace_parameters': None, 'importance_nested_sampler': False, 'resume': True, 'resume_data': None, 'weights_file': None, 'weights_path': None, 'exit_code': 130, 'pytorch_threads': 1, 'eps': None, 'torch_dtype': None, 'disable_vectorisation': False, 'likelihood_chunksize': None, 'allow_multi_valued_likelihood': None, 'parallelise_prior': None, 'result_extension': 'hdf5', 'plot_indices': True, 'plot_posterior': False, 'plot_logXlogL': True, 'posterior_sampling_method': None, 'nessai_log_level': None, 'nessai_logging_stream': 'stdout', 'nessai_plot': True}
+04-13 11:08 nessai INFO    : Running Nessai version 0.15.2
+04-13 11:08 nessai INFO    : Starting multiprocessing pool with 6 processes
+04-13 11:08 nessai INFO    : Initialising nested sampler
+04-13 11:08 nessai WARNING : Multiprocessing pool has already been configured.
+04-13 11:08 nessai WARNING : Removing unused keyword arguments ({'step_type', 'augment_dims', 'generate_augment', 'n_steps', 'step_kwargs', 'plot_chain', 'n_marg', 'plot_history', 'max_n_clusters', 'ensemble_fraction', 'n_accept', 'marginalise_augment'}) from kwargs for FlowProposal. These are valid keyword arguments but correspond to other proposal classes.
+04-13 11:08 nessai INFO    : Passing kwargs to FlowProposal: {'enforce_likelihood_threshold': False, 'training_config': None, 'poolsize': 1000, 'check_acceptance': False, 'max_poolsize_scale': 10, 'update_poolsize': True, 'accumulate_weights': False, 'save_training_data': False, 'reparameterisations': None, 'fallback_reparameterisation': 'zscore', 'use_default_reparameterisations': None, 'reverse_reparameterisations': False, 'map_to_unit_hypercube': False, 'latent_prior': 'truncated_gaussian', 'latent_temperature': None, 'constant_volume_mode': True, 'volume_fraction': 0.95, 'fuzz': 1.0, 'fixed_radius': False, 'drawsize': None, 'truncate_log_q': False, 'expansion_fraction': 4.0, 'min_radius': False, 'max_radius': 50.0, 'compute_radius_with_all': False}
+04-13 11:08 nessai WARNING : Signal handling is disabled. nessai will not automatically checkpoint when exited.
+04-13 11:08 nessai INFO    : No reparameterisations provided, using default reparameterisations included in FlowProposal
+04-13 11:08 nessai INFO    : Adding reparameterisations from: {}
+04-13 11:08 nessai INFO    : Assuming fallback reparameterisation (ScaleAndShift) for ['mass_ratio', 'chirp_mass', 'luminosity_distance', 'dec', 'ra', 'theta_jn', 'psi', 'phase', 'chi_1', 'chi_2', 'geocent_time'] with kwargs: {'estimate_scale': True, 'estimate_shift': True, 'prior_bounds': {'mass_ratio': array([0.5, 1. ]), 'chirp_mass': array([1.433474, 1.435474]), 'luminosity_distance': array([  15., 4000.]), 'dec': array([-1.57079633,  1.57079633]), 'ra': array([0.        , 6.28318531]), 'theta_jn': array([0.        , 3.14159265]), 'psi': array([0.        , 3.14159265]), 'phase': array([0.        , 6.28318531]), 'chi_1': array([-0.05,  0.05]), 'chi_2': array([-0.05,  0.05]), 'geocent_time': array([1.18700888e+09, 1.18700888e+09])}}.
+04-13 11:08 nessai INFO    : x space parameters: ['mass_ratio', 'chirp_mass', 'luminosity_distance', 'dec', 'ra', 'theta_jn', 'psi', 'phase', 'chi_1', 'chi_2', 'geocent_time']
+04-13 11:08 nessai INFO    : x prime space parameters: ['mass_ratio_prime', 'chirp_mass_prime', 'luminosity_distance_prime', 'dec_prime', 'ra_prime', 'theta_jn_prime', 'psi_prime', 'phase_prime', 'chi_1_prime', 'chi_2_prime', 'geocent_time_prime']
+04-13 11:08 nessai INFO    : Overwriting fuzz factor with expansion fraction
+04-13 11:08 nessai INFO    : New fuzz factor: 1.1575579117706545
+04-13 11:08 nessai INFO    : Verifying rescaling functions
+04-13 11:08 nessai INFO    : Rescaling functions are invertible
+04-13 11:08 nessai INFO    : Populating initial live points
+04-13 11:08 nessai INFO    : Populated 250 / 2500 live points
+04-13 11:08 nessai INFO    : Populated 500 / 2500 live points
+04-13 11:08 nessai INFO    : Populated 750 / 2500 live points
+04-13 11:08 nessai INFO    : Populated 1000 / 2500 live points
+04-13 11:08 nessai INFO    : Populated 1250 / 2500 live points
+04-13 11:08 nessai INFO    : Populated 1500 / 2500 live points
+04-13 11:08 nessai INFO    : Populated 1750 / 2500 live points
+04-13 11:08 nessai INFO    : Populated 2000 / 2500 live points
+04-13 11:08 nessai INFO    : Populated 2250 / 2500 live points
+04-13 11:08 nessai INFO    : Populated 2500 / 2500 live points
+04-13 11:08 nessai INFO    : Starting nested sampling loop
+04-13 11:08 nessai INFO    : it:  2500: Rolling KS test: D=0.0052, p-value=0.8705
+04-13 11:09 nessai INFO    : it:  5000: Rolling KS test: D=0.0104, p-value=0.5783
+04-13 11:09 nessai INFO    : Switching to FlowProposal
+04-13 11:09 nessai INFO    : it:  5378: n eval: 25481 H: 1.35 dlogZ: 133.283 logZ: -1.580 +/- 0.023 logLmax: 133.85
+04-13 11:11 nessai INFO    : it:  6685: n eval: 34536 H: 1.40 dlogZ: 133.023 logZ: -1.093 +/- 0.024 logLmax: 134.60
+04-13 11:12 nessai INFO    : it:  7444: n eval: 41995 H: 2.18 dlogZ: 131.963 logZ: -0.337 +/- 0.029 logLmax: 134.60
+04-13 11:12 nessai INFO    : it:  7500: Rolling KS test: D=0.0148, p-value=0.3312
+04-13 11:13 nessai INFO    : it:  8148: n eval: 50548 H: 3.42 dlogZ: 144.999 logZ: 1.053 +/- 0.037 logLmax: 149.31
+04-13 11:14 nessai INFO    : it:  8871: n eval: 59789 H: 4.46 dlogZ: 173.903 logZ: 3.296 +/- 0.042 logLmax: 180.75
+04-13 11:16 nessai INFO    : it:  9571: n eval: 70970 H: 4.88 dlogZ: 175.787 logZ: 5.744 +/- 0.044 logLmax: 185.36
+04-13 11:17 nessai INFO    : it: 10000: Rolling KS test: D=0.0128, p-value=0.4371
+04-13 11:18 nessai INFO    : it: 10216: n eval: 82634 H: 5.25 dlogZ: 173.049 logZ: 8.224 +/- 0.046 logLmax: 185.36
+04-13 11:19 nessai INFO    : Checkpointing nested sampling
+04-13 11:20 nessai INFO    : it: 10880: n eval: 94834 H: 5.63 dlogZ: 169.919 logZ: 11.088 +/- 0.047 logLmax: 185.36
+04-13 11:21 nessai INFO    : it: 11539: n eval: 106511 H: 5.95 dlogZ: 166.713 logZ: 14.031 +/- 0.049 logLmax: 185.36
+04-13 11:23 nessai INFO    : it: 12078: n eval: 120860 H: 6.30 dlogZ: 170.116 logZ: 16.657 +/- 0.050 logLmax: 191.60
+04-13 11:23 nessai INFO    : it: 12500: Rolling KS test: D=0.0104, p-value=0.5783
+04-13 11:25 nessai INFO    : it: 12856: n eval: 133529 H: 6.70 dlogZ: 165.582 logZ: 20.880 +/- 0.052 logLmax: 191.60
+04-13 11:27 nessai INFO    : it: 13497: n eval: 147169 H: 7.03 dlogZ: 176.008 logZ: 24.571 +/- 0.053 logLmax: 205.98
+04-13 11:28 nessai INFO    : it: 13785: n eval: 154032 H: 7.18 dlogZ: 174.118 logZ: 26.346 +/- 0.054 logLmax: 205.98
+04-13 11:29 nessai INFO    : Checkpointing nested sampling
+04-13 11:29 nessai INFO    : it: 14123: n eval: 161282 H: 7.35 dlogZ: 171.815 logZ: 28.513 +/- 0.054 logLmax: 205.98
+04-13 11:31 nessai INFO    : it: 14777: n eval: 173412 H: 7.69 dlogZ: 167.157 logZ: 32.910 +/- 0.055 logLmax: 205.98
+04-13 11:31 nessai INFO    : it: 15000: Rolling KS test: D=0.0348, p-value=0.002289
+04-13 11:32 nessai INFO    : it: 15001: n eval: 181263 H: 7.83 dlogZ: 165.456 logZ: 34.521 +/- 0.056 logLmax: 205.98
+04-13 11:34 nessai INFO    : it: 15687: n eval: 193550 H: 8.15 dlogZ: 174.878 logZ: 39.813 +/- 0.057 logLmax: 220.96
+04-13 11:36 nessai INFO    : it: 16281: n eval: 206452 H: 8.48 dlogZ: 170.039 logZ: 44.413 +/- 0.058 logLmax: 220.96
+04-13 11:37 nessai INFO    : it: 16524: n eval: 213585 H: 8.62 dlogZ: 167.861 logZ: 46.495 +/- 0.059 logLmax: 220.96
+04-13 11:38 nessai INFO    : it: 16796: n eval: 220410 H: 8.72 dlogZ: 177.642 logZ: 48.828 +/- 0.059 logLmax: 233.19
+04-13 11:39 nessai INFO    : it: 17058: n eval: 227537 H: 8.81 dlogZ: 175.362 logZ: 51.003 +/- 0.059 logLmax: 233.19
+04-13 11:40 nessai INFO    : Checkpointing nested sampling
+04-13 11:40 nessai INFO    : it: 17325: n eval: 236009 H: 8.93 dlogZ: 173.026 logZ: 53.233 +/- 0.060 logLmax: 233.19
+04-13 11:40 nessai INFO    : it: 17500: Rolling KS test: D=0.0208, p-value=0.1134
+04-13 11:42 nessai INFO    : it: 17587: n eval: 246009 H: 9.08 dlogZ: 170.650 logZ: 55.504 +/- 0.060 logLmax: 233.19
+04-13 11:43 nessai INFO    : it: 17980: n eval: 253056 H: 9.21 dlogZ: 167.049 logZ: 58.948 +/- 0.061 logLmax: 233.19
+04-13 11:44 nessai INFO    : it: 18237: n eval: 260764 H: 9.36 dlogZ: 208.401 logZ: 61.241 +/- 0.061 logLmax: 276.94
+04-13 11:46 nessai INFO    : it: 18515: n eval: 269449 H: 9.52 dlogZ: 205.688 logZ: 63.843 +/- 0.062 logLmax: 276.94
+04-13 11:47 nessai INFO    : it: 18803: n eval: 278155 H: 9.62 dlogZ: 202.862 logZ: 66.553 +/- 0.062 logLmax: 276.94
+04-13 11:48 nessai INFO    : it: 19106: n eval: 286847 H: 9.81 dlogZ: 199.812 logZ: 69.482 +/- 0.063 logLmax: 276.94
+04-13 11:50 nessai INFO    : it: 19396: n eval: 296633 H: 9.93 dlogZ: 196.753 logZ: 72.425 +/- 0.063 logLmax: 276.94
+04-13 11:51 nessai INFO    : Checkpointing nested sampling
+04-13 11:51 nessai INFO    : it: 19703: n eval: 305889 H: 10.00 dlogZ: 193.736 logZ: 75.319 +/- 0.063 logLmax: 276.94
+04-13 11:51 nessai INFO    : it: 20000: Rolling KS test: D=0.0052, p-value=0.8705
+04-13 11:53 nessai INFO    : it: 20019: n eval: 313672 H: 10.06 dlogZ: 190.751 logZ: 78.178 +/- 0.063 logLmax: 276.94
+04-13 11:54 nessai INFO    : it: 20262: n eval: 322983 H: 10.26 dlogZ: 188.285 logZ: 80.547 +/- 0.064 logLmax: 276.94
+04-13 11:55 nessai INFO    : it: 20586: n eval: 331712 H: 10.51 dlogZ: 184.784 logZ: 83.918 +/- 0.065 logLmax: 276.94
+04-13 11:57 nessai INFO    : it: 20872: n eval: 340679 H: 10.56 dlogZ: 181.631 logZ: 86.957 +/- 0.065 logLmax: 276.94
+04-13 11:58 nessai INFO    : it: 21114: n eval: 350679 H: 10.65 dlogZ: 179.048 logZ: 89.443 +/- 0.065 logLmax: 276.94
+04-13 12:00 nessai INFO    : it: 21390: n eval: 359927 H: 10.79 dlogZ: 176.135 logZ: 92.246 +/- 0.066 logLmax: 276.94
+04-13 12:02 nessai INFO    : Checkpointing nested sampling
+04-13 12:02 nessai INFO    : it: 21660: n eval: 369671 H: 10.89 dlogZ: 173.165 logZ: 95.108 +/- 0.066 logLmax: 276.94
+04-13 12:03 nessai INFO    : it: 21933: n eval: 379053 H: 10.87 dlogZ: 170.565 logZ: 97.599 +/- 0.066 logLmax: 276.94
+04-13 12:04 nessai INFO    : it: 22237: n eval: 386986 H: 10.95 dlogZ: 167.702 logZ: 100.340 +/- 0.066 logLmax: 276.94
+04-13 12:06 nessai INFO    : it: 22480: n eval: 395417 H: 11.12 dlogZ: 165.365 logZ: 102.579 +/- 0.067 logLmax: 276.94
+04-13 12:06 nessai INFO    : it: 22500: Rolling KS test: D=0.03, p-value=0.01088
+04-13 12:07 nessai INFO    : it: 22709: n eval: 405417 H: 11.25 dlogZ: 202.182 logZ: 104.849 +/- 0.067 logLmax: 316.11
+04-13 12:09 nessai INFO    : it: 22980: n eval: 415213 H: 11.30 dlogZ: 199.524 logZ: 107.399 +/- 0.067 logLmax: 316.11
+04-13 12:11 nessai INFO    : it: 23227: n eval: 425213 H: 11.33 dlogZ: 197.252 logZ: 109.572 +/- 0.067 logLmax: 316.11
+04-13 12:12 nessai INFO    : Checkpointing nested sampling
+04-13 12:12 nessai INFO    : it: 23553: n eval: 434759 H: 11.63 dlogZ: 193.906 logZ: 112.787 +/- 0.068 logLmax: 316.11
+04-13 12:14 nessai INFO    : it: 23862: n eval: 444552 H: 11.75 dlogZ: 190.590 logZ: 115.980 +/- 0.069 logLmax: 316.11
+04-13 12:15 nessai INFO    : it: 24156: n eval: 452701 H: 11.81 dlogZ: 187.595 logZ: 118.858 +/- 0.069 logLmax: 316.11
+04-13 12:17 nessai INFO    : it: 24374: n eval: 462584 H: 11.79 dlogZ: 185.629 logZ: 120.736 +/- 0.069 logLmax: 316.11
+04-13 12:18 nessai INFO    : it: 24643: n eval: 472584 H: 11.98 dlogZ: 182.906 logZ: 123.351 +/- 0.069 logLmax: 316.11
+04-13 12:20 nessai INFO    : it: 24897: n eval: 482584 H: 12.09 dlogZ: 180.401 logZ: 125.755 +/- 0.070 logLmax: 316.11
+04-13 12:20 nessai INFO    : it: 25000: Rolling KS test: D=0.0288, p-value=0.0155
+04-13 12:22 nessai INFO    : it: 25207: n eval: 490965 H: 12.25 dlogZ: 177.273 logZ: 128.759 +/- 0.070 logLmax: 316.11
+04-13 12:23 nessai INFO    : Checkpointing nested sampling
+04-13 12:23 nessai INFO    : it: 25453: n eval: 499211 H: 12.20 dlogZ: 175.046 logZ: 130.887 +/- 0.070 logLmax: 316.11
+04-13 12:25 nessai INFO    : it: 25720: n eval: 509211 H: 12.36 dlogZ: 172.554 logZ: 133.273 +/- 0.070 logLmax: 316.11
+04-13 12:26 nessai INFO    : it: 26036: n eval: 518905 H: 12.45 dlogZ: 169.665 logZ: 136.036 +/- 0.071 logLmax: 316.11
+04-13 12:28 nessai INFO    : it: 26343: n eval: 528034 H: 12.52 dlogZ: 166.921 logZ: 138.656 +/- 0.071 logLmax: 316.11
+04-13 12:29 nessai INFO    : it: 26737: n eval: 534965 H: 12.79 dlogZ: 163.300 logZ: 142.120 +/- 0.072 logLmax: 316.11
+04-13 12:31 nessai INFO    : it: 26992: n eval: 542636 H: 12.98 dlogZ: 160.721 logZ: 144.597 +/- 0.072 logLmax: 316.11
+04-13 12:33 nessai INFO    : it: 27262: n eval: 550958 H: 13.01 dlogZ: 158.111 logZ: 147.099 +/- 0.072 logLmax: 316.11
+04-13 12:33 nessai INFO    : it: 27500: Rolling KS test: D=0.0428, p-value=0.000102
+04-13 12:34 nessai INFO    : Checkpointing nested sampling
+04-13 12:34 nessai INFO    : it: 27587: n eval: 558091 H: 13.07 dlogZ: 155.108 logZ: 149.972 +/- 0.072 logLmax: 316.11
+04-13 12:36 nessai INFO    : it: 27891: n eval: 565804 H: 13.22 dlogZ: 152.220 logZ: 152.738 +/- 0.073 logLmax: 316.11
+04-13 12:37 nessai INFO    : it: 28242: n eval: 572033 H: 13.44 dlogZ: 148.874 logZ: 155.944 +/- 0.073 logLmax: 316.11
+04-13 12:38 nessai INFO    : it: 28529: n eval: 579018 H: 13.52 dlogZ: 157.154 logZ: 158.624 +/- 0.074 logLmax: 327.19
+04-13 12:40 nessai INFO    : it: 28849: n eval: 585692 H: 13.65 dlogZ: 167.305 logZ: 161.543 +/- 0.074 logLmax: 340.39
+04-13 12:41 nessai INFO    : it: 29125: n eval: 592973 H: 13.81 dlogZ: 164.491 logZ: 164.247 +/- 0.074 logLmax: 340.39
+04-13 12:42 nessai INFO    : it: 29483: n eval: 599102 H: 13.88 dlogZ: 160.882 logZ: 167.712 +/- 0.075 logLmax: 340.39
+04-13 12:44 nessai INFO    : it: 29824: n eval: 605180 H: 13.99 dlogZ: 157.761 logZ: 170.697 +/- 0.075 logLmax: 340.39
+04-13 12:44 nessai INFO    : it: 30000: Rolling KS test: D=0.0268, p-value=0.02707
+04-13 12:45 nessai INFO    : Checkpointing nested sampling
+04-13 12:45 nessai INFO    : it: 30146: n eval: 611496 H: 14.23 dlogZ: 154.453 logZ: 173.876 +/- 0.075 logLmax: 340.39
+04-13 12:47 nessai INFO    : it: 30870: n eval: 622295 H: 14.48 dlogZ: 146.866 logZ: 181.174 +/- 0.076 logLmax: 340.39
+04-13 12:48 nessai INFO    : it: 31241: n eval: 627444 H: 14.61 dlogZ: 143.205 logZ: 184.687 +/- 0.076 logLmax: 340.39
+04-13 12:50 nessai INFO    : it: 31939: n eval: 637912 H: 14.84 dlogZ: 136.531 logZ: 191.082 +/- 0.077 logLmax: 340.39
+04-13 12:51 nessai INFO    : it: 32500: Rolling KS test: D=0.0084, p-value=0.6988
+04-13 12:52 nessai INFO    : it: 32652: n eval: 648434 H: 15.21 dlogZ: 137.088 logZ: 197.537 +/- 0.078 logLmax: 347.69
+04-13 12:54 nessai INFO    : it: 33517: n eval: 657968 H: 15.38 dlogZ: 129.041 logZ: 205.238 +/- 0.078 logLmax: 347.69
+04-13 12:55 nessai INFO    : Checkpointing nested sampling
+04-13 12:56 nessai INFO    : it: 34260: n eval: 668382 H: 15.68 dlogZ: 132.842 logZ: 211.378 +/- 0.079 logLmax: 357.92
+04-13 12:57 nessai INFO    : it: 34971: n eval: 677516 H: 16.08 dlogZ: 126.277 logZ: 217.658 +/- 0.080 logLmax: 357.92
+04-13 12:57 nessai INFO    : it: 35000: Rolling KS test: D=0.0216, p-value=0.09563
+04-13 12:59 nessai INFO    : it: 35722: n eval: 686343 H: 16.27 dlogZ: 119.578 logZ: 224.057 +/- 0.081 logLmax: 357.92
+04-13 13:01 nessai INFO    : it: 36473: n eval: 695782 H: 16.53 dlogZ: 113.401 logZ: 229.934 +/- 0.081 logLmax: 357.92
+04-13 13:02 nessai INFO    : it: 37310: n eval: 704459 H: 16.82 dlogZ: 106.504 logZ: 236.496 +/- 0.082 logLmax: 357.92
+04-13 13:02 nessai INFO    : it: 37500: Rolling KS test: D=0.0128, p-value=0.4371
+04-13 13:04 nessai INFO    : it: 38020: n eval: 713953 H: 17.10 dlogZ: 100.837 logZ: 241.879 +/- 0.083 logLmax: 357.92
+04-13 13:06 nessai INFO    : Checkpointing nested sampling
+04-13 13:06 nessai INFO    : it: 38819: n eval: 723161 H: 17.28 dlogZ: 94.924 logZ: 247.473 +/- 0.083 logLmax: 357.92
+04-13 13:07 nessai INFO    : it: 39519: n eval: 731776 H: 17.64 dlogZ: 89.759 logZ: 252.357 +/- 0.084 logLmax: 357.92
+04-13 13:08 nessai INFO    : it: 40000: Rolling KS test: D=0.0196, p-value=0.1446
+04-13 13:09 nessai INFO    : it: 40212: n eval: 741473 H: 17.83 dlogZ: 84.569 logZ: 257.270 +/- 0.084 logLmax: 357.92
+04-13 13:10 nessai INFO    : it: 40950: n eval: 750653 H: 18.11 dlogZ: 79.559 logZ: 261.985 +/- 0.085 logLmax: 357.92
+04-13 13:12 nessai INFO    : it: 41676: n eval: 760425 H: 18.26 dlogZ: 76.265 logZ: 266.160 +/- 0.085 logLmax: 359.10
+04-13 13:13 nessai INFO    : it: 41982: n eval: 766316 H: 18.36 dlogZ: 74.437 logZ: 267.866 +/- 0.086 logLmax: 359.10
+04-13 13:14 nessai INFO    : it: 42500: Rolling KS test: D=0.0096, p-value=0.6268
+04-13 13:15 nessai INFO    : it: 42813: n eval: 775186 H: 18.70 dlogZ: 69.375 logZ: 272.596 +/- 0.086 logLmax: 359.10
+04-13 13:16 nessai INFO    : Checkpointing nested sampling
+04-13 13:16 nessai INFO    : it: 43543: n eval: 784604 H: 18.94 dlogZ: 65.074 logZ: 276.605 +/- 0.087 logLmax: 359.10
+04-13 13:18 nessai INFO    : it: 44248: n eval: 794639 H: 19.23 dlogZ: 70.395 logZ: 280.411 +/- 0.088 logLmax: 368.51
+04-13 13:20 nessai INFO    : it: 44917: n eval: 805247 H: 19.43 dlogZ: 66.608 logZ: 283.931 +/- 0.088 logLmax: 368.51
+04-13 13:20 nessai INFO    : it: 45000: Rolling KS test: D=0.0128, p-value=0.4371
+04-13 13:21 nessai INFO    : it: 45201: n eval: 810789 H: 19.52 dlogZ: 65.418 logZ: 285.326 +/- 0.088 logLmax: 368.82
+04-13 13:22 nessai INFO    : it: 45913: n eval: 820852 H: 19.79 dlogZ: 61.588 logZ: 288.872 +/- 0.089 logLmax: 368.82
+04-13 13:24 nessai INFO    : it: 46241: n eval: 826338 H: 19.90 dlogZ: 59.881 logZ: 290.447 +/- 0.089 logLmax: 368.82
+04-13 13:25 nessai INFO    : it: 46991: n eval: 836759 H: 20.22 dlogZ: 55.844 logZ: 294.184 +/- 0.090 logLmax: 368.82
+04-13 13:26 nessai INFO    : Checkpointing nested sampling
+04-13 13:26 nessai INFO    : it: 47334: n eval: 842507 H: 20.31 dlogZ: 54.122 logZ: 295.769 +/- 0.090 logLmax: 368.82
+04-13 13:26 nessai INFO    : it: 47500: Rolling KS test: D=0.0344, p-value=0.00263
+04-13 13:28 nessai INFO    : it: 47942: n eval: 853115 H: 20.49 dlogZ: 51.159 logZ: 298.490 +/- 0.091 logLmax: 368.82
+04-13 13:29 nessai INFO    : it: 48284: n eval: 858472 H: 20.53 dlogZ: 49.672 logZ: 299.839 +/- 0.091 logLmax: 368.82
+04-13 13:31 nessai INFO    : it: 48555: n eval: 865489 H: 20.58 dlogZ: 49.384 logZ: 300.847 +/- 0.091 logLmax: 369.65
+04-13 13:33 nessai INFO    : it: 49330: n eval: 876230 H: 20.96 dlogZ: 45.996 logZ: 303.926 +/- 0.092 logLmax: 369.65
+04-13 13:34 nessai INFO    : it: 49648: n eval: 882457 H: 21.09 dlogZ: 44.540 logZ: 305.254 +/- 0.092 logLmax: 369.65
+04-13 13:34 nessai INFO    : it: 50000: Rolling KS test: D=0.0164, p-value=0.2578
+04-13 13:36 nessai INFO    : it: 50346: n eval: 893176 H: 21.30 dlogZ: 45.489 logZ: 307.908 +/- 0.092 logLmax: 373.54
+04-13 13:37 nessai INFO    : Checkpointing nested sampling
+04-13 13:37 nessai INFO    : it: 50654: n eval: 899771 H: 21.40 dlogZ: 44.201 logZ: 309.073 +/- 0.093 logLmax: 373.54
+04-13 13:38 nessai INFO    : it: 51026: n eval: 905563 H: 21.54 dlogZ: 42.669 logZ: 310.456 +/- 0.093 logLmax: 373.54
+04-13 13:40 nessai INFO    : it: 51721: n eval: 916156 H: 21.76 dlogZ: 39.938 logZ: 312.909 +/- 0.093 logLmax: 373.54
+04-13 13:41 nessai INFO    : it: 52014: n eval: 922009 H: 21.87 dlogZ: 38.795 logZ: 313.935 +/- 0.094 logLmax: 373.54
+04-13 13:42 nessai INFO    : it: 52350: n eval: 927678 H: 22.00 dlogZ: 37.491 logZ: 315.105 +/- 0.094 logLmax: 373.54
+04-13 13:42 nessai INFO    : it: 52500: Rolling KS test: D=0.0072, p-value=0.768
+04-13 13:43 nessai INFO    : it: 52677: n eval: 932984 H: 22.10 dlogZ: 36.251 logZ: 316.214 +/- 0.094 logLmax: 373.54
+04-13 13:44 nessai INFO    : it: 52963: n eval: 939341 H: 22.18 dlogZ: 35.201 logZ: 317.149 +/- 0.094 logLmax: 373.54
+04-13 13:45 nessai INFO    : it: 53293: n eval: 945056 H: 22.27 dlogZ: 34.044 logZ: 318.174 +/- 0.094 logLmax: 373.54
+04-13 13:46 nessai INFO    : it: 53611: n eval: 950780 H: 22.33 dlogZ: 32.980 logZ: 319.112 +/- 0.095 logLmax: 373.54
+04-13 13:48 nessai INFO    : Checkpointing nested sampling
+04-13 13:48 nessai INFO    : it: 53960: n eval: 956468 H: 22.42 dlogZ: 31.857 logZ: 320.094 +/- 0.095 logLmax: 373.54
+04-13 13:49 nessai INFO    : it: 54309: n eval: 962005 H: 22.52 dlogZ: 30.765 logZ: 321.047 +/- 0.095 logLmax: 373.54
+04-13 13:50 nessai INFO    : it: 54657: n eval: 967811 H: 22.63 dlogZ: 29.691 logZ: 321.982 +/- 0.095 logLmax: 373.54
+04-13 13:51 nessai INFO    : it: 54994: n eval: 973535 H: 22.74 dlogZ: 28.670 logZ: 322.868 +/- 0.095 logLmax: 373.54
+04-13 13:51 nessai INFO    : it: 55000: Rolling KS test: D=0.0116, p-value=0.5064
+04-13 13:52 nessai INFO    : it: 55285: n eval: 980470 H: 22.84 dlogZ: 27.806 logZ: 323.616 +/- 0.096 logLmax: 373.54
+04-13 13:53 nessai INFO    : it: 55684: n eval: 986452 H: 22.96 dlogZ: 26.653 logZ: 324.609 +/- 0.096 logLmax: 373.54
+04-13 13:55 nessai INFO    : it: 56029: n eval: 992914 H: 23.09 dlogZ: 25.652 logZ: 325.472 +/- 0.096 logLmax: 373.54
+04-13 13:56 nessai INFO    : it: 56401: n eval: 998430 H: 23.21 dlogZ: 24.607 logZ: 326.368 +/- 0.096 logLmax: 374.51
+04-13 13:58 nessai INFO    : Checkpointing nested sampling
+04-13 13:58 nessai INFO    : it: 57028: n eval: 1009386 H: 23.42 dlogZ: 23.868 logZ: 327.834 +/- 0.097 logLmax: 374.51
+04-13 13:59 nessai INFO    : it: 57500: Rolling KS test: D=0.0068, p-value=0.79
+04-13 14:00 nessai INFO    : it: 57707: n eval: 1019407 H: 23.65 dlogZ: 23.032 logZ: 329.383 +/- 0.097 logLmax: 375.50
+04-13 14:01 nessai INFO    : it: 57998: n eval: 1025189 H: 23.72 dlogZ: 22.304 logZ: 329.995 +/- 0.097 logLmax: 375.50
+04-13 14:02 nessai INFO    : it: 58319: n eval: 1031668 H: 23.81 dlogZ: 21.512 logZ: 330.658 +/- 0.098 logLmax: 375.50
+04-13 14:03 nessai INFO    : it: 58693: n eval: 1038237 H: 23.92 dlogZ: 20.612 logZ: 331.408 +/- 0.098 logLmax: 375.50
+04-13 14:04 nessai INFO    : it: 59029: n eval: 1043988 H: 24.01 dlogZ: 19.838 logZ: 332.048 +/- 0.098 logLmax: 375.50
+04-13 14:05 nessai INFO    : it: 59354: n eval: 1049710 H: 24.07 dlogZ: 19.139 logZ: 332.617 +/- 0.098 logLmax: 375.50
+04-13 14:06 nessai INFO    : it: 59667: n eval: 1055667 H: 24.16 dlogZ: 18.470 logZ: 333.161 +/- 0.098 logLmax: 375.50
+04-13 14:07 nessai INFO    : it: 59968: n eval: 1062169 H: 24.26 dlogZ: 18.145 logZ: 333.686 +/- 0.099 logLmax: 375.82
+04-13 14:07 nessai INFO    : it: 60000: Rolling KS test: D=0.0244, p-value=0.05013
+04-13 14:08 nessai INFO    : Checkpointing nested sampling
+04-13 14:09 nessai INFO    : it: 60685: n eval: 1072208 H: 24.48 dlogZ: 16.660 logZ: 334.884 +/- 0.099 logLmax: 375.82
+04-13 14:11 nessai INFO    : it: 60960: n eval: 1078681 H: 24.55 dlogZ: 16.128 logZ: 335.306 +/- 0.099 logLmax: 375.82
+04-13 14:12 nessai INFO    : it: 61330: n eval: 1083987 H: 24.65 dlogZ: 15.425 logZ: 335.862 +/- 0.099 logLmax: 375.82
+04-13 14:13 nessai INFO    : it: 61626: n eval: 1089782 H: 24.73 dlogZ: 14.877 logZ: 336.291 +/- 0.099 logLmax: 375.82
+04-13 14:14 nessai INFO    : it: 61952: n eval: 1096596 H: 24.81 dlogZ: 14.299 logZ: 336.739 +/- 0.100 logLmax: 375.82
+04-13 14:15 nessai INFO    : it: 62317: n eval: 1102505 H: 24.91 dlogZ: 13.828 logZ: 337.225 +/- 0.100 logLmax: 375.98
+04-13 14:15 nessai INFO    : it: 62500: Rolling KS test: D=0.026, p-value=0.03346
+04-13 14:16 nessai INFO    : it: 62593: n eval: 1108927 H: 24.98 dlogZ: 13.357 logZ: 337.584 +/- 0.100 logLmax: 375.98
+04-13 14:17 nessai INFO    : it: 62959: n eval: 1114523 H: 25.09 dlogZ: 12.751 logZ: 338.044 +/- 0.100 logLmax: 375.98
+04-13 14:19 nessai INFO    : Checkpointing nested sampling
+04-13 14:19 nessai INFO    : it: 63582: n eval: 1124813 H: 25.24 dlogZ: 12.136 logZ: 338.772 +/- 0.100 logLmax: 376.34
+04-13 14:21 nessai INFO    : it: 64202: n eval: 1136419 H: 25.43 dlogZ: 11.181 logZ: 339.478 +/- 0.101 logLmax: 376.34
+04-13 14:22 nessai INFO    : it: 64516: n eval: 1142763 H: 25.52 dlogZ: 10.714 logZ: 339.819 +/- 0.101 logLmax: 376.34
+04-13 14:24 nessai INFO    : it: 64841: n eval: 1149543 H: 25.61 dlogZ: 10.244 logZ: 340.159 +/- 0.101 logLmax: 376.34
+04-13 14:24 nessai INFO    : it: 65000: Rolling KS test: D=0.0124, p-value=0.4598
+04-13 14:25 nessai INFO    : it: 65200: n eval: 1156015 H: 25.71 dlogZ: 10.856 logZ: 340.521 +/- 0.101 logLmax: 377.46
+04-13 14:26 nessai INFO    : it: 65526: n eval: 1162520 H: 25.80 dlogZ: 10.412 logZ: 340.835 +/- 0.102 logLmax: 377.46
+04-13 14:28 nessai INFO    : it: 65829: n eval: 1170396 H: 25.87 dlogZ: 10.015 logZ: 341.111 +/- 0.102 logLmax: 377.46
+04-13 14:29 nessai INFO    : it: 66174: n eval: 1177103 H: 25.94 dlogZ: 9.580 logZ: 341.408 +/- 0.102 logLmax: 377.46
+04-13 14:30 nessai INFO    : Checkpointing nested sampling
+04-13 14:30 nessai INFO    : it: 66489: n eval: 1182942 H: 26.01 dlogZ: 9.196 logZ: 341.666 +/- 0.102 logLmax: 377.46
+04-13 14:31 nessai INFO    : it: 66753: n eval: 1189853 H: 26.07 dlogZ: 8.882 logZ: 341.874 +/- 0.102 logLmax: 377.46
+04-13 14:33 nessai INFO    : it: 67029: n eval: 1197943 H: 26.13 dlogZ: 8.565 logZ: 342.081 +/- 0.102 logLmax: 377.46
+04-13 14:34 nessai INFO    : it: 67406: n eval: 1204868 H: 26.21 dlogZ: 8.148 logZ: 342.347 +/- 0.102 logLmax: 377.46
+04-13 14:34 nessai INFO    : it: 67500: Rolling KS test: D=0.012, p-value=0.4829
+04-13 14:35 nessai INFO    : it: 67727: n eval: 1211220 H: 26.27 dlogZ: 8.666 logZ: 342.561 +/- 0.103 logLmax: 378.32
+04-13 14:37 nessai INFO    : it: 67968: n eval: 1218933 H: 26.32 dlogZ: 8.413 logZ: 342.717 +/- 0.103 logLmax: 378.32
+04-13 14:38 nessai INFO    : it: 68267: n eval: 1226546 H: 26.38 dlogZ: 8.107 logZ: 342.903 +/- 0.103 logLmax: 378.32
+04-13 14:39 nessai INFO    : it: 68595: n eval: 1234127 H: 26.45 dlogZ: 7.780 logZ: 343.099 +/- 0.103 logLmax: 378.32
+04-13 14:41 nessai INFO    : Checkpointing nested sampling
+04-13 14:41 nessai INFO    : it: 68878: n eval: 1242252 H: 26.52 dlogZ: 7.503 logZ: 343.263 +/- 0.103 logLmax: 378.32
+04-13 14:42 nessai INFO    : it: 69248: n eval: 1248784 H: 26.60 dlogZ: 7.152 logZ: 343.467 +/- 0.103 logLmax: 378.32
+04-13 14:44 nessai INFO    : it: 69478: n eval: 1257007 H: 26.64 dlogZ: 6.939 logZ: 343.588 +/- 0.103 logLmax: 378.32
+04-13 14:45 nessai INFO    : it: 69904: n eval: 1262991 H: 26.73 dlogZ: 6.556 logZ: 343.801 +/- 0.103 logLmax: 378.32
+04-13 14:45 nessai INFO    : it: 70000: Rolling KS test: D=0.0084, p-value=0.6988
+04-13 14:46 nessai INFO    : it: 70149: n eval: 1269082 H: 26.78 dlogZ: 6.342 logZ: 343.917 +/- 0.103 logLmax: 378.32
+04-13 14:47 nessai INFO    : it: 70397: n eval: 1276165 H: 26.83 dlogZ: 6.309 logZ: 344.029 +/- 0.104 logLmax: 378.49
+04-13 14:49 nessai INFO    : it: 70665: n eval: 1283741 H: 26.88 dlogZ: 6.084 logZ: 344.147 +/- 0.104 logLmax: 378.49
+04-13 14:50 nessai INFO    : it: 70971: n eval: 1291141 H: 26.94 dlogZ: 5.833 logZ: 344.276 +/- 0.104 logLmax: 378.49
+04-13 14:51 nessai INFO    : Checkpointing nested sampling
+04-13 14:51 nessai INFO    : it: 71282: n eval: 1298303 H: 27.00 dlogZ: 5.586 logZ: 344.400 +/- 0.104 logLmax: 378.49
+04-13 14:53 nessai INFO    : it: 71587: n eval: 1306211 H: 27.06 dlogZ: 5.349 logZ: 344.516 +/- 0.104 logLmax: 378.49
+04-13 14:55 nessai INFO    : it: 71817: n eval: 1315661 H: 27.10 dlogZ: 5.173 logZ: 344.601 +/- 0.104 logLmax: 378.49
+04-13 14:56 nessai INFO    : it: 72208: n eval: 1323456 H: 27.17 dlogZ: 4.883 logZ: 344.736 +/- 0.104 logLmax: 378.49
+04-13 14:56 nessai INFO    : it: 72500: Rolling KS test: D=0.0108, p-value=0.5541
+04-13 14:57 nessai INFO    : it: 72509: n eval: 1330823 H: 27.23 dlogZ: 4.666 logZ: 344.835 +/- 0.104 logLmax: 378.49
+04-13 14:59 nessai INFO    : it: 72768: n eval: 1338641 H: 27.27 dlogZ: 4.484 logZ: 344.915 +/- 0.104 logLmax: 378.49
+04-13 15:00 nessai INFO    : it: 73083: n eval: 1345841 H: 27.33 dlogZ: 4.266 logZ: 345.010 +/- 0.105 logLmax: 378.49
+04-13 15:02 nessai INFO    : Checkpointing nested sampling
+04-13 15:02 nessai INFO    : it: 73417: n eval: 1352901 H: 27.39 dlogZ: 4.040 logZ: 345.106 +/- 0.105 logLmax: 378.49
+04-13 15:03 nessai INFO    : it: 73661: n eval: 1361051 H: 27.43 dlogZ: 3.879 logZ: 345.172 +/- 0.105 logLmax: 378.49
+04-13 15:05 nessai INFO    : it: 73929: n eval: 1371051 H: 27.47 dlogZ: 3.707 logZ: 345.241 +/- 0.105 logLmax: 378.49
+04-13 15:06 nessai INFO    : it: 74348: n eval: 1378621 H: 27.54 dlogZ: 3.446 logZ: 345.343 +/- 0.105 logLmax: 378.49
+04-13 15:08 nessai INFO    : it: 74618: n eval: 1385840 H: 27.58 dlogZ: 3.283 logZ: 345.403 +/- 0.105 logLmax: 378.49
+04-13 15:09 nessai INFO    : it: 74898: n eval: 1393851 H: 27.62 dlogZ: 3.118 logZ: 345.464 +/- 0.105 logLmax: 378.49
+04-13 15:09 nessai INFO    : it: 75000: Rolling KS test: D=0.0144, p-value=0.3512
+04-13 15:11 nessai INFO    : it: 75177: n eval: 1402082 H: 27.66 dlogZ: 2.957 logZ: 345.521 +/- 0.105 logLmax: 378.49
+04-13 15:13 nessai INFO    : Checkpointing nested sampling
+04-13 15:13 nessai INFO    : it: 75455: n eval: 1411717 H: 27.70 dlogZ: 2.800 logZ: 345.575 +/- 0.105 logLmax: 378.49
+04-13 15:15 nessai INFO    : it: 75744: n eval: 1420476 H: 27.74 dlogZ: 2.642 logZ: 345.630 +/- 0.105 logLmax: 378.49
+04-13 15:16 nessai INFO    : it: 75988: n eval: 1428461 H: 27.77 dlogZ: 2.511 logZ: 345.673 +/- 0.105 logLmax: 378.49
+04-13 15:18 nessai INFO    : it: 76178: n eval: 1438461 H: 27.80 dlogZ: 2.412 logZ: 345.706 +/- 0.105 logLmax: 378.49
+04-13 15:20 nessai INFO    : it: 76455: n eval: 1448461 H: 27.84 dlogZ: 2.270 logZ: 345.752 +/- 0.106 logLmax: 378.49
+04-13 15:22 nessai INFO    : it: 76745: n eval: 1457452 H: 27.87 dlogZ: 2.127 logZ: 345.796 +/- 0.106 logLmax: 378.49
+04-13 15:24 nessai INFO    : Checkpointing nested sampling
+04-13 15:24 nessai INFO    : it: 76989: n eval: 1467452 H: 27.91 dlogZ: 2.011 logZ: 345.832 +/- 0.106 logLmax: 378.49
+04-13 15:26 nessai INFO    : it: 77286: n eval: 1477452 H: 27.94 dlogZ: 1.874 logZ: 345.873 +/- 0.106 logLmax: 378.49
+04-13 15:26 nessai INFO    : it: 77500: Rolling KS test: D=0.0124, p-value=0.4598
+04-13 15:27 nessai INFO    : it: 77636: n eval: 1486676 H: 27.98 dlogZ: 1.720 logZ: 345.918 +/- 0.106 logLmax: 378.49
+04-13 15:29 nessai INFO    : it: 77934: n eval: 1494777 H: 28.01 dlogZ: 1.595 logZ: 345.954 +/- 0.106 logLmax: 378.49
+04-13 15:31 nessai INFO    : it: 78180: n eval: 1504425 H: 28.04 dlogZ: 1.495 logZ: 345.981 +/- 0.106 logLmax: 378.49
+04-13 15:33 nessai INFO    : it: 78434: n eval: 1514425 H: 28.06 dlogZ: 1.397 logZ: 346.008 +/- 0.106 logLmax: 378.49
+04-13 15:34 nessai INFO    : Checkpointing nested sampling
+04-13 15:34 nessai INFO    : it: 78681: n eval: 1524425 H: 28.09 dlogZ: 1.305 logZ: 346.033 +/- 0.106 logLmax: 378.49
+04-13 15:36 nessai INFO    : it: 78887: n eval: 1534425 H: 28.11 dlogZ: 1.232 logZ: 346.053 +/- 0.106 logLmax: 378.49
+04-13 15:38 nessai INFO    : it: 79113: n eval: 1544425 H: 28.13 dlogZ: 1.155 logZ: 346.073 +/- 0.106 logLmax: 378.49
+04-13 15:40 nessai INFO    : it: 79309: n eval: 1554425 H: 28.14 dlogZ: 1.091 logZ: 346.090 +/- 0.106 logLmax: 378.49
+04-13 15:42 nessai INFO    : it: 79499: n eval: 1564425 H: 28.16 dlogZ: 1.031 logZ: 346.106 +/- 0.106 logLmax: 378.49
+04-13 15:44 nessai INFO    : it: 79816: n eval: 1572755 H: 28.19 dlogZ: 0.936 logZ: 346.130 +/- 0.106 logLmax: 378.49
+04-13 15:46 nessai INFO    : Checkpointing nested sampling
+04-13 15:46 nessai INFO    : it: 79970: n eval: 1582755 H: 28.20 dlogZ: 0.892 logZ: 346.142 +/- 0.106 logLmax: 378.49
+04-13 15:46 nessai INFO    : it: 80000: Rolling KS test: D=0.0192, p-value=0.1563
+04-13 15:48 nessai INFO    : it: 80166: n eval: 1592755 H: 28.21 dlogZ: 0.839 logZ: 346.155 +/- 0.106 logLmax: 378.49
+04-13 15:50 nessai INFO    : it: 80470: n eval: 1602232 H: 28.24 dlogZ: 0.761 logZ: 346.176 +/- 0.106 logLmax: 378.49
+04-13 15:52 nessai INFO    : it: 80739: n eval: 1611847 H: 28.26 dlogZ: 0.697 logZ: 346.192 +/- 0.106 logLmax: 378.49
+04-13 15:53 nessai INFO    : it: 80944: n eval: 1620837 H: 28.27 dlogZ: 0.651 logZ: 346.204 +/- 0.106 logLmax: 378.49
+04-13 15:56 nessai INFO    : it: 81149: n eval: 1630837 H: 28.28 dlogZ: 0.607 logZ: 346.216 +/- 0.106 logLmax: 378.49
+04-13 15:58 nessai INFO    : Checkpointing nested sampling
+04-13 15:58 nessai INFO    : it: 81371: n eval: 1640600 H: 28.30 dlogZ: 0.562 logZ: 346.228 +/- 0.106 logLmax: 378.49
+04-13 16:00 nessai INFO    : it: 81597: n eval: 1650600 H: 28.31 dlogZ: 0.520 logZ: 346.239 +/- 0.106 logLmax: 378.49
+04-13 16:02 nessai INFO    : it: 81794: n eval: 1660600 H: 28.32 dlogZ: 0.485 logZ: 346.248 +/- 0.106 logLmax: 378.49
+04-13 16:05 nessai INFO    : it: 82021: n eval: 1670600 H: 28.33 dlogZ: 0.447 logZ: 346.259 +/- 0.106 logLmax: 378.49
+04-13 16:07 nessai INFO    : it: 82191: n eval: 1680600 H: 28.34 dlogZ: 0.421 logZ: 346.266 +/- 0.106 logLmax: 378.49
+04-13 16:09 nessai INFO    : Checkpointing nested sampling
+04-13 16:09 nessai INFO    : it: 82365: n eval: 1690600 H: 28.35 dlogZ: 0.395 logZ: 346.273 +/- 0.106 logLmax: 378.49
+04-13 16:09 nessai INFO    : it: 82500: Rolling KS test: D=0.0068, p-value=0.79
+04-13 16:11 nessai INFO    : it: 82532: n eval: 1700600 H: 28.36 dlogZ: 0.372 logZ: 346.280 +/- 0.107 logLmax: 378.49
+04-13 16:13 nessai INFO    : it: 82772: n eval: 1710600 H: 28.37 dlogZ: 0.340 logZ: 346.289 +/- 0.107 logLmax: 378.49
+04-13 16:15 nessai INFO    : it: 82903: n eval: 1720600 H: 28.38 dlogZ: 0.324 logZ: 346.293 +/- 0.107 logLmax: 378.49
+04-13 16:18 nessai INFO    : it: 83044: n eval: 1730600 H: 28.39 dlogZ: 0.308 logZ: 346.298 +/- 0.107 logLmax: 378.49
+04-13 16:20 nessai INFO    : Checkpointing nested sampling
+04-13 16:20 nessai INFO    : it: 83271: n eval: 1740600 H: 28.40 dlogZ: 0.295 logZ: 346.306 +/- 0.107 logLmax: 378.54
+04-13 16:22 nessai INFO    : it: 83469: n eval: 1750600 H: 28.41 dlogZ: 0.274 logZ: 346.312 +/- 0.107 logLmax: 378.54
+04-13 16:24 nessai INFO    : it: 83597: n eval: 1760600 H: 28.41 dlogZ: 0.261 logZ: 346.316 +/- 0.107 logLmax: 378.54
+04-13 16:26 nessai INFO    : it: 83833: n eval: 1770600 H: 28.42 dlogZ: 0.238 logZ: 346.322 +/- 0.107 logLmax: 378.54
+04-13 16:28 nessai INFO    : it: 84001: n eval: 1780600 H: 28.43 dlogZ: 0.224 logZ: 346.327 +/- 0.107 logLmax: 378.54
+04-13 16:31 nessai INFO    : Checkpointing nested sampling
+04-13 16:31 nessai INFO    : it: 84289: n eval: 1790600 H: 28.44 dlogZ: 0.200 logZ: 346.334 +/- 0.107 logLmax: 378.54
+04-13 16:33 nessai INFO    : it: 84462: n eval: 1800600 H: 28.44 dlogZ: 0.187 logZ: 346.338 +/- 0.107 logLmax: 378.54
+04-13 16:35 nessai INFO    : it: 84576: n eval: 1810600 H: 28.45 dlogZ: 0.192 logZ: 346.341 +/- 0.107 logLmax: 378.62
+04-13 16:38 nessai INFO    : it: 84745: n eval: 1820600 H: 28.45 dlogZ: 0.180 logZ: 346.345 +/- 0.107 logLmax: 378.62
+04-13 16:40 nessai INFO    : it: 84996: n eval: 1829281 H: 28.46 dlogZ: 0.164 logZ: 346.350 +/- 0.107 logLmax: 378.62
+04-13 16:40 nessai INFO    : it: 85000: Rolling KS test: D=0.0188, p-value=0.1687
+04-13 16:42 nessai INFO    : Checkpointing nested sampling
+04-13 16:42 nessai INFO    : it: 85189: n eval: 1838591 H: 28.47 dlogZ: 0.152 logZ: 346.354 +/- 0.107 logLmax: 378.62
+04-13 16:44 nessai INFO    : it: 85371: n eval: 1848591 H: 28.47 dlogZ: 0.141 logZ: 346.357 +/- 0.107 logLmax: 378.62
+04-13 16:47 nessai INFO    : it: 85605: n eval: 1858591 H: 28.48 dlogZ: 0.129 logZ: 346.361 +/- 0.107 logLmax: 378.62
+04-13 16:49 nessai INFO    : it: 85792: n eval: 1868591 H: 28.48 dlogZ: 0.120 logZ: 346.364 +/- 0.107 logLmax: 378.62
+04-13 16:52 nessai INFO    : it: 86015: n eval: 1878591 H: 28.49 dlogZ: 0.110 logZ: 346.368 +/- 0.107 logLmax: 378.62
+04-13 16:54 nessai INFO    : Checkpointing nested sampling
+04-13 16:54 nessai INFO    : it: 86193: n eval: 1888591 H: 28.49 dlogZ: 0.103 logZ: 346.370 +/- 0.107 logLmax: 378.62
+04-13 16:54 nessai INFO    : Stopping with difference_log_evidence=0.100
+04-13 16:54 nessai INFO    : Finalising
+04-13 16:54 nessai INFO    : Final ln-evidence: 346.416 +/- 0.107
+04-13 16:54 nessai INFO    : Information: 28.58
+04-13 16:54 nessai INFO    : Final KS test: D=0.006898, p-value=0.0002712
+04-13 16:54 nessai WARNING : Final p-value for the insertion indices is less than 0.05, this could be an indication of problems during sampling. Consider checking the diagnostic plots.
+04-13 16:54 nessai INFO    : Checkpointing nested sampling
+04-13 16:54 nessai INFO    : Total sampling time: 5:45:47.050378
+04-13 16:54 nessai INFO    : Total training time: 0:04:52.713603
+04-13 16:54 nessai INFO    : Total population time: 5:13:51.947358
+04-13 16:54 nessai INFO    : Total likelihood evaluations: 1888591
+04-13 16:54 nessai INFO    : Time spent evaluating likelihood: 0:25:44.260664
+04-13 16:54 nessai INFO    : Total sampling time: 5:45:47.050378
+04-13 16:54 nessai INFO    : Total likelihood evaluations: 1888591
+04-13 16:54 nessai INFO    : Starting post processing
+04-13 16:54 nessai INFO    : Computing posterior samples
+04-13 16:54 nessai INFO    : Effective sample size: 17262.7
+04-13 16:54 nessai INFO    : Producing posterior samples using rejection sampling
+04-13 16:54 nessai INFO    : Expect 11920.16367775999 samples from rejection sampling
+04-13 16:54 nessai INFO    : Returned 11947 posterior samples
+04-13 16:55 nessai INFO    : Starting to close worker pool.
+04-13 16:55 nessai INFO    : Finished closing worker pool.
+16:55 INFO    : Sampling time: 5:45:47.050378
+16:55 INFO    : Computing per-detector log likelihoods.
+16:55 INFO    : Using a pool with size 6 for nsamples=11947
+16:55 INFO    : Generating sky frame parameters.
+16:55 INFO    : Computing SNRs for every sample.
+16:55 INFO    : Using a pool with size 6 for nsamples=11947
+16:55 INFO    : Summary of results:
+nsamples: 11947
+ln_noise_evidence: -378.760
+ln_evidence: -32.344 +/-  0.107
+ln_bayes_factor: 346.416 +/-  0.107
+
+16:55 INFO    : Reading samples for skymap
+16:55 INFO    : Taking random subsample of chain
+16:55 INFO    : Initialising skymap class
+16:56 INFO    : Pickling skymap to /data03/santoliquido/BNSs_with_ETs/ET_2L_MisA_v12/BNS_skypost.obj
+16:56 INFO    : Making skymap
+16:56 INFO    : Saving skymap fits-file to /data03/santoliquido/BNSs_with_ETs/ET_2L_MisA_v12/BNS_skymap.fits
+16:56 INFO    : Generating 2D projected skymap to /data03/santoliquido/BNSs_with_ETs/ET_2L_MisA_v12/BNS_skymap.png
+16:56 INFO    : Evaluating correct likelihood for a subset of posterior samples

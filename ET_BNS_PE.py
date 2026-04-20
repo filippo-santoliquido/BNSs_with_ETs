@@ -23,7 +23,7 @@ if __name__ == "__main__":
     # update version in outidr
     
     # Specify the output directory and the name of the simulation.
-    outdir = f"ET_{detectors}_v11"
+    outdir = f"ET_{detectors}_v23"
     label = "BNS"
     bilby.core.utils.setup_logger(outdir=outdir, label=label)
     
@@ -34,11 +34,11 @@ if __name__ == "__main__":
         mass_2_source = 1.28, #Msun # median of GW170817
         ra = 3.44616, #rad # median of GW170817
         dec = -0.408084, #rad # median of GW170817
-        theta_jn = 0.3490658503988659, #rad # 20° in radians
+        theta_jn = 0.3490658503988659, #rad # 20°, 40°, 60°, 90° in radians
         psi = 1.57, #rad
         phase = 1.57, #rad
         geocent_time = 1187008882.4, #s # GW170817
-        luminosity_distance = 2000, #Mpc #### If you change d_L check prior
+        luminosity_distance = 40, #Mpc #### If you change d_L check prior
         chi_1 = 0.0029, # median of GW170817
         chi_2 = 0.0014, # median of GW170817
     )
@@ -138,7 +138,7 @@ if __name__ == "__main__":
                 frequencies = freqs,
                 earth_rotation_time_delay=True,
                 earth_rotation_beam_patterns=True,
-                finite_size=True)
+                finite_size=True) 
         
             ifo.set_strain_data_from_frequency_domain_strain(
                 h, start_time=start_time, frequency_array=frequencies
@@ -174,7 +174,7 @@ if __name__ == "__main__":
     
     priors["chirp_mass"] = bilby.core.prior.Uniform(name='chirp_mass', minimum=chirp_mass_min, maximum=chirp_mass_max, unit = 'M$_\odot$')
     priors["mass_ratio"] = bilby.core.prior.Uniform(name='mass_ratio', minimum=0.5, maximum=1)
-    priors["luminosity_distance"] = bilby.gw.prior.UniformSourceFrame(minimum=15, maximum=4000.0, cosmology=cosmology,
+    priors["luminosity_distance"] = bilby.gw.prior.UniformSourceFrame(minimum=25, maximum=4000.0, cosmology=cosmology,
                                                                       name='luminosity_distance', latex_label='$D_\mathrm{L}$',
                                                                       unit='Mpc', boundary=None)
     
@@ -215,7 +215,7 @@ if __name__ == "__main__":
             earth_rotation_beam_patterns = True,
             finite_size = True,
         )
-        pickle.dump(likelihood_RB, open(path_to_likelihood, "wb"))
+        #pickle.dump(likelihood_RB, open(path_to_likelihood, "wb"))
     else:
         likelihood_RB = pickle.load(open(path_to_likelihood, "rb"))
         logger.info(f"Uploaded pickled likelihood")
@@ -228,6 +228,7 @@ if __name__ == "__main__":
         priors=priors, 
         sampler='nessai', 
         #use_ratio=True,
+        volume_fraction=0.98,
         nlive=2_500, 
         npool=npool,
         injection_parameters=injection_parameters,

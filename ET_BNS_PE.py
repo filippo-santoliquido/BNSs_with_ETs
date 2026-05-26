@@ -19,11 +19,11 @@ if __name__ == "__main__":
     # Set up a random seed for result reproducibility.
     bilby.core.utils.random.seed(42)
 
-    detectors = '2L_MisA' # either '2L_MisA' or 'Delta'
+    detectors = 'Delta' # either '2L_MisA' or 'Delta'
     # update version in outidr
     
     # Specify the output directory and the name of the simulation.
-    outdir = f"ET_{detectors}_v23"
+    outdir = f"ET_{detectors}_v33"
     label = "BNS"
     bilby.core.utils.setup_logger(outdir=outdir, label=label)
     
@@ -38,7 +38,7 @@ if __name__ == "__main__":
         psi = 1.57, #rad
         phase = 1.57, #rad
         geocent_time = 1187008882.4, #s # GW170817
-        luminosity_distance = 40, #Mpc #### If you change d_L check prior
+        luminosity_distance = 2000, #Mpc #### If you change d_L check prior
         chi_1 = 0.0029, # median of GW170817
         chi_2 = 0.0014, # median of GW170817
     )
@@ -99,6 +99,8 @@ if __name__ == "__main__":
     data_filenames = []
     for ifo in ifos:
         data_filenames.append(f"{outdir}/{ifo.name}_frequency_domain_data.dat")
+        # use CoBA HF PSD
+        ifo.power_spectral_density = bilby.gw.detector.PowerSpectralDensity(psd_file='bilby-x-g/bilby/gw/detector/noise_curves/ET_10_HF_psd.txt')
     
     frequencies = waveform_generator.frequency_array
     
@@ -226,9 +228,9 @@ if __name__ == "__main__":
     result = bilby.run_sampler(
         likelihood=likelihood_RB, 
         priors=priors, 
-        sampler='nessai', 
+        sampler='dynesty', 
         #use_ratio=True,
-        volume_fraction=0.98,
+        #volume_fraction=0.98,
         nlive=2_500, 
         npool=npool,
         injection_parameters=injection_parameters,

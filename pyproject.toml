@@ -1,0 +1,16 @@
+[project]
+name = "bnss-with-ets"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "astropy>=7.2.0",
+    "bilby",
+    "lalsuite>=7.26.13",
+    "teobresums",
+]
+
+[tool.uv.sources]
+bilby = { path = "../bilby-x-g", editable = true }
+teobresums = { path = "../teobresums/Python", editable = true }

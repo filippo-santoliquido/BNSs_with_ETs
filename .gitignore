@@ -21,3 +21,4 @@ proposal/
 *_frequency_domain_data.png
 *.pickle.gz
 *.dat.gz
+results.zip

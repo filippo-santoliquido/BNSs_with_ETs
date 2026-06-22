@@ -11,8 +11,13 @@ dependencies = [
     "lalsuite>=7.26.13",
     "nessai>=0.15.2",
     "nessai-bilby>=0.3.1",
+]
+
+[project.optional-dependencies]
+waveforms = [
     "teobresums",
 ]
+
 
 [tool.uv.sources]
 bilby = { path = "../bilby-x-g", editable = true }

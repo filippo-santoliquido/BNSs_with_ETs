@@ -22,3 +22,6 @@ proposal/
 *.pickle.gz
 *.dat.gz
 results.zip
+
+*.png
+*.log

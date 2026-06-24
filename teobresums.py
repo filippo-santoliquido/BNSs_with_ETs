@@ -276,9 +276,7 @@ def compute_symmetric_mass_ratio(parameter_dict):
 
     return m1 * m2 / (m1 + m2) ** 2
 
-
-def teobresums_spa_bilby_wrapper(freqs, params):
-
+def convert_to_teob_params(params):
     q = params["mass_ratio"]
     eta = q / (1 + q) ** 2
     total_mass = params["chirp_mass"] / eta ** (3 / 5)
@@ -287,8 +285,7 @@ def teobresums_spa_bilby_wrapper(freqs, params):
     # clipping to prevent rounding errors when q=1
     m2 = np.clip(total_mass / (1 + q), 0, m1)
 
-    f_min = params.get('f_min', freqs[0])
-    srate = params.get('srate', 2*freqs[-1])
+    srate = params.get('srate')
 
     # set TEOB dict
     params_teob = { 'M':                    total_mass,
@@ -307,12 +304,13 @@ def teobresums_spa_bilby_wrapper(freqs, params):
                     'use_geometric_units':  "no",
                     'output_hpc':           "no",
                     'output_multipoles':    "no",
-                    'use_mode_lm':          params['modes'],
+                    'use_mode_lm':          modes_to_k(params['mode_array']),
                     'domain':               1,
                     'interp_freqs':         "yes",
-                    'freqs':                freqs.tolist(),
-                    'initial_frequency':    f_min,
+                    # 'freqs':                freqs.tolist(),
+                    'initial_frequency':    params["reference_frequency"],
                     }
+    
 
     if params.get('eccentricity', 0.) != 0:
         params_teob['ecc'] = params['eccentricity']
@@ -332,6 +330,42 @@ def teobresums_spa_bilby_wrapper(freqs, params):
             params_teob['use_spins'] = 2
     except KeyError:
         pass
+
+    added_keys = list(params_teob.keys())
+
+    return params_teob | params, added_keys
+
+def teobresums_spa_bilby_wrapper(freqs, 
+                                 M, q, 
+                                 chi1z, chi2z, 
+                                 LambdaAl2, LambdaBl2, 
+                                 distance, inclination, 
+                                 coalescence_angle, 
+                                 srate, use_mode_lm, initial_frequency, **kwargs):
+    
+    params_teob = { 'M':                    M,
+                    'q':                    q,
+                    'chi1':                 chi1z,
+                    'chi2':                 chi2z,
+                    'chi1z':                chi1z,
+                    'chi2z':                chi2z,
+                    'LambdaAl2':            LambdaAl2,
+                    'LambdaBl2':            LambdaBl2,
+                    'distance':             distance,
+                    'inclination':          inclination,
+                    'coalescence_angle':    coalescence_angle,
+                    'srate':                srate,
+                    'srate_interp':         srate,
+                    'use_geometric_units':  "no",
+                    'output_hpc':           "no",
+                    'output_multipoles':    "no",
+                    'use_mode_lm':          use_mode_lm,
+                    'domain':               1,
+                    'interp_freqs':         "yes",
+                    'freqs':                freqs.tolist(),
+                    'initial_frequency':    initial_frequency,
+                    }
+
     f, re_hp, im_hp, re_hc, im_hc = EOBRun_module.EOBRunPy(params_teob)
     hp_eob, hc_eob   = re_hp-1j*im_hp, re_hc-1j*im_hc
     return hp_eob , hc_eob
@@ -359,7 +393,7 @@ def nrpmw_wrapper_bilby(freqs, params):
 
     # compute EOB waveform
     f, re_hp, im_hp, re_hc, im_hc = EOBRun_module.EOBRunPy(params_teob)
-    hp_eob, hc_eob   = teobresums_spa_bilby_wrapper(freqs, params)
+    hp_eob, hc_eob   = teobresums_spa_bilby_wrapper(freqs, **params)
     # compute PM waveform
     hp_pm, hc_pm = nrpmw_attach_wrapper(freqs, params_nrpmw)
     
@@ -393,52 +427,62 @@ if __name__ == '__main__':
         'geocent_time': bilby.core.prior.Uniform(minimum=-2, maximum=+2, name='geocent_time', latex_label='$t_c$', unit='s', boundary=None),
     })
 
-    params = priors.sample() | {'modes': modes_to_k([
-        (2,2), 
-        (2,1),
-        (3,3),
-        (3,2),
-        (4,4),
-    ])}
     
-    freqs = np.geomspace(5, 4000, num=20000)
+    minimum_frequency = 10
+    maximum_frequency = 4096
+    sampling_frequency = maximum_frequency * 2
+    reference_frequency = 20
+    waveform_approximant = 'TEOBResumSPA'
+    mode_array = [[2,2], [2,1], [3,2],[3,3],[4,4]]
+
+
+    freqs = np.geomspace(10, 4000, num=200)
+    params = priors.sample() | {
+        'mode_array': mode_array,
+        'reference_frequency': freqs[0],
+        'srate': sampling_frequency,
+        }
     
-    hp, hc = teobresums_spa_bilby_wrapper(freqs, params)
     
-    plt.plot(freqs, abs(hp))
-    plt.plot(freqs, abs(hc))
-    plt.show()
+    hp, hc = teobresums_spa_bilby_wrapper(
+        freqs, **(convert_to_teob_params(params)[0])
+    )
+    
+    plt.plot(freqs, abs(hp),label='teob hp')
+    plt.plot(freqs, abs(hc), label='teob hp')
 
     # to adapt
-    
-    # minimum_frequency = 6
-    # maximum_frequency = 4096
-    # sampling_frequency = maximum_frequency * 2
-    # reference_frequency = 20
-    # waveform_approximant = 'IMRPhenomXHM'
-    # mode_array = [[2,2],[3,2],[3,3],[4,4]]
 
-    # litle_extra_time = 400
-    # duration = bilby.gw.detector.get_safe_signal_duration(mass_1 = injection_parameters['mass_1'], 
-    #                                                       mass_2 = injection_parameters['mass_2'], 
-    #                                                       a_1 = np.abs(injection_parameters['chi_1']),
-    #                                                       a_2 = np.abs(injection_parameters['chi_2']), 
-    #                                                       tilt_1 = np.arccos(np.sign(injection_parameters['chi_1'])), 
-    #                                                       tilt_2 = np.arccos(np.sign(injection_parameters['chi_2'])), 
-    #                                                       flow=minimum_frequency) + litle_extra_time
+    litle_extra_time = 400
+    duration = bilby.gw.detector.get_safe_signal_duration(mass_1 = 1.4, 
+                                                          mass_2 = 1.4, 
+                                                          a_1 = 0.,
+                                                          a_2 = 0., 
+                                                          tilt_1 = 0., 
+                                                          tilt_2 =0., 
+                                                          flow=minimum_frequency) + litle_extra_time
     # logger.info(f"Source duration = {duration} s + {litle_extra_time} s")
     
     # for key in ['total_mass', 'mass_1', 'mass_1_source', 'mass_2', 'mass_2_source']:
     #     injection_parameters.pop(key, None)
     
-    # start_time = injection_parameters["geocent_time"] + 2 - duration
+    start_time = 0.    
+    print('here')
     
-    # waveform_generator = bilby.gw.WaveformGenerator(
-    #     duration=duration, 
-    #     sampling_frequency=sampling_frequency,
-    #     frequency_domain_source_model=bilby.gw.source.lal_binary_black_hole_individual_modes,
-    #     parameter_conversion=bilby.gw.conversion.convert_to_lal_binary_black_hole_parameters,
-    #     waveform_arguments=dict(waveform_approximant=waveform_approximant,
-    #                             reference_frequency=reference_frequency,
-    #                             minimum_frequency=minimum_frequency,
-    #                             mode_array=mode_array))
+    waveform_generator = bilby.gw.WaveformGenerator(
+        duration=duration, 
+        sampling_frequency=sampling_frequency,
+        frequency_domain_source_model=teobresums_spa_bilby_wrapper,
+        parameter_conversion=convert_to_teob_params,
+        waveform_arguments=dict(waveform_approximant='waveform_approximant',
+                                reference_frequency=reference_frequency,
+                                minimum_frequency=minimum_frequency,
+                                mode_array=mode_array))
+    
+    strain = waveform_generator.frequency_domain_strain(params)
+    plt.plot(waveform_generator.frequency_array, abs(strain[0]), label='bilby hp')
+    plt.plot(waveform_generator.frequency_array, abs(strain[1]), label='bilby hc')
+    
+    plt.legend()
+    
+    plt.show()

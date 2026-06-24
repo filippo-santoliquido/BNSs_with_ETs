@@ -102,7 +102,7 @@ def teobresums_spa_bilby_wrapper(freqs,
                                  distance, inclination, 
                                  coalescence_angle, 
                                  srate, use_mode_lm, initial_frequency, **kwargs):
-    
+
     params_teob = { 'M':                    M,
                     'q':                    q,
                     'chi1':                 chi1z,
@@ -118,17 +118,28 @@ def teobresums_spa_bilby_wrapper(freqs,
                     'srate_interp':         srate,
                     'use_geometric_units':  "no",
                     'output_hpc':           "no",
-                    'output_multipoles':    "no",
+                    'output_lm':            use_mode_lm,
+                    'output_multipoles':    "yes",
                     'use_mode_lm':          use_mode_lm,
                     'domain':               1,
                     'interp_freqs':         "yes",
                     'freqs':                freqs.tolist(),
                     'initial_frequency':    initial_frequency,
-                    }
+                    'arg_out': "yes",
+    }
 
-    f, re_hp, im_hp, re_hc, im_hc = EOBRun_module.EOBRunPy(params_teob)
-    hp_eob, hc_eob   = re_hp-1j*im_hp, re_hc-1j*im_hc
-    return hp_eob , hc_eob
+    f, re_hp, im_hp, re_hc, im_hc, hlm, stuff, more_Stuff = EOBRun_module.EOBRunPy(params_teob)
+    # hp_eob, hc_eob   = re_hp-1j*im_hp, re_hc-1j*im_hc
+    
+    breakpoint()
+    
+    # NEED TO OUTPUT A DICTIONARY IN THE FORM
+    # res[string(m)]['plus'/'cross] = FD WAVEFORM
+    res = {
+        'plus': hp_eob,
+        'cross': hc_eob,
+    }
+    return res
 
 def nrpmw_wrapper_bilby(freqs, params):
     from bajes.obs.gw.approx.nrpmw import nrpmw_attach_wrapper
@@ -204,12 +215,12 @@ if __name__ == '__main__':
         }
     
     
-    hp, hc = teobresums_spa_bilby_wrapper(
+    res = teobresums_spa_bilby_wrapper(
         freqs, **(convert_to_teob_params(params)[0])
     )
     
-    plt.plot(freqs, abs(hp),label='teob hp')
-    plt.plot(freqs, abs(hc), label='teob hp')
+    plt.plot(freqs, abs(res['plus']),label='teob hp')
+    plt.plot(freqs, abs(res['cross']), label='teob hp')
 
     # to adapt
 
@@ -240,8 +251,8 @@ if __name__ == '__main__':
                                 mode_array=mode_array))
     
     strain = waveform_generator.frequency_domain_strain(params)
-    plt.plot(waveform_generator.frequency_array, abs(strain[0]), label='bilby hp')
-    plt.plot(waveform_generator.frequency_array, abs(strain[1]), label='bilby hc')
+    plt.plot(waveform_generator.frequency_array, abs(strain['plus']), label='bilby hp')
+    plt.plot(waveform_generator.frequency_array, abs(strain['cross']), label='bilby hc')
     
     plt.legend()
     

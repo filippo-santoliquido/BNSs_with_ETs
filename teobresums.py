@@ -17,6 +17,254 @@ except ImportError as e:
 import bilby
 import numpy as np
 
+import math
+import numpy as np
+from typing import Callable, NamedTuple
+
+AMP_SI_BASE: float = 4.2425873413901263e24
+# Mpc / Msun**2 / Hz
+
+
+class Mode(NamedTuple):
+    r"""A single :math:`(\ell, m)` mode of the spherical-harmonic decomposition.
+
+    Used throughout the codebase as a hashable identifier for the modes
+    that the surrogate supports (e.g. as keys in
+    :data:`_post_newtonian_amplitudes_by_mode`).
+
+    Attributes
+    ----------
+    l : int
+        Polar index :math:`\ell`.
+    m : int
+        Azimuthal index :math:`m`. Positive for the modes physically
+        stored; the negative-:math:`m` counterpart is obtained via
+        :meth:`opposite`.
+    """
+
+    l: int
+    m: int
+
+    def opposite(self) -> "Mode":
+        r"""Return the mode :math:`(\ell, -m)`.
+
+        The negative-:math:`m` modes are not stored independently; they
+        are reconstructed from the positive-:math:`m` ones using the
+        standard parity relation
+        :math:`h_{\ell,-m} = (-1)^\ell\, h_{\ell m}^*`.
+        """
+        return self.__class__(self.l, -self.m)
+
+
+def factorial(n):
+    return math.factorial(n)
+
+def wigner_d_function(l, m, s, i):
+    """
+    Compute the Wigner d-function d^l_{m,s}(i) as described in (II.8) of 
+    https://arxiv.org/pdf/0709.0093.pdf.
+
+    Parameters:
+    l (int): upper index
+    m (int): first lower index
+    s (int): second lower index
+    i (float): argument of the Wigner d-function (angle in radians)
+
+    Returns:
+    float: The value of the Wigner d-function d^l_{m,s}(i)
+    """
+    
+    # Compute half-angle cos and sin for the given input
+    costheta = math.cos(i * 0.5)
+    sintheta = math.sin(i * 0.5)
+    
+    # Normalization factor: sqrt( (l+m)! * (l-m)! * (l+s)! * (l-s)! )
+    norm = math.sqrt(factorial(l + m) * factorial(l - m) * factorial(l + s) * factorial(l - s))
+    
+    # Set the bounds for summation: ki and kf are the range of summation indices
+    ki = max(0, m - s)
+    kf = min(l + m, l - s)
+    
+    # Initialize the Wigner d-function value
+    dWig = 0.0
+    
+    # Loop over k from ki to kf, summing the terms of the series
+    for k in range(ki, kf + 1):
+        # Compute the current term of the summation
+        div = 1.0 / (factorial(k) * factorial(l + m - k) * factorial(l - s - k) * factorial(s - m + k))
+        
+        # Accumulate the terms: (-1)^k * (cos(theta))^(2l+m-s-2k) * (sin(theta))^(2k+s-m)
+        dWig += div * (pow(-1, k) * pow(costheta, 2 * l + m - s - 2 * k) * pow(sintheta, 2 * k + s - m))
+    
+    # Return the final value: norm * sum of the series
+    return norm * dWig
+
+def spinsphericalharm(s, l, m, phi, i):
+    """
+    Compute the spin-weighted spherical harmonics Y_{lm}^s(phi, i).
+    
+    Parameters:
+    s (int): Spin weight
+    l (int): Multipolar index l
+    m (int): Multipolar index m
+    phi (float): Azimuthal angle (radians)
+    i (float): Polar angle (radians)
+    
+    Returns:
+    tuple: (rY, iY) where rY is the real part and iY is the imaginary part of the spin-weighted spherical harmonic
+    """
+    
+    # Check for valid (l, m) values
+    if l < 0 or m < -l or m > l:
+        raise ValueError("Invalid (l,m) values in spinsphericalharm")
+    
+    # Compute the normalization constant c
+    c = (-1.0)**(-s) * math.sqrt((2.0 * l + 1.0) / (4.0 * math.pi))
+    
+    # Compute the Wigner d-function value
+    dWigner = c * wigner_d_function(l, m, -s, i)
+    
+    # Compute the real part of the spin-weighted spherical harmonic
+    rY = math.cos(m * phi) * dWigner
+    
+    # Compute the imaginary part of the spin-weighted spherical harmonic
+    iY = math.sin(m * phi) * dWigner
+    
+    # Return the real and imaginary parts
+    return rY, iY
+
+
+def _compute_Ylm_modes(
+    modes: list[Mode],
+    phi: float,
+    iota: float,
+) -> tuple[
+    dict[Mode, float],
+    dict[Mode, float],
+    dict[Mode, float],
+    dict[Mode, float],
+]:
+    r"""Evaluate the spin-weighted spherical harmonics for the given modes.
+
+    For each mode :math:`(\ell, m)`, computes both
+    :math:`{}_{-2}Y_{\ell m}(\iota, \varphi)` and the "opposite"
+    :math:`{}_{-2}Y_{\ell,-m}(\iota, \varphi)`, splitting them into
+    real and imaginary parts. These are the building blocks consumed
+    by :func:`_build_mode_coeffs`.
+
+    Parameters
+    ----------
+    modes : list[Mode]
+        Modes for which to evaluate the harmonics.
+    phi : float
+        Azimuthal angle :math:`\varphi`, in radians.
+    iota : float
+        Polar (inclination) angle :math:`\iota`, in radians.
+
+    Returns
+    -------
+    tuple[dict, dict, dict, dict]
+        Four dictionaries, in order:
+
+        * ``Ylm_real[(l, m)]`` and ``Ylm_imag[(l, m)]`` are the real
+            and imaginary parts of :math:`{}_{-2}Y_{\ell m}`,
+        * ``Ylm_real_mneg[(l, -m)]`` and ``Ylm_imag_mneg[(l, -m)]``
+            are the same quantities for the opposite mode
+            :math:`{}_{-2}Y_{\ell,-m}`, keyed by ``mode.opposite()``.
+    """
+    Ylm_real: dict[Mode, float] = {}
+    Ylm_imag: dict[Mode, float] = {}
+    Ylm_real_mneg: dict[Mode, float] = {}
+    Ylm_imag_mneg: dict[Mode, float] = {}
+
+    for mode in modes:
+        Ylm_real[mode], Ylm_imag[mode] = spinsphericalharm(
+            -2, mode.l, mode.m, phi, iota
+        )
+        mode_opposite = mode.opposite()
+        Ylm_real_mneg[mode_opposite], Ylm_imag_mneg[mode_opposite] = spinsphericalharm(
+            -2, mode.l, -mode.m, phi, iota
+        )
+
+    return Ylm_real, Ylm_imag, Ylm_real_mneg, Ylm_imag_mneg
+
+# @njit(parallel=True, fastmath=True)
+def hp_hc_one_mode(
+    amp: np.ndarray,
+    cosphi: np.ndarray,
+    sinphi: np.ndarray,
+    coeffs: np.ndarray,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    r"""Sum the per-mode contributions into the two polarizations.
+    From mlgw_bns_HOM.
+    """
+
+
+    h_plus_real = amp * (
+        cosphi * coeffs[0] + sinphi * coeffs[1]
+    )
+    h_plus_imag = amp * (
+        cosphi * coeffs[2] + sinphi * coeffs[3]
+    )
+    h_cross_real = amp * (
+        cosphi * coeffs[4] + sinphi * coeffs[5]
+    )
+    h_cross_imag = amp * (
+        cosphi * coeffs[6] + sinphi * coeffs[7]
+    )
+
+    return h_plus_real, h_plus_imag, h_cross_real, h_cross_imag
+
+def build_mode_coeffs(
+    mode: Mode,
+    phi: float,
+    iota: float,
+) -> np.ndarray:
+    r"""Build the spherical-harmonic coefficients required by the mode sum.
+
+    For each requested mode :math:`(\ell, m)`, this function combines
+    :math:`{}_{-2}Y_{\ell m}` and :math:`{}_{-2}Y_{\ell,-m}` according to
+    the standard symmetry relation between positive and negative
+    azimuthal modes (whose sign depends on the parity of :math:`\ell`),
+    so that the contribution to :math:`h_+` and :math:`h_\times` can be
+    written as a real linear combination of
+    :math:`\cos\phi_{\ell m}` and :math:`\sin\phi_{\ell m}`.
+    """
+
+    coeffs = np.zeros((8))
+
+    mode_opp = mode.opposite()
+    
+    yr, yi = spinsphericalharm(
+                -2, mode.l, mode.m, phi, iota
+            )
+    yr_m, yi_m = spinsphericalharm(
+                -2, mode.l, -mode.m, phi, iota
+            )
+
+    if mode.l % 2:
+        # Odd l: Y_{l,-m} = -conj(Y_{l,m}) under the symmetry assumed here.
+        coeffs[0] = yr - yr_m
+        coeffs[1] = -(yi + yi_m)
+        coeffs[2] = yi + yi_m
+        coeffs[3] = yr - yr_m
+        coeffs[4] = -(yi - yi_m)
+        coeffs[5] = -(yr + yr_m)
+        coeffs[6] = yr + yr_m
+        coeffs[7] = -(yi - yi_m)
+    else:
+        # Even l: Y_{l,-m} = +conj(Y_{l,m}).
+        coeffs[0] = yr + yr_m
+        coeffs[1] = -(yi - yi_m)
+        coeffs[2] = yi - yi_m
+        coeffs[3] = yr + yr_m
+        coeffs[4] = -(yi + yi_m)
+        coeffs[5] = -(yr - yr_m)
+        coeffs[6] = yr - yr_m
+        coeffs[7] = -(yi + yi_m)
+    return coeffs
+
+
 def modes_to_k(modes):
     """TEOBResumS-specific function for converting
     a list of modes expressed as (l, m) into a list of single
@@ -25,8 +273,6 @@ def modes_to_k(modes):
     Call signature: list[tuple[int, int]] -> list[int]
     """
     return [int(x[0] * (x[0] - 1) / 2 + x[1] - 2) for x in modes]
-
-
 
 def compute_symmetric_mass_ratio(parameter_dict):
     m1, m2 = parameter_dict["mass1"], parameter_dict["mass2"]
@@ -43,8 +289,8 @@ def convert_to_teob_params(params):
     m2 = np.clip(total_mass / (1 + q), 0, m1)
 
     srate = params.get('srate')
-    mode_array = params.get('mode_array', [[2,2], [2,1], [3,2],[3,3],[4,4]])
-    initial_frequency = params.get('initial_frequency', 20.)
+    mode_array = params.get('mode_array')
+    initial_frequency = params.get('initial_frequency')
 
     # set TEOB dict
     params_teob = { 'M':                    total_mass,
@@ -127,19 +373,50 @@ def teobresums_spa_bilby_wrapper(freqs,
                     'initial_frequency':    initial_frequency,
                     'arg_out': "yes",
     }
+    
+    eta = q / (1 + q) ** 2
 
-    f, re_hp, im_hp, re_hc, im_hc, hlm, stuff, more_Stuff = EOBRun_module.EOBRunPy(params_teob)
-    # hp_eob, hc_eob   = re_hp-1j*im_hp, re_hc-1j*im_hc
+    mode_array = kwargs.get('mode_array')
+
+    f, re_hp, im_hp, re_hc, im_hc, hflm, htlm, dyn = EOBRun_module.EOBRunPy(params_teob)
+    hp_eob, hc_eob   = re_hp-1j*im_hp, re_hc-1j*im_hc
     
-    breakpoint()
-    
+    ret = {}
+        
+    for mode, k in zip(mode_array, use_mode_lm):
+        
+        amp =  hflm[str(k)][0]
+        cosphi, sinphi = np.cos(hflm[str(k)][1]), np.sin(hflm[str(k)][1])
+        
+        coeffs = build_mode_coeffs(Mode(*mode), coalescence_angle, inclination)
+        
+        h_plus_real, h_plus_imag, h_cross_real, h_cross_imag = hp_hc_one_mode(amp, cosphi, sinphi, coeffs)
+        
+        pre =  M**2 * eta / distance / AMP_SI_BASE / 2.
+        ret[f'{mode[0],mode[1]}'] = {}
+        ret[f'{mode[0],mode[1]}']['plus'] = (h_plus_real + 1j*h_plus_imag ) * pre
+        ret[f'{mode[0],mode[1]}']['cross'] = (h_cross_real + 1j*h_cross_imag) * pre
+        
     # NEED TO OUTPUT A DICTIONARY IN THE FORM
-    # res[string(m)]['plus'/'cross] = FD WAVEFORM
-    res = {
-        'plus': hp_eob,
-        'cross': hc_eob,
-    }
-    return res
+    # res['l,m']['plus'/'cross] = FD WAVEFORM
+
+    # plus_est = np.zeros_like(hp_eob)
+    # cross_est = np.zeros_like(hp_eob)
+    # for key in ret:
+    #     plus_est += ret[key]['plus']
+    #     cross_est += ret[key]['cross']
+
+    # plt.semilogx(freqs, abs(plus_est), label='Total $|h_+|$ Reconstructed')
+    # plt.semilogx(freqs, abs(hp_eob), label='Total $|h_+|$ from TEOB', ls='--')
+
+    # plt.semilogx(freqs, abs(cross_est), label='Total $|h_\\times|$ Reconstructed')
+    # plt.semilogx(freqs, abs(hc_eob), label='Total $|h_\\times|$ from TEOB', ls='--')
+
+    # plt.legend()
+    # plt.show()
+    # plt.close()
+
+    return ret
 
 def nrpmw_wrapper_bilby(freqs, params):
     from bajes.obs.gw.approx.nrpmw import nrpmw_attach_wrapper
@@ -199,15 +476,19 @@ if __name__ == '__main__':
     })
 
     
-    minimum_frequency = 10
+    minimum_frequency = 20
     maximum_frequency = 4096
     sampling_frequency = maximum_frequency * 2
     reference_frequency = 20
     waveform_approximant = 'TEOBResumSPA'
-    mode_array = [[2,2], [2,1], [3,2],[3,3],[4,4]]
+    mode_array = [
+        [2,2], 
+        [2,1], [3,2],[3,3],[4,4]
+        ]
 
 
-    freqs = np.geomspace(10, 4000, num=200)
+    freqs = np.geomspace(20, 4000, num=20000)
+    np.random.seed(141)
     params = priors.sample() | {
         'mode_array': mode_array,
         'initial_frequency': freqs[0],
@@ -219,12 +500,12 @@ if __name__ == '__main__':
         freqs, **(convert_to_teob_params(params)[0])
     )
     
-    plt.plot(freqs, abs(res['plus']),label='teob hp')
-    plt.plot(freqs, abs(res['cross']), label='teob hp')
+    # plt.plot(freqs, abs(res['plus']),label='teob hp')
+    # plt.plot(freqs, abs(res['cross']), label='teob hp')
 
     # to adapt
 
-    litle_extra_time = 100
+    litle_extra_time = 10
     duration = bilby.gw.detector.get_safe_signal_duration(mass_1 = 1.4, 
                                                           mass_2 = 1.4, 
                                                           a_1 = 0.,
@@ -237,8 +518,7 @@ if __name__ == '__main__':
     # for key in ['total_mass', 'mass_1', 'mass_1_source', 'mass_2', 'mass_2_source']:
     #     injection_parameters.pop(key, None)
     
-    start_time = 0.    
-    print('here')
+    start_time = 0.
     
     waveform_generator = bilby.gw.WaveformGenerator(
         duration=duration, 
@@ -251,9 +531,10 @@ if __name__ == '__main__':
                                 mode_array=mode_array))
     
     strain = waveform_generator.frequency_domain_strain(params)
-    plt.plot(waveform_generator.frequency_array, abs(strain['plus']), label='bilby hp')
-    plt.plot(waveform_generator.frequency_array, abs(strain['cross']), label='bilby hc')
+    # plt.plot(waveform_generator.frequency_array, abs(strain['plus']), label='bilby hp')
+    # plt.plot(waveform_generator.frequency_array, abs(strain['cross']), label='bilby hc')
     
-    plt.legend()
+    # plt.legend()
     
-    plt.show()
+    # plt.show()
+    

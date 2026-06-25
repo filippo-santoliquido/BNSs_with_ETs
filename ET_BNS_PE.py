@@ -13,6 +13,7 @@ import pickle
 from copy import deepcopy
 from tqdm import tqdm
 import multiprocessing
+from teobresums import convert_to_teob_params, teobresums_spa_bilby_wrapper
 
 if __name__ == "__main__":
 
@@ -38,9 +39,11 @@ if __name__ == "__main__":
         psi = 1.57, #rad
         phase = 1.57, #rad
         geocent_time = 1187008882.4, #s # GW170817
-        luminosity_distance = 2000, #Mpc #### If you change d_L check prior
+        luminosity_distance = 500, #Mpc #### If you change d_L check prior
         chi_1 = 0.0029, # median of GW170817
         chi_2 = 0.0014, # median of GW170817
+        lambda_1 = 400.,
+        lambda_2 = 400.,
     )
 
     # update sky position
@@ -64,15 +67,14 @@ if __name__ == "__main__":
     
     injection_parameters['chirp_mass'] = bilby.gw.conversion.component_masses_to_chirp_mass(injection_parameters['mass_1'], injection_parameters['mass_2'])
     
-     
-    minimum_frequency = 6
+    minimum_frequency = 20
     maximum_frequency = 4096
     sampling_frequency = maximum_frequency * 2
     reference_frequency = 20
-    waveform_approximant = 'IMRPhenomXHM'
+    waveform_approximant = 'TEOBResumSPA'
     mode_array = [[2,2],[3,2],[3,3],[4,4]]
 
-    litle_extra_time = 400
+    litle_extra_time = 30
     duration = bilby.gw.detector.get_safe_signal_duration(mass_1 = injection_parameters['mass_1'], 
                                                           mass_2 = injection_parameters['mass_2'], 
                                                           a_1 = np.abs(injection_parameters['chi_1']),
@@ -90,8 +92,8 @@ if __name__ == "__main__":
     waveform_generator = bilby.gw.WaveformGenerator(
         duration=duration, 
         sampling_frequency=sampling_frequency,
-        frequency_domain_source_model=bilby.gw.source.lal_binary_black_hole_individual_modes,
-        parameter_conversion=bilby.gw.conversion.convert_to_lal_binary_black_hole_parameters,
+        frequency_domain_source_model=teobresums_spa_bilby_wrapper,
+        parameter_conversion=convert_to_teob_params,
         waveform_arguments=dict(waveform_approximant=waveform_approximant,
                                 reference_frequency=reference_frequency,
                                 minimum_frequency=minimum_frequency,
@@ -128,6 +130,11 @@ if __name__ == "__main__":
         idxs_above_minimum_frequency = frequencies > (minimum_frequency - (frequencies[1] - frequencies[0]))
         freqs = frequencies[idxs_above_minimum_frequency]
         
+        # injection_parameters = injection_parameters | {
+        #     'mode_array': mode_array,
+        #     'initial_frequency': minimum_frequency,
+        #     'srate': sampling_frequency,
+        # }
         converted_injection_parameters, _ = waveform_generator.parameter_conversion(injection_parameters)
         logger.info(f"Generating waveform with injection parameters = {converted_injection_parameters}")
         waveform_polarizations = waveform_generator.frequency_domain_strain(converted_injection_parameters) 
@@ -175,7 +182,7 @@ if __name__ == "__main__":
     logger.info(f"Network optimal SNR is {np.sqrt(network_snr):.1f}.")
     
     ### Priors
-    priors = bilby.gw.prior.BBHPriorDict(aligned_spin=True)
+    priors = bilby.gw.prior.BNSPriorDict(aligned_spin=True)
     for key in ["mass_1", "mass_2"]: #, "lambda_1", "lambda_2"]: We are not including tides
         priors.pop(key)
         
@@ -183,6 +190,8 @@ if __name__ == "__main__":
     chirp_mass_max = injection_parameters["chirp_mass"] + 0.001
     
     priors["chirp_mass"] = bilby.core.prior.Uniform(name='chirp_mass', minimum=chirp_mass_min, maximum=chirp_mass_max, unit = 'M$_\odot$')
+    priors["lambda_1"] = bilby.core.prior.Uniform(name='lambda_1', minimum=0, maximum=2000)
+    priors["lambda_2"] = bilby.core.prior.Uniform(name='lambda_2', minimum=0, maximum=2000)
     priors["mass_ratio"] = bilby.core.prior.Uniform(name='mass_ratio', minimum=0.5, maximum=1)
     priors["luminosity_distance"] = bilby.gw.prior.UniformSourceFrame(minimum=25, maximum=4000.0, cosmology=cosmology,
                                                                       name='luminosity_distance', latex_label='$D_\mathrm{L}$',
@@ -201,8 +210,8 @@ if __name__ == "__main__":
     waveform_generator_RB = bilby.gw.WaveformGenerator(
         duration=duration, 
         sampling_frequency=sampling_frequency,
-        frequency_domain_source_model=bilby.gw.source.lal_binary_black_hole_relative_binning_individual_modes,
-        parameter_conversion=bilby.gw.conversion.convert_to_lal_binary_black_hole_parameters,
+        frequency_domain_source_model=teobresums_spa_bilby_wrapper,
+        parameter_conversion=convert_to_teob_params,
         waveform_arguments=dict(waveform_approximant=waveform_approximant,
                                 reference_frequency=reference_frequency,
                                 minimum_frequency=minimum_frequency, 
@@ -231,6 +240,28 @@ if __name__ == "__main__":
         logger.info(f"Uploaded pickled likelihood")
     
     npool = 6
+    
+    
+    sampler_kwargs = {
+        'nlive': 2500,
+        'stopping': 0.05,
+        'n_pool': 4,
+        'reset_flow': 20,
+        'proposal_plots': False,
+        'plot_posterior': True, 
+        'analytic_priors': True, 
+        'flow_config': {
+            'n_blocks': 10,
+            'n_layers': 4,
+            'n_neurons': 12*4,
+        },
+        'training_config': {
+            'patience': 25,
+            'max_epochs': 1000,
+        },
+        'volume_fraction': 0.97,
+        'flow_proposal_class': "gwflowproposal",
+    }
     
     # sampling
     result = bilby.run_sampler(
@@ -271,17 +302,15 @@ if __name__ == "__main__":
             ifo.minimum_frequency = minimum_frequency
     
         wfg = bilby.gw.WaveformGenerator(
-            duration=duration,
-            sampling_frequency=sampling_frequency,
-            frequency_domain_source_model=bilby.gw.source.lal_binary_black_hole_individual_modes,
-            parameter_conversion=bilby.gw.conversion.convert_to_lal_binary_black_hole_parameters,
-            waveform_arguments=dict(
-                waveform_approximant=waveform_approximant,
-                reference_frequency=reference_frequency,
-                minimum_frequency=minimum_frequency,
-                mode_array=mode_array
-            )
-        )
+        duration=duration, 
+        sampling_frequency=sampling_frequency,
+        frequency_domain_source_model=teobresums_spa_bilby_wrapper,
+        parameter_conversion=convert_to_teob_params,
+        waveform_arguments=dict(waveform_approximant=waveform_approximant,
+                                reference_frequency=reference_frequency,
+                                minimum_frequency=minimum_frequency, 
+                                mode_array=mode_array))
+        
         _likelihood = bilby.gw.likelihood.GravitationalWaveTransientNextGeneration(
             interferometers=ifos,
             waveform_generator=wfg,

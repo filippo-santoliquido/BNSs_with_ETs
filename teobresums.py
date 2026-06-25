@@ -288,13 +288,11 @@ def convert_to_teob_params(params):
     # clipping to prevent rounding errors when q=1
     m2 = np.clip(total_mass / (1 + q), 0, m1)
 
-    srate = params.get('srate')
-    mode_array = params.get('mode_array')
-    initial_frequency = params.get('initial_frequency')
-
     # set TEOB dict
     params_teob = { 'M':                    total_mass,
                     'q':                    params['mass_ratio'],
+                    'mass_1':               m1,
+                    'mass_2':               m2,
                     'chi1':                 params['chi_1'],
                     'chi2':                 params['chi_2'],
                     'chi1z':                params['chi_1'],
@@ -304,17 +302,6 @@ def convert_to_teob_params(params):
                     'distance':             params['luminosity_distance'],
                     'inclination':          params['theta_jn'],
                     'coalescence_angle':    params['phase'],
-                    'srate':                srate,
-                    'srate_interp':         srate,
-                    'use_geometric_units':  "no",
-                    'output_hpc':           "no",
-                    'output_multipoles':    "no",
-                    'use_mode_lm':          modes_to_k(mode_array),
-                    'domain':               1,
-                    'interp_freqs':         "yes",
-                    # 'freqs':                freqs.tolist(),
-                    'reference_frequency':    params.get("reference_frequency", initial_frequency),
-                    'initial_frequency':     initial_frequency,
                     }
     
 
@@ -347,7 +334,26 @@ def teobresums_spa_bilby_wrapper(freqs,
                                  LambdaAl2, LambdaBl2, 
                                  distance, inclination, 
                                  coalescence_angle, 
-                                 srate, use_mode_lm, initial_frequency, **kwargs):
+                                 **kwargs):
+
+    if 'frequency_bin_edges' in kwargs:
+        freqs = kwargs['frequency_bin_edges'].tolist()
+    else:
+        freqs = freqs.tolist()
+    
+    waveform_kwargs = dict(
+        waveform_approximant="TEOBResumSPA",
+        reference_frequency=20.,
+        minimum_frequency=20.0,
+        maximum_frequency=freqs[-1],
+        catch_waveform_errors=False,
+        mode_array=[[2,2],[3,2],[3,3],[4,4]],
+        pn_amplitude_order=0,
+    )
+
+    waveform_kwargs.update(kwargs)
+
+    use_mode_lm = modes_to_k(waveform_kwargs['mode_array'])
 
     params_teob = { 'M':                    M,
                     'q':                    q,
@@ -360,8 +366,8 @@ def teobresums_spa_bilby_wrapper(freqs,
                     'distance':             distance,
                     'inclination':          inclination,
                     'coalescence_angle':    coalescence_angle,
-                    'srate':                srate,
-                    'srate_interp':         srate,
+                    'srate':                waveform_kwargs['maximum_frequency'],
+                    'srate_interp':         waveform_kwargs['maximum_frequency'],
                     'use_geometric_units':  "no",
                     'output_hpc':           "no",
                     'output_lm':            use_mode_lm,
@@ -369,10 +375,12 @@ def teobresums_spa_bilby_wrapper(freqs,
                     'use_mode_lm':          use_mode_lm,
                     'domain':               1,
                     'interp_freqs':         "yes",
-                    'freqs':                freqs.tolist(),
-                    'initial_frequency':    initial_frequency,
-                    'arg_out': "yes",
+                    'freqs':                freqs,
+                    'initial_frequency':    waveform_kwargs['minimum_frequency'],
+                    'reference_frequency':  waveform_kwargs["reference_frequency"],
+                    'arg_out':              "yes",
     }
+
     
     eta = q / (1 + q) ** 2
 
@@ -393,10 +401,10 @@ def teobresums_spa_bilby_wrapper(freqs,
         h_plus_real, h_plus_imag, h_cross_real, h_cross_imag = hp_hc_one_mode(amp, cosphi, sinphi, coeffs)
         
         pre =  M**2 * eta / distance / AMP_SI_BASE / 2.
-        ret[f'{mode[0],mode[1]}'] = {}
-        ret[f'{mode[0],mode[1]}']['plus'] = (h_plus_real + 1j*h_plus_imag ) * pre
-        ret[f'{mode[0],mode[1]}']['cross'] = (h_cross_real + 1j*h_cross_imag) * pre
-        
+        ret[f'{mode[0]},{mode[1]}'] = {}
+        ret[f'{mode[0]},{mode[1]}']['plus'] = (h_plus_real + 1j*h_plus_imag ) * pre
+        ret[f'{mode[0]},{mode[1]}']['cross'] = (h_cross_real + 1j*h_cross_imag) * pre
+    
     # NEED TO OUTPUT A DICTIONARY IN THE FORM
     # res['l,m']['plus'/'cross] = FD WAVEFORM
 
@@ -484,7 +492,7 @@ if __name__ == '__main__':
     mode_array = [
         [2,2], 
         [2,1], [3,2],[3,3],[4,4]
-        ]
+    ]
 
 
     freqs = np.geomspace(20, 4000, num=20000)

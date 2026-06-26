@@ -23,7 +23,7 @@ if __name__ == "__main__":
     # update version in outidr
     
     # Specify the output directory and the name of the simulation.
-    outdir = f"ET_{detectors}_v33"
+    outdir = f"ET_{detectors}_v35"
     label = "BNS"
     bilby.core.utils.setup_logger(outdir=outdir, label=label)
     
@@ -99,8 +99,8 @@ if __name__ == "__main__":
     data_filenames = []
     for ifo in ifos:
         data_filenames.append(f"{outdir}/{ifo.name}_frequency_domain_data.dat")
-        # use CoBA HF PSD
-        ifo.power_spectral_density = bilby.gw.detector.PowerSpectralDensity(psd_file='bilby-x-g/bilby/gw/detector/noise_curves/ET_10_HF_psd.txt')
+        # uncomment to use CoBA HF PSD
+        #ifo.power_spectral_density = bilby.gw.detector.PowerSpectralDensity(psd_file='bilby-x-g/bilby/gw/detector/noise_curves/ET_10_HF_psd.txt')
     
     frequencies = waveform_generator.frequency_array
     
@@ -228,7 +228,7 @@ if __name__ == "__main__":
     result = bilby.run_sampler(
         likelihood=likelihood_RB, 
         priors=priors, 
-        sampler='dynesty', 
+        sampler='nessai', 
         #use_ratio=True,
         #volume_fraction=0.98,
         nlive=2_500, 

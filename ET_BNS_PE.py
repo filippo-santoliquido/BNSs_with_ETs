@@ -23,7 +23,7 @@ if __name__ == "__main__":
     # update version in outidr
     
     # Specify the output directory and the name of the simulation.
-    outdir = f"ET_{detectors}_v35"
+    outdir = f"ET_{detectors}_v45"
     label = "BNS"
     bilby.core.utils.setup_logger(outdir=outdir, label=label)
     
@@ -42,6 +42,14 @@ if __name__ == "__main__":
         chi_1 = 0.0029, # median of GW170817
         chi_2 = 0.0014, # median of GW170817
     )
+
+    # update sky position
+    update_sky_position = True
+    if update_sky_position:
+        sky_positions = pd.read_csv('random_sky_positions.txt', sep="\t")
+        v = 9
+        injection_parameters['ra']  = sky_positions['ra'].iloc[v]
+        injection_parameters['dec'] = sky_positions['dec'].iloc[v]
     
     injection_parameters['mass_ratio'] = bilby.gw.conversion.component_masses_to_mass_ratio(injection_parameters['mass_1_source'], injection_parameters['mass_2_source'])
     

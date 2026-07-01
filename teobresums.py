@@ -26,35 +26,11 @@ AMP_SI_BASE: float = 4.2425873413901263e24
 
 
 class Mode(NamedTuple):
-    r"""A single :math:`(\ell, m)` mode of the spherical-harmonic decomposition.
-
-    Used throughout the codebase as a hashable identifier for the modes
-    that the surrogate supports (e.g. as keys in
-    :data:`_post_newtonian_amplitudes_by_mode`).
-
-    Attributes
-    ----------
-    l : int
-        Polar index :math:`\ell`.
-    m : int
-        Azimuthal index :math:`m`. Positive for the modes physically
-        stored; the negative-:math:`m` counterpart is obtained via
-        :meth:`opposite`.
-    """
-
     l: int
     m: int
 
     def opposite(self) -> "Mode":
-        r"""Return the mode :math:`(\ell, -m)`.
-
-        The negative-:math:`m` modes are not stored independently; they
-        are reconstructed from the positive-:math:`m` ones using the
-        standard parity relation
-        :math:`h_{\ell,-m} = (-1)^\ell\, h_{\ell m}^*`.
-        """
         return self.__class__(self.l, -self.m)
-
 
 def factorial(n):
     return math.factorial(n)
@@ -134,135 +110,52 @@ def spinsphericalharm(s, l, m, phi, i):
     return rY, iY
 
 
-def _compute_Ylm_modes(
-    modes: list[Mode],
-    phi: float,
-    iota: float,
-) -> tuple[
-    dict[Mode, float],
-    dict[Mode, float],
-    dict[Mode, float],
-    dict[Mode, float],
-]:
-    r"""Evaluate the spin-weighted spherical harmonics for the given modes.
-
-    For each mode :math:`(\ell, m)`, computes both
-    :math:`{}_{-2}Y_{\ell m}(\iota, \varphi)` and the "opposite"
-    :math:`{}_{-2}Y_{\ell,-m}(\iota, \varphi)`, splitting them into
-    real and imaginary parts. These are the building blocks consumed
-    by :func:`_build_mode_coeffs`.
-
-    Parameters
-    ----------
-    modes : list[Mode]
-        Modes for which to evaluate the harmonics.
-    phi : float
-        Azimuthal angle :math:`\varphi`, in radians.
-    iota : float
-        Polar (inclination) angle :math:`\iota`, in radians.
-
-    Returns
-    -------
-    tuple[dict, dict, dict, dict]
-        Four dictionaries, in order:
-
-        * ``Ylm_real[(l, m)]`` and ``Ylm_imag[(l, m)]`` are the real
-            and imaginary parts of :math:`{}_{-2}Y_{\ell m}`,
-        * ``Ylm_real_mneg[(l, -m)]`` and ``Ylm_imag_mneg[(l, -m)]``
-            are the same quantities for the opposite mode
-            :math:`{}_{-2}Y_{\ell,-m}`, keyed by ``mode.opposite()``.
-    """
-    Ylm_real: dict[Mode, float] = {}
-    Ylm_imag: dict[Mode, float] = {}
-    Ylm_real_mneg: dict[Mode, float] = {}
-    Ylm_imag_mneg: dict[Mode, float] = {}
-
-    for mode in modes:
-        Ylm_real[mode], Ylm_imag[mode] = spinsphericalharm(
-            -2, mode.l, mode.m, phi, iota
-        )
-        mode_opposite = mode.opposite()
-        Ylm_real_mneg[mode_opposite], Ylm_imag_mneg[mode_opposite] = spinsphericalharm(
-            -2, mode.l, -mode.m, phi, iota
-        )
-
-    return Ylm_real, Ylm_imag, Ylm_real_mneg, Ylm_imag_mneg
-
-# @njit(parallel=True, fastmath=True)
 def hp_hc_one_mode(
-    amp: np.ndarray,
-    cosphi: np.ndarray,
-    sinphi: np.ndarray,
-    coeffs: np.ndarray,
-) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-    r"""Sum the per-mode contributions into the two polarizations.
-    From mlgw_bns_HOM.
-    """
-
-
-    h_plus_real = amp * (
-        cosphi * coeffs[0] + sinphi * coeffs[1]
-    )
-    h_plus_imag = amp * (
-        cosphi * coeffs[2] + sinphi * coeffs[3]
-    )
-    h_cross_real = amp * (
-        cosphi * coeffs[4] + sinphi * coeffs[5]
-    )
-    h_cross_imag = amp * (
-        cosphi * coeffs[6] + sinphi * coeffs[7]
-    )
-
-    return h_plus_real, h_plus_imag, h_cross_real, h_cross_imag
-
-def build_mode_coeffs(
-    mode: Mode,
-    phi: float,
-    iota: float,
-) -> np.ndarray:
-    r"""Build the spherical-harmonic coefficients required by the mode sum.
-
-    For each requested mode :math:`(\ell, m)`, this function combines
-    :math:`{}_{-2}Y_{\ell m}` and :math:`{}_{-2}Y_{\ell,-m}` according to
-    the standard symmetry relation between positive and negative
-    azimuthal modes (whose sign depends on the parity of :math:`\ell`),
-    so that the contribution to :math:`h_+` and :math:`h_\times` can be
-    written as a real linear combination of
-    :math:`\cos\phi_{\ell m}` and :math:`\sin\phi_{\ell m}`.
-    """
-
-    coeffs = np.zeros((8))
-
-    mode_opp = mode.opposite()
+    amp, 
+    phi,
+    mode,
+    reference_phase,
+    inclination,
+    ):
     
-    yr, yi = spinsphericalharm(
-                -2, mode.l, mode.m, phi, iota
+    Y_real, Y_imag = spinsphericalharm(
+            -2, mode.l, mode.m, reference_phase, inclination,
             )
-    yr_m, yi_m = spinsphericalharm(
-                -2, mode.l, -mode.m, phi, iota
+    Y_real_mneg, Y_imag_mneg = spinsphericalharm(
+                -2, mode.l, -mode.m, reference_phase, inclination,
             )
 
-    if mode.l % 2:
-        # Odd l: Y_{l,-m} = -conj(Y_{l,m}) under the symmetry assumed here.
-        coeffs[0] = yr - yr_m
-        coeffs[1] = -(yi + yi_m)
-        coeffs[2] = yi + yi_m
-        coeffs[3] = yr - yr_m
-        coeffs[4] = -(yi - yi_m)
-        coeffs[5] = -(yr + yr_m)
-        coeffs[6] = yr + yr_m
-        coeffs[7] = -(yi - yi_m)
+    cosPhi = np.cos(phi)
+    sinPhi = np.sin(phi)
+    cosPhipm = np.cos(phi + np.pi/2.)
+    sinPhipm = np.sin(phi + np.pi/2.)
+    
+    # reference C code, from 
+    #   /* H_{l-m} = (-)^l H^{*}_{lm} */
+    #   if (LINDEX[k] % 2) {
+    #     sumpr +=  Aki * (cosPhi*(Y_real[k] - Y_real_mneg[k]) - sinPhi* (Y_imag[k] + Y_imag_mneg[k]));
+    #     sumpi +=  Aki * (cosPhi*(Y_imag[k] + Y_imag_mneg[k]) + sinPhi* (Y_real[k] - Y_real_mneg[k]));
+    #     sumcr +=  Aki * (cosPhipm* (Y_real[k] + Y_real_mneg[k]) - sinPhipm* (Y_imag[k] - Y_imag_mneg[k]));
+    #     sumci +=  Aki * (cosPhipm* (Y_imag[k] - Y_imag_mneg[k]) + sinPhipm* (Y_real[k] + Y_real_mneg[k]));
+    #   } else {
+    #     sumpr +=  Aki * (cosPhi* (Y_real[k] + Y_real_mneg[k]) - sinPhi* (Y_imag[k] - Y_imag_mneg[k]));
+    #     sumpi +=  Aki * (cosPhi* (Y_imag[k] - Y_imag_mneg[k]) + sinPhi* (Y_real[k] + Y_real_mneg[k]));
+    #     sumcr +=  Aki * (cosPhipm* (Y_real[k] - Y_real_mneg[k]) - sinPhipm* (Y_imag[k] + Y_imag_mneg[k]));
+    #     sumci +=  Aki * (cosPhipm* (Y_imag[k] + Y_imag_mneg[k]) + sinPhipm* (Y_real[k] - Y_real_mneg[k]));
+    #   }    #   
+
+    if mode.l % 2 == 0:
+        pr =  amp * (cosPhi*(Y_real - Y_real_mneg) - sinPhi* (Y_imag + Y_imag_mneg))
+        pi =  amp * (cosPhi*(Y_imag + Y_imag_mneg) + sinPhi* (Y_real - Y_real_mneg))
+        cr =  amp * (cosPhipm* (Y_real + Y_real_mneg) - sinPhipm* (Y_imag - Y_imag_mneg))
+        ci =  amp * (cosPhipm* (Y_imag - Y_imag_mneg) + sinPhipm* (Y_real + Y_real_mneg))
     else:
-        # Even l: Y_{l,-m} = +conj(Y_{l,m}).
-        coeffs[0] = yr + yr_m
-        coeffs[1] = -(yi - yi_m)
-        coeffs[2] = yi - yi_m
-        coeffs[3] = yr + yr_m
-        coeffs[4] = -(yi + yi_m)
-        coeffs[5] = -(yr - yr_m)
-        coeffs[6] = yr - yr_m
-        coeffs[7] = -(yi + yi_m)
-    return coeffs
+        pr =  amp * (cosPhi* (Y_real + Y_real_mneg) - sinPhi* (Y_imag - Y_imag_mneg))
+        pi =  amp * (cosPhi* (Y_imag - Y_imag_mneg) + sinPhi* (Y_real + Y_real_mneg))
+        cr =  amp * (cosPhipm* (Y_real - Y_real_mneg) - sinPhipm* (Y_imag + Y_imag_mneg))
+        ci =  amp * (cosPhipm* (Y_imag + Y_imag_mneg) + sinPhipm* (Y_real - Y_real_mneg))
+
+    return pr - 1j * pi, cr - 1j * ci
 
 
 def modes_to_k(modes):
@@ -354,6 +247,11 @@ def teobresums_spa_bilby_wrapper(freqs,
     waveform_kwargs.update(kwargs)
 
     use_mode_lm = modes_to_k(waveform_kwargs['mode_array'])
+    
+    max_m = 0
+    for l, m in waveform_kwargs['mode_array']:
+        if m>max_m:
+            max_m = m
 
     params_teob = { 'M':                    M,
                     'q':                    q,
@@ -366,8 +264,8 @@ def teobresums_spa_bilby_wrapper(freqs,
                     'distance':             distance,
                     'inclination':          inclination,
                     'coalescence_angle':    coalescence_angle,
-                    'srate':                waveform_kwargs['maximum_frequency'],
-                    'srate_interp':         waveform_kwargs['maximum_frequency'],
+                    'srate':                waveform_kwargs['maximum_frequency']*2,
+                    'srate_interp':         waveform_kwargs['maximum_frequency']*2,
                     'use_geometric_units':  "no",
                     'output_hpc':           "no",
                     'output_lm':            use_mode_lm,
@@ -376,7 +274,7 @@ def teobresums_spa_bilby_wrapper(freqs,
                     'domain':               1,
                     'interp_freqs':         "yes",
                     'freqs':                freqs,
-                    'initial_frequency':    waveform_kwargs['minimum_frequency'],
+                    'initial_frequency':    waveform_kwargs['minimum_frequency'] / max_m,
                     'reference_frequency':  waveform_kwargs["reference_frequency"],
                     'arg_out':              "yes",
     }
@@ -392,37 +290,34 @@ def teobresums_spa_bilby_wrapper(freqs,
     ret = {}
         
     for mode, k in zip(mode_array, use_mode_lm):
-        
-        amp =  hflm[str(k)][0]
-        cosphi, sinphi = np.cos(hflm[str(k)][1]), np.sin(hflm[str(k)][1])
-        
-        coeffs = build_mode_coeffs(Mode(*mode), coalescence_angle, inclination)
-        
-        h_plus_real, h_plus_imag, h_cross_real, h_cross_imag = hp_hc_one_mode(amp, cosphi, sinphi, coeffs)
+                        
+        hp, hc = hp_hc_one_mode(hflm[str(k)][0], hflm[str(k)][1], Mode(*mode), np.pi/2. - coalescence_angle, inclination)
         
         pre =  M**2 * eta / distance / AMP_SI_BASE / 2.
         ret[f'{mode[0]},{mode[1]}'] = {}
-        ret[f'{mode[0]},{mode[1]}']['plus'] = (h_plus_real + 1j*h_plus_imag ) * pre
-        ret[f'{mode[0]},{mode[1]}']['cross'] = (h_cross_real + 1j*h_cross_imag) * pre
-    
-    # NEED TO OUTPUT A DICTIONARY IN THE FORM
-    # res['l,m']['plus'/'cross] = FD WAVEFORM
+        ret[f'{mode[0]},{mode[1]}']['plus'] = hp * pre
+        ret[f'{mode[0]},{mode[1]}']['cross'] = hc * pre
+        
+            
+    # DEBUGGING PLOT, TO BE REMOVED
+    plus_est = np.zeros_like(hp_eob)
+    cross_est = np.zeros_like(hp_eob)
+    for key in ret:
+        plus_est += ret[key]['plus']
+        cross_est += ret[key]['cross']
 
-    # plus_est = np.zeros_like(hp_eob)
-    # cross_est = np.zeros_like(hp_eob)
-    # for key in ret:
-    #     plus_est += ret[key]['plus']
-    #     cross_est += ret[key]['cross']
+    import matplotlib.pyplot as plt
+    plt.loglog(freqs, abs(plus_est), label='Total $|h_+|$ Reconstructed')
+    plt.loglog(freqs, abs(hp_eob), label='Total $|h_+|$ from TEOB', ls='--')
 
-    # plt.semilogx(freqs, abs(plus_est), label='Total $|h_+|$ Reconstructed')
-    # plt.semilogx(freqs, abs(hp_eob), label='Total $|h_+|$ from TEOB', ls='--')
+    plt.loglog(freqs, abs(cross_est), label='Total $|h_\\times|$ Reconstructed')
+    plt.loglog(freqs, abs(hc_eob), label='Total $|h_\\times|$ from TEOB', ls='--')
 
-    # plt.semilogx(freqs, abs(cross_est), label='Total $|h_\\times|$ Reconstructed')
-    # plt.semilogx(freqs, abs(hc_eob), label='Total $|h_\\times|$ from TEOB', ls='--')
+    plt.legend()
+    plt.show()
+    plt.close()
 
-    # plt.legend()
-    # plt.show()
-    # plt.close()
+    # END DEBUGGING PLOT, TO BE REMOVED
 
     return ret
 
@@ -456,62 +351,73 @@ def nrpmw_wrapper_bilby(freqs, params):
     # return hp_eob+hp_pm , hc_eob+hc_pm
     return hp_pm , hc_pm
 
-if __name__ == '__main__':
+def effect_comparison_plot():
     
-    from bilby.gw.prior import PriorDict
+    # from bilby.gw.prior import PriorDict
     import matplotlib.pyplot as plt 
     
-    priors = PriorDict({
-        'mass_ratio': bilby.gw.prior.UniformInComponentsMassRatio(minimum=0.5, maximum=1, name='mass_ratio', latex_label='$q$', unit=None, boundary=None, equal_mass=False), 
-        'chirp_mass': bilby.gw.prior.UniformInComponentsChirpMass(minimum=1, maximum=1.3, name='chirp_mass', latex_label='$\\mathcal{M}$', unit=None, boundary=None), 
-        'dec': bilby.core.prior.Cosine(minimum=-np.pi/2., maximum=np.pi/2., name='dec', latex_label='$\\mathrm{DEC}$', unit=None, boundary=None), 
-        'ra': bilby.core.prior.Uniform(minimum=0., maximum=2*np.pi, name='ra', latex_label='$\\mathrm{RA}$'),
-        'luminosity_distance': bilby.gw.prior.UniformSourceFrame(minimum=5.0, maximum=100.0, cosmology='Planck15', name='luminosity_distance', latex_label='$d_L$', unit='Mpc', boundary=None), 
-        'theta_jn': bilby.core.prior.Sine(minimum=0, maximum=3.141592653589793, name='theta_jn', latex_label='$\\theta_{JN}$', unit=None, boundary=None),
-        'psi': bilby.core.prior.Uniform(minimum=0, maximum=3.141592653589793, name='psi', latex_label='$\\psi$', unit=None, boundary='periodic'), 
-        'phase': bilby.core.prior.Uniform(minimum=0, maximum=6.283185307179586, name='phase', latex_label='$\\phi$', unit=None, boundary='periodic'), 
-        'chi_1':  bilby.gw.prior.AlignedSpin(
-            a_prior=bilby.gw.prior.Uniform(minimum=0, maximum=0.9, name=None, latex_label=None, unit=None, boundary=None), 
-            z_prior=bilby.gw.prior.Uniform(minimum=-1, maximum=1, name=None, latex_label=None, unit=None, boundary=None), 
-            name='chi_1', latex_label='$\\chi_1$', unit=None, boundary=None, minimum=-0.9, maximum=0.9), 
-        'chi_2': bilby.gw.prior.AlignedSpin(
-            a_prior=bilby.gw.prior.Uniform(minimum=0, maximum=0.9, name=None, latex_label=None, unit=None, boundary=None), 
-            z_prior=bilby.gw.prior.Uniform(minimum=-1, maximum=1, name=None, latex_label=None, unit=None, boundary=None), 
-            name='chi_2', latex_label='$\\chi_2$', unit=None, boundary=None, minimum=-0.9, maximum=0.9), 
-        'lambda_1': bilby.core.prior.Uniform(minimum=0, maximum=2000, name='lambda_1', latex_label='$\\lambda_1$', unit=None, boundary=None), 
-        'lambda_2': bilby.core.prior.Uniform(minimum=0, maximum=2000, name='lambda_1', latex_label='$\\lambda_2$', unit=None, boundary=None), 
-        'geocent_time': bilby.core.prior.Uniform(minimum=-2, maximum=+2, name='geocent_time', latex_label='$t_c$', unit='s', boundary=None),
-    })
+    # priors = PriorDict({
+    #     'mass_ratio': bilby.gw.prior.UniformInComponentsMassRatio(minimum=0.5, maximum=1, name='mass_ratio', latex_label='$q$', unit=None, boundary=None, equal_mass=False), 
+    #     'chirp_mass': bilby.gw.prior.UniformInComponentsChirpMass(minimum=1, maximum=1.3, name='chirp_mass', latex_label='$\\mathcal{M}$', unit=None, boundary=None), 
+    #     'dec': bilby.core.prior.Cosine(minimum=-np.pi/2., maximum=np.pi/2., name='dec', latex_label='$\\mathrm{DEC}$', unit=None, boundary=None), 
+    #     'ra': bilby.core.prior.Uniform(minimum=0., maximum=2*np.pi, name='ra', latex_label='$\\mathrm{RA}$'),
+    #     'luminosity_distance': bilby.gw.prior.UniformSourceFrame(minimum=5.0, maximum=100.0, cosmology='Planck15', name='luminosity_distance', latex_label='$d_L$', unit='Mpc', boundary=None), 
+    #     'theta_jn': bilby.core.prior.Sine(minimum=0, maximum=3.141592653589793, name='theta_jn', latex_label='$\\theta_{JN}$', unit=None, boundary=None),
+    #     'psi': bilby.core.prior.Uniform(minimum=0, maximum=3.141592653589793, name='psi', latex_label='$\\psi$', unit=None, boundary='periodic'), 
+    #     'phase': bilby.core.prior.Uniform(minimum=0, maximum=6.283185307179586, name='phase', latex_label='$\\phi$', unit=None, boundary='periodic'), 
+    #     'chi_1':  bilby.gw.prior.AlignedSpin(
+    #         a_prior=bilby.gw.prior.Uniform(minimum=0, maximum=0.9, name=None, latex_label=None, unit=None, boundary=None), 
+    #         z_prior=bilby.gw.prior.Uniform(minimum=-1, maximum=1, name=None, latex_label=None, unit=None, boundary=None), 
+    #         name='chi_1', latex_label='$\\chi_1$', unit=None, boundary=None, minimum=-0.9, maximum=0.9), 
+    #     'chi_2': bilby.gw.prior.AlignedSpin(
+    #         a_prior=bilby.gw.prior.Uniform(minimum=0, maximum=0.9, name=None, latex_label=None, unit=None, boundary=None), 
+    #         z_prior=bilby.gw.prior.Uniform(minimum=-1, maximum=1, name=None, latex_label=None, unit=None, boundary=None), 
+    #         name='chi_2', latex_label='$\\chi_2$', unit=None, boundary=None, minimum=-0.9, maximum=0.9), 
+    #     'lambda_1': bilby.core.prior.Uniform(minimum=0, maximum=2000, name='lambda_1', latex_label='$\\lambda_1$', unit=None, boundary=None), 
+    #     'lambda_2': bilby.core.prior.Uniform(minimum=0, maximum=2000, name='lambda_1', latex_label='$\\lambda_2$', unit=None, boundary=None), 
+    #     'geocent_time': bilby.core.prior.Uniform(minimum=-2, maximum=+2, name='geocent_time', latex_label='$t_c$', unit='s', boundary=None),
+    # })
 
     
-    minimum_frequency = 20
+    minimum_frequency = 5.
     maximum_frequency = 4096
     sampling_frequency = maximum_frequency * 2
-    reference_frequency = 20
+    reference_frequency = 5.
     waveform_approximant = 'TEOBResumSPA'
     mode_array = [
         [2,2], 
-        [2,1], [3,2],[3,3],[4,4]
+        # [2,1], 
+        # [3,2],
+        [3,3],
+        [4,4]
     ]
 
 
-    freqs = np.geomspace(20, 4000, num=20000)
-    np.random.seed(141)
-    params = priors.sample() | {
-        'mode_array': mode_array,
-        'initial_frequency': freqs[0],
-        'srate': sampling_frequency,
-        }
+    # np.random.seed(141)
+    # params = priors.sample() | {
+    #     'mode_array': mode_array,
+    #     'initial_frequency': freqs[0],
+    #     'srate': sampling_frequency,
+    #     }
     
     
-    res = teobresums_spa_bilby_wrapper(
-        freqs, **(convert_to_teob_params(params)[0])
-    )
+    # res = teobresums_spa_bilby_wrapper(
+    #     freqs, **(convert_to_teob_params(params)[0])
+    # )
     
     # plt.plot(freqs, abs(res['plus']),label='teob hp')
     # plt.plot(freqs, abs(res['cross']), label='teob hp')
 
     # to adapt
+    cosmology = 'Planck18'
+    
+    from bilby.core.utils import logger
+    
+    outdir = "TEOB_Experiment"
+    label = "BNS"
+    bilby.core.utils.setup_logger(outdir=outdir, label=label)
+
+    
 
     litle_extra_time = 10
     duration = bilby.gw.detector.get_safe_signal_duration(mass_1 = 1.4, 
@@ -521,7 +427,7 @@ if __name__ == '__main__':
                                                           tilt_1 = 0., 
                                                           tilt_2 =0., 
                                                           flow=minimum_frequency) + litle_extra_time
-    # logger.info(f"Source duration = {duration} s + {litle_extra_time} s")
+    logger.info(f"Source duration = {duration} s + {litle_extra_time} s")
     
     # for key in ['total_mass', 'mass_1', 'mass_1_source', 'mass_2', 'mass_2_source']:
     #     injection_parameters.pop(key, None)
@@ -533,16 +439,265 @@ if __name__ == '__main__':
         sampling_frequency=sampling_frequency,
         frequency_domain_source_model=teobresums_spa_bilby_wrapper,
         parameter_conversion=convert_to_teob_params,
-        waveform_arguments=dict(waveform_approximant='waveform_approximant',
+        waveform_arguments=dict(waveform_approximant='TEOBResumSPA',
                                 reference_frequency=reference_frequency,
                                 minimum_frequency=minimum_frequency,
                                 mode_array=mode_array))
     
-    strain = waveform_generator.frequency_domain_strain(params)
+    injection_parameters = dict(
+        mass_1_source = 1.48, #Msun # median of GW170817
+        mass_2_source = 1.28, #Msun # median of GW170817
+        ra = 3.44616, #rad # median of GW170817
+        dec = -0.408084, #rad # median of GW170817
+        theta_jn = 1.3490658503988659, #rad
+        psi = 1.57, #rad
+        phase = 1.57, #rad
+        geocent_time = 1187008882.4, #s # GW170817
+        luminosity_distance = 400., #Mpc
+        chi_1 = 0.0029, # median of GW170817
+        chi_2 = 0.0014, # median of GW170817
+        lambda_1 = 400.,
+        lambda_2 = 400.,
+    )
+    
+    injection_parameters['mass_ratio'] = bilby.gw.conversion.component_masses_to_mass_ratio(injection_parameters['mass_1_source'], injection_parameters['mass_2_source'])
+    
+    z = bilby.gw.conversion.luminosity_distance_to_redshift(injection_parameters['luminosity_distance'], cosmology=cosmology)
+    logger.info(f"Source injected at redshift = {z:.3f}")
+    
+    injection_parameters['mass_1'] = injection_parameters['mass_1_source'] * (1 + z)
+    injection_parameters['mass_2'] = injection_parameters['mass_2_source'] * (1 + z)
+    injection_parameters['total_mass'] = injection_parameters['mass_1'] + injection_parameters['mass_2']
+    f_isco = 4_700 / injection_parameters['total_mass']
+    logger.info(f"f_{{ISCO}} = {f_isco:.1f} Hz")
+    
+    injection_parameters['chirp_mass'] = bilby.gw.conversion.component_masses_to_chirp_mass(injection_parameters['mass_1'], injection_parameters['mass_2'])
+
+    freqs = np.geomspace(2, 4096, num=20000)
+    waveform_generator.frequency_array = freqs
+    
+    strain = waveform_generator.frequency_domain_strain(injection_parameters)
     # plt.plot(waveform_generator.frequency_array, abs(strain['plus']), label='bilby hp')
     # plt.plot(waveform_generator.frequency_array, abs(strain['cross']), label='bilby hc')
     
     # plt.legend()
     
     # plt.show()
+    # freqs = frequencies
+
+    converted_injection_parameters, _ = waveform_generator.parameter_conversion(injection_parameters)
+    logger.info(f"Generating waveform with injection parameters = {converted_injection_parameters}")
+    waveform_polarizations = waveform_generator.frequency_domain_strain(converted_injection_parameters) 
+
+    converted_injection_parameters, _ = waveform_generator.parameter_conversion(injection_parameters | {'lambda_1': 0., 'lambda_2': 0.})
+    waveform_polarizations_bbh = waveform_generator.frequency_domain_strain(converted_injection_parameters)
+
+    # waveform_polarizations_reduced = {}
+
+    ### Set up interferometers.  
+    ### IFOs
+    detectors = 'Delta'
     
+    if detectors == 'Delta':
+        ifo_list = ['ET-EMR']
+    elif detectors == '2L_MisA':
+        ifo_list = ['ET_1L_IT','ET_1L_DE']
+    ifos = bilby.gw.detector.InterferometerList(ifo_list)
+    # data_filenames = []
+    # for ifo in ifos:
+    #     data_filenames.append(f"{outdir}/{ifo.name}_frequency_domain_data.dat")
+
+
+    for ifo in ifos:
+        # you need to do the following because here https://github.com/bilby-dev/bilby/blob/cde65c51c01b2215b30ceda7bd709bd0264e6538/bilby/gw/detector/interferometer.py#L493 .inject_signal uses by default .get_detector_response
+        
+        fig, ax = plt.subplots(2, 1, sharex=True, height_ratios=[2, 1], figsize=(8, 6))
+        ax, ax_phase = ax
+
+        h_full = ifo.get_detector_response_for_frequency_dependent_antenna_response(
+            waveform_polarizations = waveform_polarizations,
+            parameters = converted_injection_parameters,
+            start_time = start_time,
+            frequencies = freqs,
+            earth_rotation_time_delay=True,
+            earth_rotation_beam_patterns=True,
+            finite_size=True) 
+            
+
+        ifo.set_strain_data_from_frequency_domain_strain(
+            h_full, start_time=start_time, frequency_array=freqs
+        )
+        ax.loglog(freqs,
+            ifo.amplitude_spectral_density_array * np.sqrt(freqs),
+            color='C1', lw=1.0, label=ifo.name + ' High Frequency noise')
+    
+        # ifo.set_strain_data_from_frequency_domain_strain(
+        #     h, start_time=start_time, frequency_array=freqs
+        # )
+        ax.loglog(freqs,
+                    2 * abs(h_full) * freqs,
+                    color='C3',
+                    label='Full physical signal',
+                    zorder=3)
+
+        h_norot = ifo.get_detector_response_for_frequency_dependent_antenna_response(
+            waveform_polarizations = waveform_polarizations,
+            parameters = converted_injection_parameters,
+            start_time = start_time,
+            frequencies = freqs,
+            earth_rotation_time_delay=False,
+            earth_rotation_beam_patterns=False,
+            finite_size=True) 
+    
+
+        ax.loglog(freqs,
+                    2 * abs(h_norot) * freqs,
+                    color='C2',
+                    ls=':',
+                    label='Without Earth rotation')
+        deph2 = np.unwrap(np.angle(h_norot/h_full)[::-1])[::-1]
+        ax_phase.semilogx(freqs,
+                    np.rad2deg(deph2),
+                    color='C2',
+                    ls=':',
+                    label='Without Earth rotation')
+
+        h_lwa = ifo.get_detector_response_for_frequency_dependent_antenna_response(
+            waveform_polarizations = waveform_polarizations,
+            parameters = converted_injection_parameters,
+            start_time = start_time,
+            frequencies = freqs,
+            earth_rotation_time_delay=True,
+            earth_rotation_beam_patterns=True,
+            finite_size=False)
+    
+        # ifo.set_strain_data_from_frequency_domain_strain(
+        #     h, start_time=start_time, frequency_array=freqs
+        # )
+        ax.loglog(freqs,
+                    2 * abs(h_lwa) * freqs,
+                    color='C4',
+                    ls='--',
+                    label='Long Wavelength approximation')
+        deph = np.unwrap(np.angle(h_lwa/h_full))
+        ax_phase.semilogx(freqs,
+                    np.rad2deg(deph),
+                    color='C4',
+                    ls='--',
+                    label='Long Wavelength approximation')
+
+        h_bbh = ifo.get_detector_response_for_frequency_dependent_antenna_response(
+            waveform_polarizations = waveform_polarizations_bbh,
+            parameters = converted_injection_parameters,
+            start_time = start_time,
+            frequencies = freqs,
+            earth_rotation_time_delay=True,
+            earth_rotation_beam_patterns=True,
+            finite_size=True) 
+
+        ax.loglog(freqs,
+                    2 * abs(h_bbh) * freqs,
+                    color='C5',
+                    ls='-.',
+                    label='BBH waveform')
+        deph3 = np.unwrap(np.angle(h_bbh/h_full))
+        ax_phase.semilogx(freqs,
+                    np.rad2deg(deph3),
+                    color='C5',
+                    ls='-.',
+                    label='BBH waveform')
+
+
+        ax_phase.set_ylabel('Dephasing [deg]')
+        ax_phase.set_ylim(-20, 20)
+
+        
+        ax.grid(True)
+        ax.set_ylabel(r'Characteristic strain')
+        ax_phase.set_xlabel(r'Frequency [Hz]')
+        ax.legend(loc='best')
+        ax_phase.legend(loc='best')
+        fig.tight_layout()
+        ax.set_xlim(freqs[0], freqs[-1])
+        ax.set_ylim(1e-24, 1e-21)
+
+        plt.savefig(f'{outdir}/{ifo.name}.png', dpi=300)
+        # plt.show()
+        plt.close()
+
+if __name__ == '__main__':
+
+    minimum_frequency = 5.
+    maximum_frequency = 4096
+    sampling_frequency = maximum_frequency * 2
+    reference_frequency = 5.
+    waveform_approximant = 'TEOBResumSPA'
+    mode_array = [
+        [2,2], 
+        [2,1], 
+        [3,2],
+        [3,3],
+        [4,4]
+    ]
+    cosmology = 'Planck18'
+    
+    from bilby.core.utils import logger
+    
+    outdir = "TEOB_Experiment"
+    label = "BNS"
+    bilby.core.utils.setup_logger(outdir=outdir, label=label)
+
+    
+
+    litle_extra_time = 10
+    duration = bilby.gw.detector.get_safe_signal_duration(mass_1 = 1.4, 
+                                                          mass_2 = 1.4, 
+                                                          a_1 = 0.,
+                                                          a_2 = 0., 
+                                                          tilt_1 = 0., 
+                                                          tilt_2 =0., 
+                                                          flow=minimum_frequency) + litle_extra_time
+    logger.info(f"Source duration = {duration} s + {litle_extra_time} s")
+    
+    # for key in ['total_mass', 'mass_1', 'mass_1_source', 'mass_2', 'mass_2_source']:
+    #     injection_parameters.pop(key, None)
+    
+    start_time = 0.
+    
+    waveform_generator = bilby.gw.WaveformGenerator(
+        duration=duration, 
+        sampling_frequency=sampling_frequency,
+        frequency_domain_source_model=teobresums_spa_bilby_wrapper,
+        parameter_conversion=convert_to_teob_params,
+        waveform_arguments=dict(waveform_approximant='TEOBResumSPA',
+                                reference_frequency=reference_frequency,
+                                minimum_frequency=minimum_frequency,
+                                mode_array=mode_array))
+    
+    injection_parameters = dict(
+        mass_1_source = 1.48, #Msun # median of GW170817
+        mass_2_source = 1.28, #Msun # median of GW170817
+        ra = 3.44616, #rad # median of GW170817
+        dec = -0.408084, #rad # median of GW170817
+        theta_jn = 1.3490658503988659, #rad
+        psi = 1.57, #rad
+        phase = 1.57, #rad
+        geocent_time = 1187008882.4, #s # GW170817
+        luminosity_distance = 400., #Mpc
+        chi_1 = 0.0029, # median of GW170817
+        chi_2 = 0.0014, # median of GW170817
+        lambda_1 = 400.,
+        lambda_2 = 400.,
+    )
+    injection_parameters['mass_ratio'] = bilby.gw.conversion.component_masses_to_mass_ratio(injection_parameters['mass_1_source'], injection_parameters['mass_2_source'])
+    z = bilby.gw.conversion.luminosity_distance_to_redshift(injection_parameters['luminosity_distance'], cosmology=cosmology)
+    
+    injection_parameters['mass_1'] = injection_parameters['mass_1_source'] * (1 + z)
+    injection_parameters['mass_2'] = injection_parameters['mass_2_source'] * (1 + z)
+    injection_parameters['total_mass'] = injection_parameters['mass_1'] + injection_parameters['mass_2']    
+    injection_parameters['chirp_mass'] = bilby.gw.conversion.component_masses_to_chirp_mass(injection_parameters['mass_1'], injection_parameters['mass_2'])
+
+    freqs = np.geomspace(2, 4096, num=20000)
+    waveform_generator.frequency_array = freqs
+    
+    strain = waveform_generator.frequency_domain_strain(injection_parameters)

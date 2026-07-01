@@ -200,9 +200,15 @@ if __name__ == "__main__":
     priors["chi_1"] = bilby.gw.prior.AlignedSpin(name='chi_1', a_prior=bilby.core.prior.Uniform(minimum=0, maximum=0.05))
     priors["chi_2"] = bilby.gw.prior.AlignedSpin(name='chi_2', a_prior=bilby.core.prior.Uniform(minimum=0, maximum=0.05))
 
-    priors['geocent_time'] = bilby.core.prior.Uniform(minimum=injection_parameters['geocent_time'] - 0.1,
-                                                      maximum=injection_parameters['geocent_time'] + 0.1,
-                                                      name='geocent_time', latex_label='$t_{\mathrm{geocent}}$', unit='$s$')
+    # priors['geocent_time'] = bilby.core.prior.Uniform(minimum=injection_parameters['geocent_time'] - 0.1,
+    #                                                   maximum=injection_parameters['geocent_time'] + 0.1,
+    #                                                   name='geocent_time', latex_label='$t_{\mathrm{geocent}}$', unit='$s$')
+    
+    priors['geocent_time'] = bilby.core.prior.DeltaFunction(injection_parameters['geocent_time'], name='geocent_time', unit='s', latex_label='t_c')
+    priors['ra'] = bilby.core.prior.DeltaFunction(injection_parameters['ra'], name='ra', unit='rad', latex_label='ra')
+    priors['dec'] = bilby.core.prior.DeltaFunction(injection_parameters['dec'], name='dec', unit='rad', latex_label='dec')
+    priors['psi'] = bilby.core.prior.DeltaFunction(injection_parameters['psi'], name='psi', unit='rad', latex_label='$\psi$')
+    priors['phase'] = bilby.core.prior.DeltaFunction(injection_parameters['phase'], name='phase', unit='rad', latex_label='$\phi$')
     priors['fiducial'] = 0 #If fiducial=0, waveform evaluated at waveform_kwargs[“frequency_bin_edges”] is returned.
 
     logger.info(f'validate_prior = {priors.validate_prior(duration, minimum_frequency)}')
@@ -228,7 +234,7 @@ if __name__ == "__main__":
             phase_marginalization=False, 
             time_reference = 'geocent',
             chi=1,
-            epsilon=0.05,
+            epsilon=0.04,
             fiducial_parameters=injection_parameters,
             earth_rotation_time_delay = True,
             earth_rotation_beam_patterns = True,
@@ -243,9 +249,7 @@ if __name__ == "__main__":
     
     
     sampler_kwargs = {
-        'nlive': 2500,
         'stopping': 0.05,
-        'n_pool': 4,
         'reset_flow': 20,
         'proposal_plots': False,
         'plot_posterior': True, 
@@ -270,7 +274,7 @@ if __name__ == "__main__":
         sampler='nessai', 
         #use_ratio=True,
         #volume_fraction=0.98,
-        nlive=2_500, 
+        nlive=500, 
         npool=npool,
         injection_parameters=injection_parameters,
         outdir=outdir, 

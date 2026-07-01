@@ -136,7 +136,7 @@ def hp_hc_one_mode(
     #     sumci +=  Aki * (cosPhipm* (Y_imag[k] + Y_imag_mneg[k]) + sinPhipm* (Y_real[k] - Y_real_mneg[k]));
     #   }    #   
 
-    if mode.l % 2 == 0:
+    if mode.l % 2 == 1:
         pr =  amp * (cosPhi*(Y_real - Y_real_mneg) - sinPhi* (Y_imag + Y_imag_mneg))
         pi =  amp * (cosPhi*(Y_imag + Y_imag_mneg) + sinPhi* (Y_real - Y_real_mneg))
         cr =  amp * (cosPhipm* (Y_real + Y_real_mneg) - sinPhipm* (Y_imag - Y_imag_mneg))
@@ -147,7 +147,10 @@ def hp_hc_one_mode(
         cr =  amp * (cosPhipm* (Y_real - Y_real_mneg) - sinPhipm* (Y_imag + Y_imag_mneg))
         ci =  amp * (cosPhipm* (Y_imag + Y_imag_mneg) + sinPhipm* (Y_real - Y_real_mneg))
 
-    return pr - 1j * pi, cr - 1j * ci
+    if mode.m % 2 == 0:
+        return pr - 1j * pi, cr - 1j * ci
+    else:
+        return -(pr - 1j * pi), -(cr - 1j * ci)
 
 
 def modes_to_k(modes):
@@ -286,6 +289,7 @@ def teobresums_spa_bilby_wrapper(freqs,
     for mode, k in zip(mode_array, use_mode_lm):
                         
         hp, hc = hp_hc_one_mode(hflm[str(k)][0], hflm[str(k)][1], Mode(*mode), np.pi/2. - coalescence_angle, inclination)
+    
         
         pre =  M**2 * eta / distance / AMP_SI_BASE / 2.
         ret[f'{mode[0]},{mode[1]}'] = {}
@@ -303,11 +307,10 @@ def teobresums_spa_bilby_wrapper(freqs,
     import matplotlib.pyplot as plt
     fig, axs = plt.subplots(2, 1, sharex=True)
     axs[0].loglog(freqs, abs(plus_est / hp_eob), label='Total $|h_+ / h_+^{\mathrm{rec}}|$')
-    axs[0].loglog(freqs, abs(cross_est / hc_eob), label='Total $|h_\\times / h_\\times^{\mathrm{rec}}|$', ls='--')    
-
+    axs[0].loglog(freqs, abs(cross_est / hc_eob), label='Total $|h_\\times / h_\\times^{\mathrm{rec}}|$', ls='--')
 
     axs[1].semilogx(freqs, np.unwrap(np.angle(plus_est / hp_eob)), label='Angle of $h_+ / h_+^{\mathrm{rec}}$ ')
-    axs[1].semilogx(freqs, np.unwrap(np.angle(cross_est / hc_eob)), label='Angle of $h_\\times / h_\\times^{\mathrm{rec}}$ ')
+    axs[1].semilogx(freqs, np.unwrap(np.angle(cross_est / hc_eob)), label='Angle of $h_\\times / h_\\times^{\mathrm{rec}}$ ', ls='--')
 
     axs[0].legend()
     axs[1].legend()
@@ -331,9 +334,9 @@ if __name__ == '__main__':
     waveform_approximant = 'TEOBResumSPA'
     mode_array = [
         [2,2], 
-        # [2,1], 
-        # [3,2],
-        # [3,3],
+        [2,1], 
+        [3,2],
+        [3,3],
         [4,4],
     ]
     cosmology = 'Planck18'

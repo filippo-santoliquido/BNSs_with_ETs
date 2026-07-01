@@ -70,7 +70,7 @@ wheels = [
 
 [[package]]
 name = "bilby"
-version = "2.3.1.dev29+g1c290b8fa"
+version = "2.3.1.dev29+g1c290b8fa.d20260701"
 source = { editable = "../bilby-x-g" }
 dependencies = [
     { name = "attrs" },
@@ -178,10 +178,6 @@ dependencies = [
     { name = "nessai" },
     { name = "nessai-bilby" },
     { name = "pyqt6" },
-]
-
-[package.optional-dependencies]
-waveforms = [
     { name = "teobresums" },
 ]
 
@@ -195,9 +191,8 @@ requires-dist = [
     { name = "nessai", specifier = ">=0.15.2" },
     { name = "nessai-bilby", specifier = ">=0.3.1" },
     { name = "pyqt6", specifier = ">=6.11.0" },
-    { name = "teobresums", marker = "extra == 'waveforms'", editable = "../teobresums/Python" },
+    { name = "teobresums", editable = "../teobresums/Python" },
 ]
-provides-extras = ["waveforms"]
 
 [[package]]
 name = "colorama"

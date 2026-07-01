@@ -1,3 +1,20 @@
+"""TEOBRESUMS Installation
+
+- Clone the repo from https://bitbucket.org/teobresums/teobresums/src/GIOTTO/
+
+(the GIOTTO branch is OK),
+(in a folder on the same level as `BNSs_with_ETs`)
+
+- go to the teobresums/Python branch
+- source the venv you use for PE (important to avoid numpy version issues)
+- compile, with
+
+$ make
+
+Then you're good to go!
+"""
+
+
 import warnings
 from typing import Optional
 
@@ -272,7 +289,7 @@ def teobresums_spa_bilby_wrapper(freqs,
                     'initial_frequency':    waveform_kwargs['minimum_frequency'] / max_m,
                     'reference_frequency':  waveform_kwargs["reference_frequency"],
                     'arg_out':              "yes",
-                    "time_shift_FD":        "no",               
+                    # "time_shift_FD":        "no",               
     }
 
     
@@ -283,44 +300,48 @@ def teobresums_spa_bilby_wrapper(freqs,
     f, re_hp, im_hp, re_hc, im_hc, hflm, htlm, dyn = EOBRun_module.EOBRunPy(params_teob)
     hp_eob, hc_eob   = re_hp-1j*im_hp, re_hc-1j*im_hc
     
-    
     ret = {}
         
     for mode, k in zip(mode_array, use_mode_lm):
                         
-        hp, hc = hp_hc_one_mode(hflm[str(k)][0], hflm[str(k)][1], Mode(*mode), np.pi/2. - coalescence_angle, inclination)
-    
-        
+        hp, hc = hp_hc_one_mode(
+            hflm[str(k)][0], 
+            hflm[str(k)][1], 
+            Mode(*mode), 
+            np.pi/2. - coalescence_angle, 
+            inclination
+        )
+
+        phasor = np.exp(2j * np.pi * dyn['tc'] * f)
         pre =  M**2 * eta / distance / AMP_SI_BASE / 2.
         ret[f'{mode[0]},{mode[1]}'] = {}
-        ret[f'{mode[0]},{mode[1]}']['plus'] = hp * pre
-        ret[f'{mode[0]},{mode[1]}']['cross'] = hc * pre
-        
+        ret[f'{mode[0]},{mode[1]}']['plus'] = hp * pre * phasor
+        ret[f'{mode[0]},{mode[1]}']['cross'] = hc * pre * phasor
+
             
     # DEBUGGING PLOT, TO BE REMOVED
-    plus_est = np.zeros_like(hp_eob)
-    cross_est = np.zeros_like(hp_eob)
-    for key in ret:
-        plus_est += ret[key]['plus']
-        cross_est += ret[key]['cross']
+    # plus_est = np.zeros_like(hp_eob)
+    # cross_est = np.zeros_like(hp_eob)
+    # for key in ret:
+    #     plus_est += ret[key]['plus']
+    #     cross_est += ret[key]['cross']
 
-    import matplotlib.pyplot as plt
-    fig, axs = plt.subplots(2, 1, sharex=True)
-    axs[0].loglog(freqs, abs(plus_est / hp_eob), label='Total $|h_+ / h_+^{\mathrm{rec}}|$')
-    axs[0].loglog(freqs, abs(cross_est / hc_eob), label='Total $|h_\\times / h_\\times^{\mathrm{rec}}|$', ls='--')
+    # import matplotlib.pyplot as plt
+    # fig, axs = plt.subplots(2, 1, sharex=True)
+    # axs[0].loglog(freqs, abs(plus_est / hp_eob), label='Total $|h_+ / h_+^{\mathrm{rec}}|$')
+    # axs[0].loglog(freqs, abs(cross_est / hc_eob), label='Total $|h_\\times / h_\\times^{\mathrm{rec}}|$', ls='--')
 
-    axs[1].semilogx(freqs, np.unwrap(np.angle(plus_est / hp_eob)), label='Angle of $h_+ / h_+^{\mathrm{rec}}$ ')
-    axs[1].semilogx(freqs, np.unwrap(np.angle(cross_est / hc_eob)), label='Angle of $h_\\times / h_\\times^{\mathrm{rec}}$ ', ls='--')
+    # axs[1].semilogx(freqs, np.unwrap(np.angle(plus_est / hp_eob)), label='Angle of $h_+ / h_+^{\mathrm{rec}}$ ')
+    # axs[1].semilogx(freqs, np.unwrap(np.angle(cross_est / hc_eob)), label='Angle of $h_\\times / h_\\times^{\mathrm{rec}}$ ', ls='--')
 
-    axs[0].legend()
-    axs[1].legend()
+    # axs[0].legend()
+    # axs[1].legend()
     
-    axs[0].set_title(f'Modes: {mode_array}')
+    # axs[0].set_title(f'Modes: {mode_array}')
     
-    plt.savefig(f'{mode_array}_diagnostic.png')
-    plt.close()
+    # plt.savefig(f'{mode_array}_diagnostic.png')
+    # plt.close()
     
-
     # END DEBUGGING PLOT, TO BE REMOVED
 
     return ret
@@ -347,7 +368,6 @@ if __name__ == '__main__':
     label = "BNS"
     bilby.core.utils.setup_logger(outdir=outdir, label=label)
 
-    
 
     litle_extra_time = 10
     duration = bilby.gw.detector.get_safe_signal_duration(mass_1 = 1.4, 

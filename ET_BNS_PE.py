@@ -13,7 +13,7 @@ import pickle
 from copy import deepcopy
 from tqdm import tqdm
 import multiprocessing
-from teobresums import convert_to_teob_params, teobresums_spa_bilby_wrapper
+from teobresums_wrapper import convert_to_teob_params, teobresums_spa_bilby_wrapper
 
 if __name__ == "__main__":
 
@@ -72,7 +72,7 @@ if __name__ == "__main__":
     sampling_frequency = maximum_frequency * 2
     reference_frequency = 20
     waveform_approximant = 'TEOBResumSPA'
-    mode_array = [[2,2],[3,2],[3,3],[4,4]]
+    mode_array = [[2,2],[2, 1],[3,3],[3,2],[4,4]]
 
     litle_extra_time = 30
     duration = bilby.gw.detector.get_safe_signal_duration(mass_1 = injection_parameters['mass_1'], 

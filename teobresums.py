@@ -299,26 +299,6 @@ def teobresums_spa_bilby_wrapper(freqs,
         ret[f'{mode[0]},{mode[1]}']['cross'] = hc * pre
         
             
-    # DEBUGGING PLOT, TO BE REMOVED
-    plus_est = np.zeros_like(hp_eob)
-    cross_est = np.zeros_like(hp_eob)
-    for key in ret:
-        plus_est += ret[key]['plus']
-        cross_est += ret[key]['cross']
-
-    import matplotlib.pyplot as plt
-    plt.loglog(freqs, abs(plus_est), label='Total $|h_+|$ Reconstructed')
-    plt.loglog(freqs, abs(hp_eob), label='Total $|h_+|$ from TEOB', ls='--')
-
-    plt.loglog(freqs, abs(cross_est), label='Total $|h_\\times|$ Reconstructed')
-    plt.loglog(freqs, abs(hc_eob), label='Total $|h_\\times|$ from TEOB', ls='--')
-
-    plt.legend()
-    plt.show()
-    plt.close()
-
-    # END DEBUGGING PLOT, TO BE REMOVED
-
     return ret
 
 def nrpmw_wrapper_bilby(freqs, params):

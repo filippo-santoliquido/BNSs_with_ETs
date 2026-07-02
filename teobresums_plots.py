@@ -1,20 +1,27 @@
-"""Notes on TEOBResumS installation:
-
-- Clone the repository from https://git.ligo.org/waveforms/software/teobresums/
-- Checkout the branch LVK-Dali
-- Within the Python folder, run pip install .
-
-"""
-
 from teobresums_wrapper import convert_to_teob_params, teobresums_spa_bilby_wrapper
 import bilby
 import numpy as np
+from matplotlib import ticker
 
 def effect_comparison_plot():
     
     # from bilby.gw.prior import PriorDict
     import matplotlib.pyplot as plt 
-    
+    # Set global Matplotlib settings for a clean look without grids
+    # Set matplotlib to render LaTeX fonts
+    plt.rcParams.update({
+        "mathtext.fontset" : "stix",
+        "font.family" : "STIXGeneral",
+        "text.usetex": "true",
+    })
+
+    colors = {
+        'psd': '#332288',
+        'full': '#DDCC77',
+        'lwa': '#AA4499',
+        'noearth': '#44AA99',
+        '22': '#88CCEE',
+    }
     # priors = PriorDict({
     #     'mass_ratio': bilby.gw.prior.UniformInComponentsMassRatio(minimum=0.5, maximum=1, name='mass_ratio', latex_label='$q$', unit=None, boundary=None, equal_mass=False), 
     #     'chirp_mass': bilby.gw.prior.UniformInComponentsChirpMass(minimum=1, maximum=1.3, name='chirp_mass', latex_label='$\\mathcal{M}$', unit=None, boundary=None), 
@@ -42,10 +49,12 @@ def effect_comparison_plot():
     maximum_frequency = 4096
     sampling_frequency = maximum_frequency * 2
     reference_frequency = 5.
-    waveform_approximant = 'TEOBResumSPA'
+    # waveform_approximant = 'TEOBResumSPA'
+    waveform_approximant = 'IMRPhenomXPHM'
     mode_array = [
         [2,2], 
-        [2,1], 
+        # [2,1], 
+        # [3,1],
         [3,2],
         [3,3],
         [4,4]
@@ -76,7 +85,6 @@ def effect_comparison_plot():
     label = "BNS"
     bilby.core.utils.setup_logger(outdir=outdir, label=label)
 
-    
 
     litle_extra_time = 10
     duration = bilby.gw.detector.get_safe_signal_duration(mass_1 = 1.4, 
@@ -93,15 +101,29 @@ def effect_comparison_plot():
     
     start_time = 0.
     
+    # waveform_generator = bilby.gw.WaveformGenerator(
+    #     duration=duration, 
+    #     sampling_frequency=sampling_frequency,
+    #     frequency_domain_source_model=teobresums_spa_bilby_wrapper,
+    #     parameter_conversion=convert_to_teob_params,
+    #     waveform_arguments=dict(waveform_approximant='TEOBResumSPA',
+    #                             reference_frequency=reference_frequency,
+    #                             minimum_frequency=minimum_frequency,
+    #                             mode_array=mode_array))
+    # freqs = np.geomspace(2, 4096, num=20000)
+    # waveform_generator.frequency_array = freqs
+
     waveform_generator = bilby.gw.WaveformGenerator(
         duration=duration, 
         sampling_frequency=sampling_frequency,
-        frequency_domain_source_model=teobresums_spa_bilby_wrapper,
-        parameter_conversion=convert_to_teob_params,
-        waveform_arguments=dict(waveform_approximant='TEOBResumSPA',
+        frequency_domain_source_model=bilby.gw.source.lal_binary_black_hole_individual_modes,
+        parameter_conversion=bilby.gw.conversion.convert_to_lal_binary_black_hole_parameters,
+        waveform_arguments=dict(waveform_approximant=waveform_approximant,
                                 reference_frequency=reference_frequency,
                                 minimum_frequency=minimum_frequency,
                                 mode_array=mode_array))
+    
+    freqs = waveform_generator.frequency_array
     
     injection_parameters = dict(
         mass_1_source = 1.48, #Msun # median of GW170817
@@ -132,8 +154,6 @@ def effect_comparison_plot():
     
     injection_parameters['chirp_mass'] = bilby.gw.conversion.component_masses_to_chirp_mass(injection_parameters['mass_1'], injection_parameters['mass_2'])
 
-    freqs = np.geomspace(2, 4096, num=20000)
-    waveform_generator.frequency_array = freqs
     
     strain = waveform_generator.frequency_domain_strain(injection_parameters)
     # plt.plot(waveform_generator.frequency_array, abs(strain['plus']), label='bilby hp')
@@ -148,8 +168,8 @@ def effect_comparison_plot():
     logger.info(f"Generating waveform with injection parameters = {converted_injection_parameters}")
     waveform_polarizations = waveform_generator.frequency_domain_strain(converted_injection_parameters) 
 
-    converted_injection_parameters, _ = waveform_generator.parameter_conversion(injection_parameters | {'lambda_1': 0., 'lambda_2': 0.})
-    waveform_polarizations_bbh = waveform_generator.frequency_domain_strain(converted_injection_parameters)
+    waveform_generator.waveform_arguments['mode_array'] = [[2, 2]]
+    waveform_polarizations_22 = waveform_generator.frequency_domain_strain(converted_injection_parameters)
 
     # waveform_polarizations_reduced = {}
 
@@ -172,7 +192,10 @@ def effect_comparison_plot():
         
         fig, ax = plt.subplots(2, 1, sharex=True, height_ratios=[2, 1], figsize=(8, 6))
         ax, ax_phase = ax
-
+        
+        ax.set_xscale('log')
+        ax.set_yscale('log')
+        
         h_full = ifo.get_detector_response_for_frequency_dependent_antenna_response(
             waveform_polarizations = waveform_polarizations,
             parameters = converted_injection_parameters,
@@ -186,18 +209,63 @@ def effect_comparison_plot():
         ifo.set_strain_data_from_frequency_domain_strain(
             h_full, start_time=start_time, frequency_array=freqs
         )
-        ax.loglog(freqs,
+        ax.plot(freqs,
             ifo.amplitude_spectral_density_array * np.sqrt(freqs),
-            color='C1', lw=1.0, label=ifo.name + ' High Frequency noise')
+            color=colors['psd'], lw=1.0, label='ET-HF sensitivity')
     
         # ifo.set_strain_data_from_frequency_domain_strain(
         #     h, start_time=start_time, frequency_array=freqs
         # )
-        ax.loglog(freqs,
-                    2 * abs(h_full) * freqs,
-                    color='C3',
-                    label='Full physical signal',
-                    zorder=3)
+        
+        f_idx = np.searchsorted(freqs, 320)
+        mean = 2 * abs(h_full[f_idx]) * freqs[f_idx]
+
+        ax_inset = ax.inset_axes(
+            [0.75, 2/3, 0.25, 1/3],
+            xlim=(300, 320), ylim=(mean*0.9, mean*1.1),
+            xticklabels=[], yticklabels=[],
+        )
+        f_idx = np.searchsorted(freqs, 21)
+        mean = 2 * abs(h_full[f_idx]) * freqs[f_idx]
+
+        ax_inset_2 = ax.inset_axes(
+            [0.25, 2/3, 0.25, 1/3],
+            xlim=(20, 22), ylim=(mean*0.9, mean*1.1),
+            xticklabels=[], yticklabels=[],
+        )
+
+        for axs in [ax_inset, ax_inset_2]:
+            axs.set_xticks([], minor=True)
+            axs.set_xticks([], minor=False)
+
+        indicator = ax.indicate_inset_zoom(ax_inset, edgecolor="black")
+        indicator_2 = ax.indicate_inset_zoom(ax_inset_2, edgecolor="black")
+
+        # 0: lower left
+        # 1: upper left
+        # 2: lower right
+        # 3: upper right
+        
+        for i, conn in enumerate(indicator.connectors):
+            if i == 1 or i == 2:
+                conn.set_visible(True)
+            else:
+                conn.set_visible(False)
+
+        for i, conn in enumerate(indicator_2.connectors):
+            if i == 0 or i == 2:
+                conn.set_visible(True)
+            else:
+                conn.set_visible(False)
+
+        for axs in [ax, ax_inset, ax_inset_2]:
+        
+            axs.plot(freqs,
+                        2 * abs(h_full) * freqs,
+                        color=colors['full'],
+                        label='Full physical signal',
+                        lw=3,
+                        zorder=2)
 
         h_norot = ifo.get_detector_response_for_frequency_dependent_antenna_response(
             waveform_polarizations = waveform_polarizations,
@@ -209,16 +277,21 @@ def effect_comparison_plot():
             finite_size=True) 
     
 
-        ax.loglog(freqs,
-                    2 * abs(h_norot) * freqs,
-                    color='C2',
-                    ls=':',
-                    label='Without Earth rotation')
+        for axs in [ax, ax_inset, ax_inset_2]: 
+            axs.plot(freqs,
+                        2 * abs(h_norot) * freqs,
+                        color=colors['noearth'],
+                        ls=':',
+                        lw=1,
+                        label='Without Earth rotation',
+                        zorder=4)
         deph2 = np.unwrap(np.angle(h_norot/h_full)[::-1])[::-1]
         ax_phase.semilogx(freqs,
                     np.rad2deg(deph2),
-                    color='C2',
+                    color=colors['noearth'],
                     ls=':',
+                    lw=1,
+                    zorder=4,
                     label='Without Earth rotation')
 
         h_lwa = ifo.get_detector_response_for_frequency_dependent_antenna_response(
@@ -233,20 +306,23 @@ def effect_comparison_plot():
         # ifo.set_strain_data_from_frequency_domain_strain(
         #     h, start_time=start_time, frequency_array=freqs
         # )
-        ax.loglog(freqs,
-                    2 * abs(h_lwa) * freqs,
-                    color='C4',
-                    ls='--',
-                    label='Long Wavelength approximation')
-        deph = np.unwrap(np.angle(h_lwa/h_full))
+        for axs in [ax, ax_inset, ax_inset_2]:
+            axs.plot(freqs,
+                        2 * abs(h_lwa) * freqs,
+                        color=colors['lwa'],
+                        lw=1,
+                        zorder=3,
+                        label='Long Wavelength approximation')
+            
+        deph = np.unwrap(np.angle(h_lwa/h_full)[::-1])[::-1]
         ax_phase.semilogx(freqs,
                     np.rad2deg(deph),
-                    color='C4',
-                    ls='--',
+                    color=colors['lwa'],
+                    lw=1,
                     label='Long Wavelength approximation')
 
-        h_bbh = ifo.get_detector_response_for_frequency_dependent_antenna_response(
-            waveform_polarizations = waveform_polarizations_bbh,
+        h_22 = ifo.get_detector_response_for_frequency_dependent_antenna_response(
+            waveform_polarizations = waveform_polarizations_22,
             parameters = converted_injection_parameters,
             start_time = start_time,
             frequencies = freqs,
@@ -254,17 +330,19 @@ def effect_comparison_plot():
             earth_rotation_beam_patterns=True,
             finite_size=True) 
 
-        ax.loglog(freqs,
-                    2 * abs(h_bbh) * freqs,
-                    color='C5',
-                    ls='-.',
-                    label='BBH waveform')
-        deph3 = np.unwrap(np.angle(h_bbh/h_full))
-        ax_phase.semilogx(freqs,
-                    np.rad2deg(deph3),
-                    color='C5',
-                    ls='-.',
-                    label='BBH waveform')
+        for axs in [ax, ax_inset, ax_inset_2]:
+            axs.plot(freqs,
+                        2 * abs(h_22) * freqs,
+                        color=colors['22'],
+                        ls='-.',
+                        label='$\ell m = 22$ only')
+        
+        # deph3 = np.unwrap(np.angle(h_22/h_full)) % (2*np.pi)
+        # ax_phase.semilogx(freqs,
+        #             np.rad2deg(deph3),
+        #             color=colors['22'],
+        #             ls='-.',
+        #             label='$\ell m = 22$ only')
 
 
         ax_phase.set_ylabel('Dephasing [deg]')
@@ -274,11 +352,12 @@ def effect_comparison_plot():
         ax.grid(True)
         ax.set_ylabel(r'Characteristic strain')
         ax_phase.set_xlabel(r'Frequency [Hz]')
-        ax.legend(loc='best')
+        ax.legend(loc='lower left')
         ax_phase.legend(loc='best')
         fig.tight_layout()
-        ax.set_xlim(freqs[0], freqs[-1])
+        ax.set_xlim(4, freqs[-1])
         ax.set_ylim(1e-24, 1e-21)
+
 
         plt.savefig(f'{outdir}/{ifo.name}.png', dpi=300)
         # plt.show()

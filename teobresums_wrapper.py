@@ -281,11 +281,12 @@ def teobresums_spa_bilby_wrapper(freqs,
                     'use_geometric_units':  "no",
                     'output_hpc':           "no",
                     'output_lm':            use_mode_lm,
-                    'output_multipoles':    "yes",
+                    'output_multipoles':    "no",
                     'use_mode_lm':          use_mode_lm,
                     'domain':               1,
                     'interp_freqs':         "yes",
                     'freqs':                freqs,
+                    'output_dir':           "data",
                     'initial_frequency':    waveform_kwargs['minimum_frequency'] / max_m,
                     'reference_frequency':  waveform_kwargs["reference_frequency"],
                     'arg_out':              "yes",
@@ -348,14 +349,15 @@ def teobresums_spa_bilby_wrapper(freqs,
 
 if __name__ == '__main__':
 
-    minimum_frequency = 5.
-    maximum_frequency = 4096
+    minimum_frequency = 20.
+    maximum_frequency = 2**13
     sampling_frequency = maximum_frequency * 2
-    reference_frequency = 5.
+    reference_frequency = 20.
     waveform_approximant = 'TEOBResumSPA'
     mode_array = [
         [2,2], 
         [2,1], 
+        [3,1],
         [3,2],
         [3,3],
         [4,4],
@@ -417,7 +419,38 @@ if __name__ == '__main__':
     injection_parameters['total_mass'] = injection_parameters['mass_1'] + injection_parameters['mass_2']    
     injection_parameters['chirp_mass'] = bilby.gw.conversion.component_masses_to_chirp_mass(injection_parameters['mass_1'], injection_parameters['mass_2'])
 
-    freqs = np.geomspace(2, 4096, num=20000)
-    waveform_generator.frequency_array = freqs
+    freqs = waveform_generator.frequency_array
     
     strain = waveform_generator.frequency_domain_strain(injection_parameters)
+
+    converted_injection_parameters, _ = waveform_generator.parameter_conversion(injection_parameters)
+    logger.info(f"Generating waveform with injection parameters = {converted_injection_parameters}")
+    waveform_polarizations = waveform_generator.frequency_domain_strain(converted_injection_parameters) 
+    ifo_list = ['ET-EMR']
+    ifos = bilby.gw.detector.InterferometerList(ifo_list)
+    
+    data = np.empty((7, len(freqs)), dtype=complex)
+    data[0] = freqs
+
+    for i, ifo in enumerate(ifos):
+        h_full = ifo.get_detector_response_for_frequency_dependent_antenna_response(
+            waveform_polarizations = waveform_polarizations,
+            parameters = converted_injection_parameters,
+            start_time = start_time,
+            frequencies = freqs,
+            earth_rotation_time_delay=False,
+            earth_rotation_beam_patterns=False,
+            finite_size=True)
+        h_lwa = ifo.get_detector_response_for_frequency_dependent_antenna_response(
+            waveform_polarizations = waveform_polarizations,
+            parameters = converted_injection_parameters,
+            start_time = start_time,
+            frequencies = freqs,
+            earth_rotation_time_delay=False,
+            earth_rotation_beam_patterns=False,
+            finite_size=False)
+
+        data[i] = h_full
+        data[i+3] = h_lwa
+        
+    np.savetxt('waveforms.txt', data)

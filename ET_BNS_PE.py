@@ -72,7 +72,7 @@ if __name__ == "__main__":
     sampling_frequency = maximum_frequency * 2
     reference_frequency = 20
     waveform_approximant = 'TEOBResumSPA'
-    mode_array = [[2,2],[2, 1],[3,3],[3,2],[4,4]]
+    mode_array = [[2,2],[2, 1],[3,3],[3,2], [3,1],[4,4]]
 
     litle_extra_time = 30
     duration = bilby.gw.detector.get_safe_signal_duration(mass_1 = injection_parameters['mass_1'], 
@@ -200,16 +200,15 @@ if __name__ == "__main__":
     priors["chi_1"] = bilby.gw.prior.AlignedSpin(name='chi_1', a_prior=bilby.core.prior.Uniform(minimum=0, maximum=0.05))
     priors["chi_2"] = bilby.gw.prior.AlignedSpin(name='chi_2', a_prior=bilby.core.prior.Uniform(minimum=0, maximum=0.05))
 
-    # priors['geocent_time'] = bilby.core.prior.Uniform(minimum=injection_parameters['geocent_time'] - 0.1,
-    #                                                   maximum=injection_parameters['geocent_time'] + 0.1,
-    #                                                   name='geocent_time', latex_label='$t_{\mathrm{geocent}}$', unit='$s$')
-    
-    priors['geocent_time'] = bilby.core.prior.DeltaFunction(injection_parameters['geocent_time'], name='geocent_time', unit='s', latex_label='t_c')
-    priors['ra'] = bilby.core.prior.DeltaFunction(injection_parameters['ra'], name='ra', unit='rad', latex_label='ra')
-    priors['dec'] = bilby.core.prior.DeltaFunction(injection_parameters['dec'], name='dec', unit='rad', latex_label='dec')
-    priors['psi'] = bilby.core.prior.DeltaFunction(injection_parameters['psi'], name='psi', unit='rad', latex_label='$\psi$')
-    priors['phase'] = bilby.core.prior.DeltaFunction(injection_parameters['phase'], name='phase', unit='rad', latex_label='$\phi$')
+    priors['geocent_time'] = bilby.core.prior.Uniform(minimum=injection_parameters['geocent_time'] - 0.1,
+                                                      maximum=injection_parameters['geocent_time'] + 0.1,
+                                                      name='geocent_time', latex_label='$t_{\mathrm{geocent}}$', unit='$s$')
     priors['fiducial'] = 0 #If fiducial=0, waveform evaluated at waveform_kwargs[“frequency_bin_edges”] is returned.
+    
+
+    for param in ['ra', 'dec', 'psi', 'chirp_mass', 'mass_ratio', 'lambda_1', 'lambda_2', 'chi_1', 'chi_2', 'luminosity_distance', 'theta_jn']:
+        priors[param] = bilby.core.prior.DeltaFunction(injection_parameters[param], name=param)
+        
 
     logger.info(f'validate_prior = {priors.validate_prior(duration, minimum_frequency)}')
     
@@ -274,7 +273,7 @@ if __name__ == "__main__":
         sampler='nessai', 
         #use_ratio=True,
         #volume_fraction=0.98,
-        nlive=500, 
+        nlive=2500, 
         npool=npool,
         injection_parameters=injection_parameters,
         outdir=outdir, 

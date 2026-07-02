@@ -45,8 +45,8 @@ if __name__ == "__main__":
         luminosity_distance = 500, #Mpc #### If you change d_L check prior
         chi_1 = 0.0029, # median of GW170817
         chi_2 = 0.0014, # median of GW170817
-        lambda_1 = 400.,
-        lambda_2 = 400.,
+        lambda_1 = 300., # reference values from GW170817
+        lambda_2 = 300., # reference values from GW170817
     )
 
     # update sky position
@@ -70,10 +70,10 @@ if __name__ == "__main__":
     
     injection_parameters['chirp_mass'] = bilby.gw.conversion.component_masses_to_chirp_mass(injection_parameters['mass_1'], injection_parameters['mass_2'])
     
-    minimum_frequency = 20
+    minimum_frequency = 6
     maximum_frequency = 4096
     sampling_frequency = maximum_frequency * 2
-    reference_frequency = 20
+    reference_frequency = 6
     waveform_approximant = 'TEOBResumSPA'
     mode_array = [[2,2],[2, 1],[3,3],[3,2], [3,1],[4,4]]
 
@@ -193,8 +193,8 @@ if __name__ == "__main__":
     chirp_mass_max = injection_parameters["chirp_mass"] + 0.001
     
     priors["chirp_mass"] = bilby.core.prior.Uniform(name='chirp_mass', minimum=chirp_mass_min, maximum=chirp_mass_max, unit = 'M$_\odot$')
-    priors["lambda_1"] = bilby.core.prior.Uniform(name='lambda_1', minimum=0, maximum=2000)
-    priors["lambda_2"] = bilby.core.prior.Uniform(name='lambda_2', minimum=0, maximum=2000)
+    priors["lambda_1"] = bilby.core.prior.Uniform(name='lambda_1', minimum=0, maximum=2500)
+    priors["lambda_2"] = bilby.core.prior.Uniform(name='lambda_2', minimum=0, maximum=2500)
     priors["mass_ratio"] = bilby.core.prior.Uniform(name='mass_ratio', minimum=0.5, maximum=1)
     priors["luminosity_distance"] = bilby.gw.prior.UniformSourceFrame(minimum=25, maximum=4000.0, cosmology=cosmology,
                                                                       name='luminosity_distance', latex_label='$D_\mathrm{L}$',
@@ -207,10 +207,6 @@ if __name__ == "__main__":
                                                       maximum=injection_parameters['geocent_time'] + 0.1,
                                                       name='geocent_time', latex_label='$t_{\mathrm{geocent}}$', unit='$s$')
     priors['fiducial'] = 0 #If fiducial=0, waveform evaluated at waveform_kwargs[“frequency_bin_edges”] is returned.
-    
-
-    for param in ['ra', 'dec', 'psi', 'chirp_mass', 'mass_ratio', 'lambda_1', 'lambda_2', 'chi_1', 'chi_2', 'luminosity_distance', 'theta_jn']:
-        priors[param] = bilby.core.prior.DeltaFunction(injection_parameters[param], name=param)
         
 
     logger.info(f'validate_prior = {priors.validate_prior(duration, minimum_frequency)}')

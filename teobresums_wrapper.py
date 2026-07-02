@@ -290,7 +290,7 @@ def teobresums_spa_bilby_wrapper(freqs,
                     'initial_frequency':    waveform_kwargs['minimum_frequency'] / max_m,
                     'reference_frequency':  waveform_kwargs["reference_frequency"],
                     'arg_out':              "yes",
-                    # "time_shift_FD":        "no",               
+                    "time_shift_FD":        "yes",               
     }
 
     

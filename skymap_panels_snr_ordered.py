@@ -201,6 +201,10 @@ fig = plt.figure(figsize=(8, 11.5))
 fig.subplots_adjust(left=0.05, right=0.95, top=0.90, bottom=0.04,
                     wspace=0.05, hspace=0.22)
 
+panel_summary = []
+panel_ra  = []   
+panel_dec = []   
+
 for slot in range(nslots):
     if slot >= len(versions_sorted):
         continue                      # leave this slot empty, layout unchanged
@@ -224,6 +228,29 @@ for slot in range(nslots):
 
     ax = fig.add_subplot(nrows, ncols, slot + 1,
                          projection=projection, obstime=obstime)
+
+    # panel letter, bottom-left
+    label = chr(97 + slot)   # 'a', 'b', 'c', ...
+    ax.text(0.05, 0.05, f'({label})', transform=ax.transAxes,
+            fontsize=font_value / 2.6, 
+            ha='left', va='bottom', zorder=10,
+            bbox=dict(boxstyle='round,pad=0.15', facecolor='white',
+                      edgecolor='none', alpha=0.75))
+    
+    # SNR ratio for this event (2L / Delta)
+    if avail[v]['2L'] and avail[v]['Delta']:
+        ratio = snr[v]['2L'] / snr[v]['Delta']
+        panel_summary.append(f'({label}) {ratio:.2f}')
+    else:
+        panel_summary.append(f'({label}) n/a')
+
+    # RA/dec for this panel
+    if inj is not None and {'ra', 'dec'} <= set(inj):
+        panel_ra.append(inj['ra'])
+        panel_dec.append(inj['dec'])
+    else:
+        panel_ra.append(float('nan'))
+        panel_dec.append(float('nan'))
 
     legend_handles, legend_labels = [], []
     for c in ('2L', 'Delta'):
@@ -261,8 +288,12 @@ for slot in range(nslots):
     ax.legend(legend_handles, legend_labels,
               ncol=len(legend_handles), loc='lower center',
               bbox_to_anchor=(0.5, 1.0), frameon=False,
-              fontsize=font_value / 2.8, handlelength=1.2,
+              fontsize=font_value / 2.6, handlelength=1.2,
               columnspacing=1.0, handletextpad=0.4)
+
+print('SNR ratio ρ_2L/ρ_Δ per panel:', '  '.join(panel_summary))
+print('RA  (rad), panel order:', '  '.join(f'{x:.4f}' for x in panel_ra))
+print('Dec (rad), panel order:', '  '.join(f'{x:.4f}' for x in panel_dec))
 
 # ----------------------------------------------------------------------
 # Two SNR colorbars on top (shade = SNR)

@@ -86,9 +86,9 @@ def effect_comparison_plot():
     bilby.core.utils.setup_logger(outdir=outdir, label=label)
 
 
-    litle_extra_time = 10
-    duration = bilby.gw.detector.get_safe_signal_duration(mass_1 = 1.4, 
-                                                          mass_2 = 1.4, 
+    litle_extra_time = 60
+    duration = bilby.gw.detector.get_safe_signal_duration(mass_1 = 1.48, 
+                                                          mass_2 = 1.28, 
                                                           a_1 = 0.,
                                                           a_2 = 0., 
                                                           tilt_1 = 0., 

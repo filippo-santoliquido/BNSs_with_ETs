@@ -2,6 +2,7 @@
 import os
 os.environ["OMP_NUM_THREADS"] = "1"
 os.environ["MKL_NUM_THREADS"] = "1"
+import shutil, pathlib
 
 import warnings
 warnings.filterwarnings("ignore", "Wswiglal-redir-stdio")
@@ -26,6 +27,8 @@ if __name__ == "__main__":
     outdir = f"ET_{detectors}_v45"
     label = "BNS"
     bilby.core.utils.setup_logger(outdir=outdir, label=label)
+    
+    shutil.copy(__file__, pathlib.Path(outdir) / 'launch_script.py')
     
     cosmology = 'Planck18'
     

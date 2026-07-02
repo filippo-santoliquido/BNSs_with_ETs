@@ -2,6 +2,7 @@
 import os
 os.environ["OMP_NUM_THREADS"] = "1"
 os.environ["MKL_NUM_THREADS"] = "1"
+import shutil, pathlib
 
 import sys
 sys.path.insert(0, "/data03/santoliquido/BNSs_with_ETs/GIOTTO/Python") 
@@ -30,7 +31,8 @@ if __name__ == "__main__":
     outdir = f"ET_{detectors}_v46"
     label = "BNS"
     bilby.core.utils.setup_logger(outdir=outdir, label=label)
-    
+    shutil.copy(__file__, pathlib.Path(outdir) / 'launch_script.py')
+
     cosmology = 'Planck18'
     
     injection_parameters = dict(

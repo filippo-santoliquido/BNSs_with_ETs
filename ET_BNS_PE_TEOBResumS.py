@@ -3,6 +3,9 @@ import os
 os.environ["OMP_NUM_THREADS"] = "1"
 os.environ["MKL_NUM_THREADS"] = "1"
 
+import sys
+sys.path.insert(0, "/data03/santoliquido/BNSs_with_ETs/GIOTTO/Python") 
+
 import warnings
 warnings.filterwarnings("ignore", "Wswiglal-redir-stdio")
 import bilby
@@ -24,7 +27,7 @@ if __name__ == "__main__":
     # update version in outidr
     
     # Specify the output directory and the name of the simulation.
-    outdir = f"ET_{detectors}_v45"
+    outdir = f"ET_{detectors}_v46"
     label = "BNS"
     bilby.core.utils.setup_logger(outdir=outdir, label=label)
     

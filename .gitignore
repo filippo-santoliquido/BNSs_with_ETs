@@ -27,3 +27,7 @@ results.zip
 *.log
 
 *.csv
+
+__pycache__/
+GIOTTO/
+data/

@@ -53,8 +53,8 @@ def effect_comparison_plot():
     waveform_approximant = 'IMRPhenomXPHM'
     mode_array = [
         [2,2], 
-        # [2,1], 
-        # [3,1],
+        [2,1], 
+        [3,1],
         [3,2],
         [3,3],
         [4,4]
@@ -101,29 +101,37 @@ def effect_comparison_plot():
     
     start_time = 0.
     
-    # waveform_generator = bilby.gw.WaveformGenerator(
-    #     duration=duration, 
-    #     sampling_frequency=sampling_frequency,
-    #     frequency_domain_source_model=teobresums_spa_bilby_wrapper,
-    #     parameter_conversion=convert_to_teob_params,
-    #     waveform_arguments=dict(waveform_approximant='TEOBResumSPA',
-    #                             reference_frequency=reference_frequency,
-    #                             minimum_frequency=minimum_frequency,
-    #                             mode_array=mode_array))
-    # freqs = np.geomspace(2, 4096, num=20000)
-    # waveform_generator.frequency_array = freqs
-
     waveform_generator = bilby.gw.WaveformGenerator(
         duration=duration, 
         sampling_frequency=sampling_frequency,
-        frequency_domain_source_model=bilby.gw.source.lal_binary_black_hole_individual_modes,
-        parameter_conversion=bilby.gw.conversion.convert_to_lal_binary_black_hole_parameters,
-        waveform_arguments=dict(waveform_approximant=waveform_approximant,
+        frequency_domain_source_model=teobresums_spa_bilby_wrapper,
+        parameter_conversion=convert_to_teob_params,
+        waveform_arguments=dict(waveform_approximant='TEOBResumSPA',
                                 reference_frequency=reference_frequency,
                                 minimum_frequency=minimum_frequency,
                                 mode_array=mode_array))
+
+
+    freqs = np.sort(np.unique(
+        np.concatenate((
+            np.geomspace(5, 4096, num=20000),
+            np.linspace(20, 20.05, num=1000),
+            np.linspace(50, 50.5, num=1000),
+        ))
+    ))
+    waveform_generator.frequency_array = freqs
+
+    # waveform_generator = bilby.gw.WaveformGenerator(
+    #     duration=duration, 
+    #     sampling_frequency=sampling_frequency,
+    #     frequency_domain_source_model=bilby.gw.source.lal_binary_black_hole_individual_modes,
+    #     parameter_conversion=bilby.gw.conversion.convert_to_lal_binary_black_hole_parameters,
+    #     waveform_arguments=dict(waveform_approximant=waveform_approximant,
+    #                             reference_frequency=reference_frequency,
+    #                             minimum_frequency=minimum_frequency,
+    #                             mode_array=mode_array))
     
-    freqs = waveform_generator.frequency_array
+    # freqs = waveform_generator.frequency_array
     
     injection_parameters = dict(
         mass_1_source = 1.48, #Msun # median of GW170817
@@ -137,8 +145,8 @@ def effect_comparison_plot():
         luminosity_distance = 400., #Mpc
         chi_1 = 0.0029, # median of GW170817
         chi_2 = 0.0014, # median of GW170817
-        lambda_1 = 400.,
-        lambda_2 = 400.,
+        lambda_1 = 300.,
+        lambda_2 = 300.,
     )
     
     injection_parameters['mass_ratio'] = bilby.gw.conversion.component_masses_to_mass_ratio(injection_parameters['mass_1_source'], injection_parameters['mass_2_source'])
@@ -225,21 +233,31 @@ def effect_comparison_plot():
             xlim=(300, 320), ylim=(mean*0.9, mean*1.1),
             xticklabels=[], yticklabels=[],
         )
-        f_idx = np.searchsorted(freqs, 21)
+        f_idx = np.searchsorted(freqs, 20)
         mean = 2 * abs(h_full[f_idx]) * freqs[f_idx]
 
         ax_inset_2 = ax.inset_axes(
-            [0.25, 2/3, 0.25, 1/3],
-            xlim=(20, 22), ylim=(mean*0.9, mean*1.1),
+            [0.05, 2/3, 0.25, 1/3],
+            xlim=(20, 20.03), ylim=(mean*0.9, mean*1.1),
             xticklabels=[], yticklabels=[],
         )
 
-        for axs in [ax_inset, ax_inset_2]:
+        f_idx = np.searchsorted(freqs, 50)
+        mean = 2 * abs(h_full[f_idx]) * freqs[f_idx]
+        
+        ax_inset_3 = ax.inset_axes(
+            [0.4, 2/3, 0.25, 1/3],
+            xlim=(50, 50.2), ylim=(mean*0.9, mean*1.1),
+            xticklabels=[], yticklabels=[],
+        )
+
+        for axs in [ax_inset, ax_inset_2, ax_inset_3]:
             axs.set_xticks([], minor=True)
             axs.set_xticks([], minor=False)
 
         indicator = ax.indicate_inset_zoom(ax_inset, edgecolor="black")
         indicator_2 = ax.indicate_inset_zoom(ax_inset_2, edgecolor="black")
+        indicator_3 = ax.indicate_inset_zoom(ax_inset_3, edgecolor="black")
 
         # 0: lower left
         # 1: upper left
@@ -258,7 +276,13 @@ def effect_comparison_plot():
             else:
                 conn.set_visible(False)
 
-        for axs in [ax, ax_inset, ax_inset_2]:
+        for i, conn in enumerate(indicator_3.connectors):
+            if i == 1 or i == 2:
+                conn.set_visible(True)
+            else:
+                conn.set_visible(False)
+
+        for axs in [ax, ax_inset, ax_inset_2, ax_inset_3]:
         
             axs.plot(freqs,
                         2 * abs(h_full) * freqs,
@@ -277,7 +301,7 @@ def effect_comparison_plot():
             finite_size=True) 
     
 
-        for axs in [ax, ax_inset, ax_inset_2]: 
+        for axs in [ax, ax_inset, ax_inset_2, ax_inset_3]: 
             axs.plot(freqs,
                         2 * abs(h_norot) * freqs,
                         color=colors['noearth'],
@@ -306,7 +330,7 @@ def effect_comparison_plot():
         # ifo.set_strain_data_from_frequency_domain_strain(
         #     h, start_time=start_time, frequency_array=freqs
         # )
-        for axs in [ax, ax_inset, ax_inset_2]:
+        for axs in [ax, ax_inset, ax_inset_2, ax_inset_3]:
             axs.plot(freqs,
                         2 * abs(h_lwa) * freqs,
                         color=colors['lwa'],
@@ -330,7 +354,7 @@ def effect_comparison_plot():
             earth_rotation_beam_patterns=True,
             finite_size=True) 
 
-        for axs in [ax, ax_inset, ax_inset_2]:
+        for axs in [ax, ax_inset, ax_inset_2, ax_inset_3]:
             axs.plot(freqs,
                         2 * abs(h_22) * freqs,
                         color=colors['22'],
@@ -355,7 +379,7 @@ def effect_comparison_plot():
         ax.legend(loc='lower left')
         ax_phase.legend(loc='best')
         fig.tight_layout()
-        ax.set_xlim(4, freqs[-1])
+        ax.set_xlim(5, freqs[-1])
         ax.set_ylim(1e-24, 1e-21)
 
 

@@ -24,7 +24,7 @@ if __name__ == "__main__":
     # update version in outidr
     
     # Specify the output directory and the name of the simulation.
-    outdir = f"ET_{detectors}_v45"
+    outdir = f"ET_{detectors}_v48"
     label = "BNS"
     bilby.core.utils.setup_logger(outdir=outdir, label=label)
     
@@ -41,13 +41,13 @@ if __name__ == "__main__":
         psi = 1.57, #rad
         phase = 1.57, #rad
         geocent_time = 1187008882.4, #s # GW170817
-        luminosity_distance = 2000, #Mpc #### If you change d_L check prior
+        luminosity_distance = 600, #Mpc #### If you change d_L check prior
         chi_1 = 0.0029, # median of GW170817
         chi_2 = 0.0014, # median of GW170817
     )
 
     # update sky position
-    update_sky_position = True
+    update_sky_position = False
     if update_sky_position:
         sky_positions = pd.read_csv('random_sky_positions.txt', sep="\t")
         v = 9
@@ -74,6 +74,7 @@ if __name__ == "__main__":
     reference_frequency = 20
     waveform_approximant = 'IMRPhenomXHM'
     mode_array = [[2,2],[3,2],[3,3],[4,4]]
+    logger.info(f"mode_array = {mode_array}")
 
     litle_extra_time = 400
     duration = bilby.gw.detector.get_safe_signal_duration(mass_1 = injection_parameters['mass_1'], 
@@ -110,7 +111,7 @@ if __name__ == "__main__":
     data_filenames = []
     for ifo in ifos:
         data_filenames.append(f"{outdir}/{ifo.name}_frequency_domain_data.dat")
-        # uncomment to use CoBA HF PSD
+        # uncomment to use CoBA High-Frequency PSD
         #ifo.power_spectral_density = bilby.gw.detector.PowerSpectralDensity(psd_file='bilby-x-g/bilby/gw/detector/noise_curves/ET_10_HF_psd.txt')
     
     frequencies = waveform_generator.frequency_array
@@ -224,8 +225,8 @@ if __name__ == "__main__":
             chi=1,
             epsilon=0.05,
             fiducial_parameters=injection_parameters,
-            earth_rotation_time_delay = True,
-            earth_rotation_beam_patterns = True,
+            earth_rotation_time_delay = False,
+            earth_rotation_beam_patterns = False,
             finite_size = True,
         )
         #pickle.dump(likelihood_RB, open(path_to_likelihood, "wb"))
@@ -292,8 +293,8 @@ if __name__ == "__main__":
             distance_marginalization=False,
             phase_marginalization=False,
             time_reference='geocent',
-            earth_rotation_time_delay=True,
-            earth_rotation_beam_patterns=True,
+            earth_rotation_time_delay=False,
+            earth_rotation_beam_patterns=False,
             finite_size=True,
         )
 

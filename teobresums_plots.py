@@ -238,7 +238,7 @@ def effect_comparison_plot():
 
         ax_inset_2 = ax.inset_axes(
             [0.05, 2/3, 0.25, 1/3],
-            xlim=(20, 20.03), ylim=(mean*0.9, mean*1.1),
+            xlim=(20, 20.03), ylim=(mean*0.95, mean*1.08),
             xticklabels=[], yticklabels=[],
         )
 
@@ -247,7 +247,7 @@ def effect_comparison_plot():
         
         ax_inset_3 = ax.inset_axes(
             [0.4, 2/3, 0.25, 1/3],
-            xlim=(50, 50.2), ylim=(mean*0.9, mean*1.1),
+            xlim=(50, 50.2), ylim=(mean*0.96, mean*1.02),
             xticklabels=[], yticklabels=[],
         )
 

@@ -96,7 +96,7 @@ for row, version in enumerate(versions):
                 lw=2, color=c, label=lab)
     ax.set_xlim(bins[0], bins[-1])
     ax.set_ylabel(r'$p(t_d)$')
-    ax.set_xlabel(r'$t - t_\mathrm{ref}$ [ms]')
+    ax.set_xlabel(r'$t - t^\mathrm{inj}_\mathrm{geocent}$ [ms]')
     if version == 6:
         ax.legend(fontsize=font_value / 1.2)
         label = 'Figure 1 (top)'

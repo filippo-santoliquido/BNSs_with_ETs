@@ -24,7 +24,7 @@ if __name__ == "__main__":
     # update version in outidr
     
     # Specify the output directory and the name of the simulation.
-    outdir = f"ET_{detectors}_v44"
+    outdir = f"ET_{detectors}_v50"
     label = "BNS"
     bilby.core.utils.setup_logger(outdir=outdir, label=label)
     
@@ -41,16 +41,16 @@ if __name__ == "__main__":
         psi = 1.57, #rad
         phase = 1.57, #rad
         geocent_time = 1187008882.4, #s # GW170817
-        luminosity_distance = 2000, #Mpc #### If you change d_L check prior
+        luminosity_distance = 600, #Mpc #### If you change d_L check prior
         chi_1 = 0.0029, # median of GW170817
         chi_2 = 0.0014, # median of GW170817
     )
 
     # update sky position
-    update_sky_position = True
+    update_sky_position = False
     if update_sky_position:
         sky_positions = pd.read_csv('random_sky_positions.txt', sep="\t")
-        v = 8
+        v = 9
         injection_parameters['ra']  = sky_positions['ra'].iloc[v]
         injection_parameters['dec'] = sky_positions['dec'].iloc[v]
 
@@ -157,9 +157,9 @@ if __name__ == "__main__":
                 parameters = converted_injection_parameters,
                 start_time = start_time,
                 frequencies = freqs,
-                earth_rotation_time_delay=True,
-                earth_rotation_beam_patterns=True,
-                finite_size=True) 
+                earth_rotation_time_delay=False,
+                earth_rotation_beam_patterns=False,
+                finite_size=False) 
         
             ifo.set_strain_data_from_frequency_domain_strain(
                 h, start_time=start_time, frequency_array=frequencies
@@ -232,9 +232,9 @@ if __name__ == "__main__":
             chi=1,
             epsilon=0.05,
             fiducial_parameters=injection_parameters,
-            earth_rotation_time_delay = True,
-            earth_rotation_beam_patterns = True,
-            finite_size = True,
+            earth_rotation_time_delay = False,
+            earth_rotation_beam_patterns = False,
+            finite_size = False,
         )
         #pickle.dump(likelihood_RB, open(path_to_likelihood, "wb"))
     else:
@@ -300,9 +300,9 @@ if __name__ == "__main__":
             distance_marginalization=False,
             phase_marginalization=False,
             time_reference='geocent',
-            earth_rotation_time_delay=True,
-            earth_rotation_beam_patterns=True,
-            finite_size=True,
+            earth_rotation_time_delay=False,
+            earth_rotation_beam_patterns=False,
+            finite_size=False,
         )
 
     def _eval_one(params):

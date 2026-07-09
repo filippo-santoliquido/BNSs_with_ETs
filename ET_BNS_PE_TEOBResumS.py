@@ -275,7 +275,7 @@ if __name__ == "__main__":
         outdir=outdir, 
         label=label,
         result_class=bilby.gw.result.CBCResult,
-        conversion_function=bilby.gw.conversion.generate_all_bbh_parameters)
+        conversion_function=bilby.gw.conversion.generate_all_bns_parameters)
     
     ### Make some plots
     # Make a corner plot.

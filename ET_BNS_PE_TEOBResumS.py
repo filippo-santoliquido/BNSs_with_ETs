@@ -24,7 +24,7 @@ if __name__ == "__main__":
     # Set up a random seed for result reproducibility.
     bilby.core.utils.random.seed(42)
 
-    detectors = 'Delta' # either '2L_MisA' or 'Delta'
+    detectors = '2L_MisA' # either '2L_MisA' or 'Delta'
     # update version in outidr
     
     # Specify the output directory and the name of the simulation.

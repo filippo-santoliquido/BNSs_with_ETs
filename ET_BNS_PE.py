@@ -24,7 +24,7 @@ if __name__ == "__main__":
     # update version in outidr
     
     # Specify the output directory and the name of the simulation.
-    outdir = f"ET_{detectors}_v48"
+    outdir = f"ET_{detectors}_v44"
     label = "BNS"
     bilby.core.utils.setup_logger(outdir=outdir, label=label)
     
@@ -41,18 +41,25 @@ if __name__ == "__main__":
         psi = 1.57, #rad
         phase = 1.57, #rad
         geocent_time = 1187008882.4, #s # GW170817
-        luminosity_distance = 600, #Mpc #### If you change d_L check prior
+        luminosity_distance = 2000, #Mpc #### If you change d_L check prior
         chi_1 = 0.0029, # median of GW170817
         chi_2 = 0.0014, # median of GW170817
     )
 
     # update sky position
-    update_sky_position = False
+    update_sky_position = True
     if update_sky_position:
         sky_positions = pd.read_csv('random_sky_positions.txt', sep="\t")
-        v = 9
+        v = 8
         injection_parameters['ra']  = sky_positions['ra'].iloc[v]
         injection_parameters['dec'] = sky_positions['dec'].iloc[v]
+
+    # update polarization and phase 
+    update_polarization_and_phase = False
+    if update_polarization_and_phase:
+        injection_parameters['psi']  = 2.212 # same as in Baral+25 (Table 1)
+        injection_parameters['phase'] = 5.180 # same as in Baral+25 (Table 1)
+    
     
     injection_parameters['mass_ratio'] = bilby.gw.conversion.component_masses_to_mass_ratio(injection_parameters['mass_1_source'], injection_parameters['mass_2_source'])
     
@@ -225,8 +232,8 @@ if __name__ == "__main__":
             chi=1,
             epsilon=0.05,
             fiducial_parameters=injection_parameters,
-            earth_rotation_time_delay = False,
-            earth_rotation_beam_patterns = False,
+            earth_rotation_time_delay = True,
+            earth_rotation_beam_patterns = True,
             finite_size = True,
         )
         #pickle.dump(likelihood_RB, open(path_to_likelihood, "wb"))
@@ -293,8 +300,8 @@ if __name__ == "__main__":
             distance_marginalization=False,
             phase_marginalization=False,
             time_reference='geocent',
-            earth_rotation_time_delay=False,
-            earth_rotation_beam_patterns=False,
+            earth_rotation_time_delay=True,
+            earth_rotation_beam_patterns=True,
             finite_size=True,
         )
 

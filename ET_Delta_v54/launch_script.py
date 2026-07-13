@@ -1,0 +1,349 @@
+# this ensures correct using of cores 
+import os
+os.environ["OMP_NUM_THREADS"] = "1"
+os.environ["MKL_NUM_THREADS"] = "1"
+import shutil, pathlib
+
+import sys
+sys.path.insert(0, "/data03/santoliquido/BNSs_with_ETs/GIOTTO/Python") 
+
+import warnings
+warnings.filterwarnings("ignore", "Wswiglal-redir-stdio")
+import bilby
+from bilby.core.utils import logger
+import numpy as np
+import pandas as pd
+import pickle
+from copy import deepcopy
+from tqdm import tqdm
+import multiprocessing
+from teobresums_wrapper import convert_to_teob_params, teobresums_spa_bilby_wrapper
+
+if __name__ == "__main__":
+
+    # Set up a random seed for result reproducibility.
+    bilby.core.utils.random.seed(42)
+
+    detectors = 'Delta' # either '2L_MisA' or 'Delta'
+    # update version in outidr
+    
+    # Specify the output directory and the name of the simulation.
+    outdir = f"ET_{detectors}_v54"
+    label = "BNS"
+    bilby.core.utils.setup_logger(outdir=outdir, label=label)
+    shutil.copy(__file__, pathlib.Path(outdir) / 'launch_script.py')
+
+    cosmology = 'Planck18'
+    
+    injection_parameters = dict(
+        mass_1_source = 1.48, #Msun # median of GW170817
+        mass_2_source = 1.28, #Msun # median of GW170817
+        ra = 3.44616, #rad # median of GW170817
+        dec = -0.408084, #rad # median of GW170817
+        theta_jn = 0.3490658503988659, #rad # 20°, 40°, 60°, 90° in radians
+        psi = 1.57, #rad
+        phase = 1.57, #rad
+        geocent_time = 1187008882.4, #s # GW170817
+        luminosity_distance = 600, #Mpc #### If you change d_L check prior
+        chi_1 = 0.0029, # median of GW170817
+        chi_2 = 0.0014, # median of GW170817
+        lambda_1 = 300., # reference values from GW170817
+        lambda_2 = 300., # reference values from GW170817
+    )
+
+    # update sky position
+    update_sky_position = False
+    if update_sky_position:
+        sky_positions = pd.read_csv('random_sky_positions.txt', sep="\t")
+        v = 9
+        injection_parameters['ra']  = sky_positions['ra'].iloc[v]
+        injection_parameters['dec'] = sky_positions['dec'].iloc[v]
+    
+    injection_parameters['mass_ratio'] = bilby.gw.conversion.component_masses_to_mass_ratio(injection_parameters['mass_1_source'], injection_parameters['mass_2_source'])
+    
+    z = bilby.gw.conversion.luminosity_distance_to_redshift(injection_parameters['luminosity_distance'], cosmology=cosmology)
+    logger.info(f"Source injected at redshift = {z:.3f}")
+    
+    injection_parameters['mass_1'] = injection_parameters['mass_1_source'] * (1 + z)
+    injection_parameters['mass_2'] = injection_parameters['mass_2_source'] * (1 + z)
+    injection_parameters['total_mass'] = injection_parameters['mass_1'] + injection_parameters['mass_2']
+    f_isco = 4_700 / injection_parameters['total_mass']
+    logger.info(f"f_{{ISCO}} = {f_isco:.1f} Hz")
+    
+    injection_parameters['chirp_mass'] = bilby.gw.conversion.component_masses_to_chirp_mass(injection_parameters['mass_1'], injection_parameters['mass_2'])
+    
+    minimum_frequency = 6
+    maximum_frequency = 4096
+    sampling_frequency = maximum_frequency * 2
+    reference_frequency = 6
+    waveform_approximant = 'TEOBResumSPA'
+    mode_array = [[2,2],[2, 1],[3,3],[3,2], [3,1],[4,4]]
+
+    litle_extra_time = 30
+    duration = bilby.gw.detector.get_safe_signal_duration(mass_1 = injection_parameters['mass_1'], 
+                                                          mass_2 = injection_parameters['mass_2'], 
+                                                          a_1 = np.abs(injection_parameters['chi_1']),
+                                                          a_2 = np.abs(injection_parameters['chi_2']), 
+                                                          tilt_1 = np.arccos(np.sign(injection_parameters['chi_1'])), 
+                                                          tilt_2 = np.arccos(np.sign(injection_parameters['chi_2'])), 
+                                                          flow=minimum_frequency) + litle_extra_time
+    logger.info(f"Source duration = {duration} s + {litle_extra_time} s")
+    
+    for key in ['total_mass', 'mass_1', 'mass_1_source', 'mass_2', 'mass_2_source']:
+        injection_parameters.pop(key, None)
+    
+    start_time = injection_parameters["geocent_time"] + 2 - duration
+    
+    waveform_generator = bilby.gw.WaveformGenerator(
+        duration=duration, 
+        sampling_frequency=sampling_frequency,
+        frequency_domain_source_model=teobresums_spa_bilby_wrapper,
+        parameter_conversion=convert_to_teob_params,
+        waveform_arguments=dict(waveform_approximant=waveform_approximant,
+                                reference_frequency=reference_frequency,
+                                minimum_frequency=minimum_frequency,
+                                mode_array=mode_array))
+    
+    ### Set up interferometers.  
+    ### IFOs
+    if detectors == 'Delta':
+        ifo_list = ['ET-EMR']
+    elif detectors == '2L_MisA':
+        ifo_list = ['ET_1L_IT','ET_1L_DE']
+    ifos = bilby.gw.detector.InterferometerList(ifo_list)
+    data_filenames = []
+    for ifo in ifos:
+        data_filenames.append(f"{outdir}/{ifo.name}_frequency_domain_data.dat")
+        # uncomment to use CoBA HF PSD
+        #ifo.power_spectral_density = bilby.gw.detector.PowerSpectralDensity(psd_file='bilby-x-g/bilby/gw/detector/noise_curves/ET_10_HF_psd.txt')
+    
+    frequencies = waveform_generator.frequency_array
+    
+    if all(os.path.exists(f) for f in data_filenames):
+
+        for data_filename, ifo in zip(data_filenames, ifos):
+            logger.info(f"Reading data for {ifo.name} from {data_filename}")
+            data = pd.read_csv(data_filename, sep = ' ', names = ['f', 'real_h(f)', 'imag_h(f)'], skiprows=1)
+            strain = data['real_h(f)'] + 1j * data['imag_h(f)']
+            ifo.set_strain_data_from_frequency_domain_strain(
+                strain,
+                start_time=start_time,
+                frequency_array=frequencies
+                )
+    else:
+        
+        idxs_above_minimum_frequency = frequencies > (minimum_frequency - (frequencies[1] - frequencies[0]))
+        freqs = frequencies[idxs_above_minimum_frequency]
+        
+        converted_injection_parameters, _ = waveform_generator.parameter_conversion(injection_parameters)
+        logger.info(f"Generating waveform with injection parameters = {converted_injection_parameters}")
+        waveform_polarizations = waveform_generator.frequency_domain_strain(converted_injection_parameters) 
+        waveform_polarizations_reduced = {}
+
+        for key in waveform_polarizations.keys():
+            waveform_polarizations_reduced[key] = {}
+            waveform_polarizations_reduced[key]['plus'] = waveform_polarizations[key]['plus'][idxs_above_minimum_frequency]
+            waveform_polarizations_reduced[key]['cross'] = waveform_polarizations[key]['cross'][idxs_above_minimum_frequency]
+
+        for ifo in ifos:
+            h = np.zeros_like(waveform_generator.frequency_array, dtype=complex)
+            # you need to do the following because here https://github.com/bilby-dev/bilby/blob/cde65c51c01b2215b30ceda7bd709bd0264e6538/bilby/gw/detector/interferometer.py#L493 .inject_signal uses by default .get_detector_response
+            h[idxs_above_minimum_frequency] = ifo.get_detector_response_for_frequency_dependent_antenna_response(
+                waveform_polarizations = waveform_polarizations_reduced,
+                parameters = converted_injection_parameters,
+                start_time = start_time,
+                frequencies = freqs,
+                earth_rotation_time_delay=True,
+                earth_rotation_beam_patterns=True,
+                finite_size=True) 
+        
+            ifo.set_strain_data_from_frequency_domain_strain(
+                h, start_time=start_time, frequency_array=frequencies
+            )
+
+        logger.info(f"Saving data")
+        ifos.save_data(outdir)
+
+    network_snr = 0
+    for ifo in ifos:
+        
+        ifo.minimum_frequency = minimum_frequency
+        ifo.maximum_frequency = maximum_frequency
+    
+        snr = ifo.optimal_snr_squared(signal=ifo.frequency_domain_strain)
+        snr = np.sqrt(snr.real)
+        logger.info(f"Injected optimal SNR in {ifo.name} is {snr:.1f}.")
+        network_snr += snr**2
+
+        plot_data_file = f"{outdir}/{ifo.name}_{label}_frequency_domain_data.png"
+        if not os.path.exists(plot_data_file):
+            ifo.plot_data(signal=ifo.frequency_domain_strain, outdir=outdir, label=label)
+        
+    logger.info(f"Network optimal SNR is {np.sqrt(network_snr):.1f}.")
+    
+    ### Priors
+    priors = bilby.gw.prior.BNSPriorDict(aligned_spin=True)
+    for key in ["mass_1", "mass_2"]: #, "lambda_1", "lambda_2"]: We are not including tides
+        priors.pop(key)
+        
+    chirp_mass_min = injection_parameters["chirp_mass"] - 0.00001
+    chirp_mass_max = injection_parameters["chirp_mass"] + 0.00001
+    
+    priors["chirp_mass"] = bilby.core.prior.Uniform(name='chirp_mass', minimum=chirp_mass_min, maximum=chirp_mass_max, unit = 'M$_\odot$')
+    priors["lambda_1"] = bilby.core.prior.Uniform(name='lambda_1', minimum=0, maximum=2500)
+    priors["lambda_2"] = bilby.core.prior.Uniform(name='lambda_2', minimum=0, maximum=2500)
+    priors["mass_ratio"] = bilby.core.prior.Uniform(name='mass_ratio', minimum=0.6, maximum=1)
+    priors["luminosity_distance"] = bilby.gw.prior.UniformSourceFrame(minimum=100, maximum=800.0, cosmology=cosmology,
+                                                                      name='luminosity_distance', latex_label='$D_\mathrm{L}$',
+                                                                      unit='Mpc', boundary=None)
+    
+    priors["chi_1"] = bilby.gw.prior.AlignedSpin(name='chi_1', a_prior=bilby.core.prior.Uniform(minimum=0, maximum=0.05))
+    priors["chi_2"] = bilby.gw.prior.AlignedSpin(name='chi_2', a_prior=bilby.core.prior.Uniform(minimum=0, maximum=0.05))
+
+    priors['geocent_time'] = bilby.core.prior.Uniform(minimum=injection_parameters['geocent_time'] - 0.1,
+                                                      maximum=injection_parameters['geocent_time'] + 0.1,
+                                                      name='geocent_time', latex_label='$t_{\mathrm{geocent}}$', unit='$s$')
+    priors['fiducial'] = 0 #If fiducial=0, waveform evaluated at waveform_kwargs[“frequency_bin_edges”] is returned.
+        
+
+    logger.info(f'validate_prior = {priors.validate_prior(duration, minimum_frequency)}')
+    
+    waveform_generator_RB = bilby.gw.WaveformGenerator(
+        duration=duration, 
+        sampling_frequency=sampling_frequency,
+        frequency_domain_source_model=teobresums_spa_bilby_wrapper,
+        parameter_conversion=convert_to_teob_params,
+        waveform_arguments=dict(waveform_approximant=waveform_approximant,
+                                reference_frequency=reference_frequency,
+                                minimum_frequency=minimum_frequency, 
+                                mode_array=mode_array))
+    
+    # set up likelihood
+    path_to_likelihood = os.path.join(outdir, f"likelihood_{label}.pickle")
+    if not os.path.exists(path_to_likelihood):    
+        likelihood_RB = bilby.gw.likelihood.RelativeBinningGravitationalWaveTransientNextGenerationModebyMode(
+            interferometers=ifos, 
+            waveform_generator=waveform_generator_RB, 
+            priors=priors,
+            distance_marginalization=False,
+            phase_marginalization=False, 
+            time_reference = 'geocent',
+            chi=1,
+            epsilon=0.05,
+            fiducial_parameters=injection_parameters,
+            earth_rotation_time_delay = True,
+            earth_rotation_beam_patterns = True,
+            finite_size = True,
+        )
+        #pickle.dump(likelihood_RB, open(path_to_likelihood, "wb"))
+    else:
+        likelihood_RB = pickle.load(open(path_to_likelihood, "rb"))
+        logger.info(f"Uploaded pickled likelihood")
+    
+    npool = 12
+    
+    
+    sampler_kwargs = {
+        'stopping': 0.05,
+        'reset_flow': 20,
+        'proposal_plots': False,
+        'plot_posterior': True, 
+        'analytic_priors': True, 
+        'flow_config': {
+            'n_blocks': 10,
+            'n_layers': 4,
+            'n_neurons': 12*4,
+        },
+        'training_config': {
+            'patience': 25,
+            'max_epochs': 1000,
+        },
+        'volume_fraction': 0.97,
+        'flow_proposal_class': "gwflowproposal",
+    }
+    
+    # sampling
+    result = bilby.run_sampler(
+        likelihood=likelihood_RB, 
+        priors=priors, 
+        sampler='nessai', 
+        #use_ratio=True,
+        #volume_fraction=0.98,
+        nlive=2_500, 
+        npool=npool,
+        injection_parameters=injection_parameters,
+        outdir=outdir, 
+        label=label,
+        result_class=bilby.gw.result.CBCResult,
+        conversion_function=bilby.gw.conversion.generate_all_bns_parameters,
+        **sampler_kwargs)
+    
+    ### Make some plots
+    # Make a corner plot.
+    result.plot_corner(priors=priors)
+    
+    # Make a sky map
+    result.plot_skymap(maxpts=2_000, jobs=5)
+    
+    ### Tests
+    logger.info(f"Evaluating correct likelihood for a subset of posterior samples")
+
+    def _init_worker():
+        global _likelihood
+        ifos = bilby.gw.detector.InterferometerList(ifo_list)
+        for data_filename, ifo in zip(data_filenames, ifos):
+            data = pd.read_csv(data_filename, sep = ' ', names = ['f', 'real_h(f)', 'imag_h(f)'], skiprows=1)
+            strain = data['real_h(f)'] + 1j * data['imag_h(f)']
+            ifo.set_strain_data_from_frequency_domain_strain(
+                strain,
+                start_time=start_time,
+                frequency_array=frequencies
+                )
+            ifo.minimum_frequency = minimum_frequency
+    
+        wfg = bilby.gw.WaveformGenerator(
+        duration=duration, 
+        sampling_frequency=sampling_frequency,
+        frequency_domain_source_model=teobresums_spa_bilby_wrapper,
+        parameter_conversion=convert_to_teob_params,
+        waveform_arguments=dict(waveform_approximant=waveform_approximant,
+                                reference_frequency=reference_frequency,
+                                minimum_frequency=minimum_frequency, 
+                                mode_array=mode_array))
+        
+        _likelihood = bilby.gw.likelihood.GravitationalWaveTransientNextGeneration(
+            interferometers=ifos,
+            waveform_generator=wfg,
+            priors=priors,
+            distance_marginalization=False,
+            phase_marginalization=False,
+            time_reference='geocent',
+            earth_rotation_time_delay=True,
+            earth_rotation_beam_patterns=True,
+            finite_size=True,
+        )
+
+    def _eval_one(params):
+        global _likelihood
+        converted, _ = _likelihood.waveform_generator.parameter_conversion(params)
+        _likelihood.parameters.update(deepcopy(converted))
+        return _likelihood.log_likelihood()
+    
+    result_subset = deepcopy(result)
+    result_subset.posterior = result.posterior.sample(n=500, random_state=42).reset_index(drop=True)
+    param_records = result_subset.posterior.to_dict(orient="records")
+    n = len(param_records)
+    
+    with multiprocessing.Pool(processes=npool, initializer=_init_worker) as pool:
+        new_lnl = list(tqdm(
+            pool.imap(_eval_one, param_records, chunksize=max(1, n // npool)),
+            total=n,
+            desc="Computing likelihoods"
+        ))
+    
+    new_lnl = np.array(new_lnl)
+    result_subset.posterior['log_likelihood_new'] = new_lnl
+    
+    save_path = f"{outdir}/{label}_reweight_result_subset.json"
+    result_subset.save_to_file(filename=save_path)
+    logger.info(f"Samples saved to {save_path}.")

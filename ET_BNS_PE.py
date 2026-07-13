@@ -24,7 +24,7 @@ if __name__ == "__main__":
     # update version in outidr
     
     # Specify the output directory and the name of the simulation.
-    outdir = f"ET_{detectors}_v50"
+    outdir = f"ET_{detectors}_v53"
     label = "BNS"
     bilby.core.utils.setup_logger(outdir=outdir, label=label)
     
@@ -76,7 +76,7 @@ if __name__ == "__main__":
     
      
     minimum_frequency = 6
-    maximum_frequency = 4096
+    maximum_frequency = 512
     sampling_frequency = maximum_frequency * 2
     reference_frequency = 20
     waveform_approximant = 'IMRPhenomXHM'
@@ -157,9 +157,9 @@ if __name__ == "__main__":
                 parameters = converted_injection_parameters,
                 start_time = start_time,
                 frequencies = freqs,
-                earth_rotation_time_delay=False,
-                earth_rotation_beam_patterns=False,
-                finite_size=False) 
+                earth_rotation_time_delay=True,
+                earth_rotation_beam_patterns=True,
+                finite_size=True) 
         
             ifo.set_strain_data_from_frequency_domain_strain(
                 h, start_time=start_time, frequency_array=frequencies
@@ -232,9 +232,9 @@ if __name__ == "__main__":
             chi=1,
             epsilon=0.05,
             fiducial_parameters=injection_parameters,
-            earth_rotation_time_delay = False,
-            earth_rotation_beam_patterns = False,
-            finite_size = False,
+            earth_rotation_time_delay = True,
+            earth_rotation_beam_patterns = True,
+            finite_size = True,
         )
         #pickle.dump(likelihood_RB, open(path_to_likelihood, "wb"))
     else:
@@ -300,9 +300,9 @@ if __name__ == "__main__":
             distance_marginalization=False,
             phase_marginalization=False,
             time_reference='geocent',
-            earth_rotation_time_delay=False,
-            earth_rotation_beam_patterns=False,
-            finite_size=False,
+            earth_rotation_time_delay=True,
+            earth_rotation_beam_patterns=True,
+            finite_size=True,
         )
 
     def _eval_one(params):

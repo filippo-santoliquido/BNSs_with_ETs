@@ -1,3 +1,6 @@
+import sys
+sys.path.insert(0, "/data03/santoliquido/BNSs_with_ETs/GIOTTO/Python") 
+
 from teobresums_wrapper import convert_to_teob_params, teobresums_spa_bilby_wrapper
 import bilby
 import numpy as np
@@ -9,18 +12,25 @@ def effect_comparison_plot():
     import matplotlib.pyplot as plt 
     # Set global Matplotlib settings for a clean look without grids
     # Set matplotlib to render LaTeX fonts
+    font_value = 20
     plt.rcParams.update({
         "mathtext.fontset" : "stix",
         "font.family" : "STIXGeneral",
-        "text.usetex": "true",
+        #"text.usetex": "true",
+        "axes.labelsize": font_value ,           # Font size for axis labels
+        "axes.titlesize": font_value ,           # Font size for titles
+        "font.size": font_value ,                # General font size
+        "legend.fontsize": font_value ,          # Font size for legend
+        "xtick.labelsize": font_value ,          # Font size for x-axis ticks
+        "ytick.labelsize": font_value ,          # Font size for y-axis ticks
     })
 
     colors = {
-        'psd': '#332288',
-        'full': '#DDCC77',
-        'lwa': '#AA4499',
-        'noearth': '#44AA99',
-        '22': '#88CCEE',
+        'psd': 'black',
+        'full': 'darkblue',
+        'lwa': '#CC79A7',
+        'noearth': '#8B1E3F',
+        '22': "#007A5E",
     }
     # priors = PriorDict({
     #     'mass_ratio': bilby.gw.prior.UniformInComponentsMassRatio(minimum=0.5, maximum=1, name='mass_ratio', latex_label='$q$', unit=None, boundary=None, equal_mass=False), 
@@ -45,7 +55,7 @@ def effect_comparison_plot():
     # })
 
     
-    minimum_frequency = 5.
+    minimum_frequency = 6.
     maximum_frequency = 4096
     sampling_frequency = maximum_frequency * 2
     reference_frequency = 5.
@@ -183,7 +193,7 @@ def effect_comparison_plot():
 
     ### Set up interferometers.  
     ### IFOs
-    detectors = 'Delta'
+    detectors = '2L_MisA'
     
     if detectors == 'Delta':
         ifo_list = ['ET-EMR']
@@ -217,9 +227,13 @@ def effect_comparison_plot():
         ifo.set_strain_data_from_frequency_domain_strain(
             h_full, start_time=start_time, frequency_array=freqs
         )
+        if detectors == '2L_MisA':
+            label_psd = 'ET-HF 15 km sensitivity'
+        elif detectors == 'Delta':
+            label_psd = 'ET-HF 10 km sensitivity'
         ax.plot(freqs,
             ifo.amplitude_spectral_density_array * np.sqrt(freqs),
-            color=colors['psd'], lw=1.0, label='ET-HF sensitivity')
+            color=colors['psd'], lw=1.0, label=label_psd)
     
         # ifo.set_strain_data_from_frequency_domain_strain(
         #     h, start_time=start_time, frequency_array=freqs
@@ -230,16 +244,16 @@ def effect_comparison_plot():
 
         ax_inset = ax.inset_axes(
             [0.75, 2/3, 0.25, 1/3],
-            xlim=(300, 320), ylim=(mean*0.9, mean*1.1),
-            xticklabels=[], yticklabels=[],
+            xlim=(300, 320), ylim=(mean*0.97, mean*1.12),
+            xticklabels=[],
         )
         f_idx = np.searchsorted(freqs, 20)
         mean = 2 * abs(h_full[f_idx]) * freqs[f_idx]
 
         ax_inset_2 = ax.inset_axes(
             [0.05, 2/3, 0.25, 1/3],
-            xlim=(20, 20.03), ylim=(mean*0.95, mean*1.08),
-            xticklabels=[], yticklabels=[],
+            xlim=(20, 20.03), ylim=(mean*0.97, mean*1.05),
+            xticklabels=[],
         )
 
         f_idx = np.searchsorted(freqs, 50)
@@ -247,8 +261,8 @@ def effect_comparison_plot():
         
         ax_inset_3 = ax.inset_axes(
             [0.4, 2/3, 0.25, 1/3],
-            xlim=(50, 50.2), ylim=(mean*0.96, mean*1.02),
-            xticklabels=[], yticklabels=[],
+            xlim=(50, 50.2), ylim=(mean*0.97, mean*1.04),
+            xticklabels=[],
         )
 
         for axs in [ax_inset, ax_inset_2, ax_inset_3]:
@@ -307,7 +321,7 @@ def effect_comparison_plot():
                         color=colors['noearth'],
                         ls=':',
                         lw=1,
-                        label='Without Earth rotation',
+                        label='No Earth rotation',
                         zorder=4)
         deph2 = np.unwrap(np.angle(h_norot/h_full)[::-1])[::-1]
         ax_phase.semilogx(freqs,
@@ -316,7 +330,7 @@ def effect_comparison_plot():
                     ls=':',
                     lw=1,
                     zorder=4,
-                    label='Without Earth rotation')
+                    label='No Earth rotation')
 
         h_lwa = ifo.get_detector_response_for_frequency_dependent_antenna_response(
             waveform_polarizations = waveform_polarizations,
@@ -336,14 +350,14 @@ def effect_comparison_plot():
                         color=colors['lwa'],
                         lw=1,
                         zorder=3,
-                        label='Long Wavelength approximation')
+                        label='Long wavelength approximation')
             
         deph = np.unwrap(np.angle(h_lwa/h_full)[::-1])[::-1]
         ax_phase.semilogx(freqs,
                     np.rad2deg(deph),
                     color=colors['lwa'],
                     lw=1,
-                    label='Long Wavelength approximation')
+                    label='Long wavelength approximation')
 
         h_22 = ifo.get_detector_response_for_frequency_dependent_antenna_response(
             waveform_polarizations = waveform_polarizations_22,
@@ -359,7 +373,17 @@ def effect_comparison_plot():
                         2 * abs(h_22) * freqs,
                         color=colors['22'],
                         ls='-.',
-                        label='$\ell m = 22$ only')
+                        label='$\ell = 2$ modes only')
+
+        for axs in [ax_inset, ax_inset_2, ax_inset_3]:
+            axs.set_xticks([], minor=True)
+            axs.set_xticks([], minor=False)
+            axs.yaxis.set_major_locator(ticker.MaxNLocator(3))
+            axs.tick_params(axis='y', labelsize=7)
+            sf = ticker.ScalarFormatter(useMathText=True)
+            sf.set_powerlimits((0, 0))          # force the ×10^n offset factoring
+            axs.yaxis.set_major_formatter(sf)
+            axs.yaxis.get_offset_text().set_fontsize(7)
         
         # deph3 = np.unwrap(np.angle(h_22/h_full)) % (2*np.pi)
         # ax_phase.semilogx(freqs,
@@ -372,8 +396,12 @@ def effect_comparison_plot():
         ax_phase.set_ylabel('Dephasing [deg]')
         ax_phase.set_ylim(-20, 20)
 
-        
-        ax.grid(True)
+        if ifo.name == 'ET_1L_IT':
+            title = '1L IT'
+        else:
+            print('title not specified')
+        ax.set_title(title)
+        ax.grid(False)
         ax.set_ylabel(r'Characteristic strain')
         ax_phase.set_xlabel(r'Frequency [Hz]')
         ax.legend(loc='lower left')
@@ -382,6 +410,7 @@ def effect_comparison_plot():
         ax.set_xlim(5, freqs[-1])
         ax.set_ylim(1e-24, 1e-21)
 
+    
 
         plt.savefig(f'{outdir}/{ifo.name}.png', dpi=300)
         # plt.show()

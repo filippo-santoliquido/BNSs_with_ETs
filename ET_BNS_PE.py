@@ -24,7 +24,7 @@ if __name__ == "__main__":
     # update version in outidr
     
     # Specify the output directory and the name of the simulation.
-    outdir = f"ET_{detectors}_v53"
+    outdir = f"ET_{detectors}_v61"
     label = "BNS"
     bilby.core.utils.setup_logger(outdir=outdir, label=label)
     
@@ -76,11 +76,11 @@ if __name__ == "__main__":
     
      
     minimum_frequency = 6
-    maximum_frequency = 512
+    maximum_frequency = 4096
     sampling_frequency = maximum_frequency * 2
     reference_frequency = 20
-    waveform_approximant = 'IMRPhenomXHM'
-    mode_array = [[2,2],[3,2],[3,3],[4,4]]
+    waveform_approximant = 'IMRPhenomXPHM'
+    mode_array = [[2,2],[2,1],[3,2],[3,3],[4,4]]
     logger.info(f"mode_array = {mode_array}")
 
     litle_extra_time = 400
@@ -280,6 +280,7 @@ if __name__ == "__main__":
                 frequency_array=frequencies
                 )
             ifo.minimum_frequency = minimum_frequency
+            ifo.maximum_frequency = maximum_frequency
     
         wfg = bilby.gw.WaveformGenerator(
             duration=duration,

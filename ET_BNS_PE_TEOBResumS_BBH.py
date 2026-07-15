@@ -24,11 +24,11 @@ if __name__ == "__main__":
     # Set up a random seed for result reproducibility.
     bilby.core.utils.random.seed(42)
 
-    detectors = '2L_MisA' # either '2L_MisA' or 'Delta'
+    detectors = 'Delta' # either '2L_MisA' or 'Delta'
     # update version in outidr
     
     # Specify the output directory and the name of the simulation.
-    outdir = f"ET_{detectors}_v50"
+    outdir = f"ET_{detectors}_v57"
     label = "BNS"
     bilby.core.utils.setup_logger(outdir=outdir, label=label)
     shutil.copy(__file__, pathlib.Path(outdir) / 'launch_script.py')
@@ -193,14 +193,14 @@ if __name__ == "__main__":
     for key in ["mass_1", "mass_2"]: #, "lambda_1", "lambda_2"]: We are not including tides
         priors.pop(key)
         
-    chirp_mass_min = injection_parameters["chirp_mass"] - 0.001
-    chirp_mass_max = injection_parameters["chirp_mass"] + 0.001
+    chirp_mass_min = injection_parameters["chirp_mass"] - 0.00001
+    chirp_mass_max = injection_parameters["chirp_mass"] + 0.00001
     
     priors["chirp_mass"] = bilby.core.prior.Uniform(name='chirp_mass', minimum=chirp_mass_min, maximum=chirp_mass_max, unit = 'M$_\odot$')
     priors["lambda_1"] = bilby.core.prior.DeltaFunction(name='lambda_1', peak=0.)
     priors["lambda_2"] = bilby.core.prior.DeltaFunction(name='lambda_2', peak=0.)
-    priors["mass_ratio"] = bilby.core.prior.Uniform(name='mass_ratio', minimum=0.5, maximum=1)
-    priors["luminosity_distance"] = bilby.gw.prior.UniformSourceFrame(minimum=25, maximum=4000.0, cosmology=cosmology,
+    priors["mass_ratio"] = bilby.core.prior.Uniform(name='mass_ratio', minimum=0.6, maximum=1)
+    priors["luminosity_distance"] = bilby.gw.prior.UniformSourceFrame(minimum=100, maximum=800.0, cosmology=cosmology,
                                                                       name='luminosity_distance', latex_label='$D_\mathrm{L}$',
                                                                       unit='Mpc', boundary=None)
     
@@ -250,24 +250,24 @@ if __name__ == "__main__":
     npool = 12
     
     
-    #sampler_kwargs = {
-    #    'stopping': 0.05,
-    #    'reset_flow': 20,
-    #    'proposal_plots': False,
-    #    'plot_posterior': True, 
-    #    'analytic_priors': True, 
-    #    'flow_config': {
-    #        'n_blocks': 10,
-    #        'n_layers': 4,
-    #        'n_neurons': 12*4,
-    #    },
-    #    'training_config': {
-    #        'patience': 25,
-    #        'max_epochs': 1000,
-    #    },
-    #    'volume_fraction': 0.97,
-    #    'flow_proposal_class': "gwflowproposal",
-    #}
+    sampler_kwargs = {
+        'stopping': 0.05,
+        'reset_flow': 20,
+        'proposal_plots': False,
+        'plot_posterior': True, 
+        'analytic_priors': True, 
+        'flow_config': {
+            'n_blocks': 10,
+            'n_layers': 4,
+            'n_neurons': 12*4,
+        },
+        'training_config': {
+            'patience': 25,
+            'max_epochs': 1000,
+        },
+        'volume_fraction': 0.97,
+        'flow_proposal_class': "gwflowproposal",
+    }
     
     # sampling
     result = bilby.run_sampler(
@@ -282,7 +282,8 @@ if __name__ == "__main__":
         outdir=outdir, 
         label=label,
         result_class=bilby.gw.result.CBCResult,
-        conversion_function=bilby.gw.conversion.generate_all_bns_parameters)
+        conversion_function=bilby.gw.conversion.generate_all_bns_parameters,
+        **sampler_kwargs)
     
     ### Make some plots
     # Make a corner plot.

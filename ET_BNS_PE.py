@@ -15,16 +15,36 @@ from copy import deepcopy
 from tqdm import tqdm
 import multiprocessing
 
+import argparse
+
 if __name__ == "__main__":
 
+    parser = argparse.ArgumentParser(description="ET BNS parameter estimation")
+    parser.add_argument("--detectors", type=str, required=True,
+                        choices=["Delta", "2L_MisA"],
+                        help="Detector configuration")
+    parser.add_argument("--luminosity-distance", type=float, required=True,
+                        help="Luminosity distance in Mpc")
+    parser.add_argument("--theta-jn", type=float, required=True,
+                        help="Inclination angle theta_jn in radians")
+    parser.add_argument("--ra", type=float, required=True,
+                        help="Right ascension in radians")
+    parser.add_argument("--dec", type=float, required=True,
+                        help="Declination in radians")
+    parser.add_argument("--outdir", type=str, required=True,
+                        help="Output directory name")
+    parser.add_argument("--npool", type=int, default=36,
+                        help="Number of parallel processes")
+    args = parser.parse_args()
+    
     # Set up a random seed for result reproducibility.
     bilby.core.utils.random.seed(42)
 
-    detectors = 'Delta' # either '2L_MisA' or 'Delta'
+    detectors = args.detectors # either '2L_MisA' or 'Delta'
     # update version in outidr
     
     # Specify the output directory and the name of the simulation.
-    outdir = f"ET_{detectors}_v61"
+    outdir = args.outdir
     label = "BNS"
     bilby.core.utils.setup_logger(outdir=outdir, label=label)
     
@@ -35,13 +55,13 @@ if __name__ == "__main__":
     injection_parameters = dict(
         mass_1_source = 1.48, #Msun # median of GW170817
         mass_2_source = 1.28, #Msun # median of GW170817
-        ra = 3.44616, #rad # median of GW170817
-        dec = -0.408084, #rad # median of GW170817
-        theta_jn = 0.3490658503988659, #rad # 20°, 40°, 60°, 90° in radians
+        ra = args.ra, #rad # median of GW170817
+        dec = args.dec, #rad # median of GW170817
+        theta_jn = args.theta_jn, #rad # 20°, 40°, 60°, 90° in radians
         psi = 1.57, #rad
         phase = 1.57, #rad
         geocent_time = 1187008882.4, #s # GW170817
-        luminosity_distance = 600, #Mpc #### If you change d_L check prior
+        luminosity_distance = args.luminosity_distance, #Mpc #### If you change d_L check prior
         chi_1 = 0.0029, # median of GW170817
         chi_2 = 0.0014, # median of GW170817
     )
@@ -236,12 +256,12 @@ if __name__ == "__main__":
             earth_rotation_beam_patterns = True,
             finite_size = True,
         )
-        #pickle.dump(likelihood_RB, open(path_to_likelihood, "wb"))
+        pickle.dump(likelihood_RB, open(path_to_likelihood, "wb"))
     else:
         likelihood_RB = pickle.load(open(path_to_likelihood, "rb"))
         logger.info(f"Uploaded pickled likelihood")
     
-    npool = 6
+    npool = args.npool
     
     # sampling
     result = bilby.run_sampler(

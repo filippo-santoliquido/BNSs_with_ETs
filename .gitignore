@@ -27,7 +27,9 @@ results.zip
 *.log
 
 *.csv
-
+*.py
+*.err
+*.out
 __pycache__/
 GIOTTO/
 data/

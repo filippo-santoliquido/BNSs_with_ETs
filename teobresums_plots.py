@@ -12,7 +12,7 @@ def effect_comparison_plot():
     import matplotlib.pyplot as plt 
     # Set global Matplotlib settings for a clean look without grids
     # Set matplotlib to render LaTeX fonts
-    font_value = 20
+    font_value = 15
     plt.rcParams.update({
         "mathtext.fontset" : "stix",
         "font.family" : "STIXGeneral",
@@ -20,7 +20,7 @@ def effect_comparison_plot():
         "axes.labelsize": font_value ,           # Font size for axis labels
         "axes.titlesize": font_value ,           # Font size for titles
         "font.size": font_value ,                # General font size
-        "legend.fontsize": font_value ,          # Font size for legend
+        "legend.fontsize": font_value / 1.3,          # Font size for legend
         "xtick.labelsize": font_value ,          # Font size for x-axis ticks
         "ytick.labelsize": font_value ,          # Font size for y-axis ticks
     })
@@ -350,14 +350,15 @@ def effect_comparison_plot():
                         color=colors['lwa'],
                         lw=1,
                         zorder=3,
-                        label='Long wavelength approximation')
+                        label='LWA')
             
         deph = np.unwrap(np.angle(h_lwa/h_full)[::-1])[::-1]
         ax_phase.semilogx(freqs,
                     np.rad2deg(deph),
                     color=colors['lwa'],
                     lw=1,
-                    label='Long wavelength approximation')
+                    label='LWA',
+                    zorder = 3)
 
         h_22 = ifo.get_detector_response_for_frequency_dependent_antenna_response(
             waveform_polarizations = waveform_polarizations_22,
@@ -374,6 +375,14 @@ def effect_comparison_plot():
                         color=colors['22'],
                         ls='-.',
                         label='$\ell = 2$ modes only')
+            
+        deph3 = np.unwrap(np.angle(h_22/h_full)[::-1])[::-1]
+        print(f'average dephasing for 22 mode = {np.average(np.rad2deg(deph3))}')
+        ax_phase.semilogx(freqs,
+                    np.rad2deg(deph3) - np.average(np.rad2deg(deph3)),
+                    color=colors['22'],
+                    ls = '-.',      
+                    label='$\ell = 2$ modes only')
 
         for axs in [ax_inset, ax_inset_2, ax_inset_3]:
             axs.set_xticks([], minor=True)
@@ -399,17 +408,17 @@ def effect_comparison_plot():
         if ifo.name == 'ET_1L_IT':
             title = '1L IT'
         else:
-            print('title not specified')
+            title = ifo.name
         ax.set_title(title)
         ax.grid(False)
         ax.set_ylabel(r'Characteristic strain')
         ax_phase.set_xlabel(r'Frequency [Hz]')
         ax.legend(loc='lower left')
-        ax_phase.legend(loc='best')
+        ax_phase.legend(loc='upper left')
         fig.tight_layout()
         ax.set_xlim(5, freqs[-1])
         ax.set_ylim(1e-24, 1e-21)
-
+        fig.align_ylabels([ax, ax_phase])
     
 
         plt.savefig(f'{outdir}/{ifo.name}.png', dpi=300)

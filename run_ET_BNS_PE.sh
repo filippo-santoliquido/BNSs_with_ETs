@@ -1,21 +1,23 @@
 #!/bin/bash
-#SBATCH --job-name=ET_BNS_test
+#SBATCH --job-name=Delta_40Mpc_Earth
 #SBATCH --partition=serial
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=36
+#SBATCH --cpus-per-task=18
 #SBATCH --mem-per-cpu=3G
 #SBATCH --time=4-00:00:00
 #SBATCH --output=/dev/null
 
+CONFIG=Delta
+
+OUTDIR=ET_${CONFIG}_v102
+mkdir -p ${OUTDIR}
+
 source ~/miniforge3/etc/profile.d/conda.sh
 conda activate bilby_xg
 
-OUTDIR=ET_Delta_v62
-mkdir -p ${OUTDIR}
-
 python ET_BNS_PE.py \
-    --detectors Delta \
-    --luminosity-distance 600 \
+    --detectors ${CONFIG} \
+    --luminosity-distance 40 \
     --theta-jn 0.3491 \
     --ra 3.4462 \
     --dec -0.4081 \

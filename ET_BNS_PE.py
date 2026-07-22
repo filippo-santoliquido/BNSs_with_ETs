@@ -31,6 +31,14 @@ if __name__ == "__main__":
                         help="Right ascension in radians")
     parser.add_argument("--dec", type=float, required=True,
                         help="Declination in radians")
+    parser.add_argument("--fsr", type=int, required=True,
+                        help="Finite-size detector response: 1 = full response, "
+                         "0 = long-wavelength approximation (LWA)")
+    parser.add_argument("--earth", type=int, required=True,
+                        help="Earth rotation over the signal duration: 1 = include, 0 = static detector")
+    parser.add_argument("--hom", type=int, required=True,
+                        help="Higher-order modes: 1 = [(2,2),(2,1),(3,2),(3,3),(4,4)], "
+                         "0 = (2,2) only")
     parser.add_argument("--outdir", type=str, required=True,
                         help="Output directory name")
     parser.add_argument("--npool", type=int, default=36,
@@ -100,7 +108,10 @@ if __name__ == "__main__":
     sampling_frequency = maximum_frequency * 2
     reference_frequency = 20
     waveform_approximant = 'IMRPhenomXPHM'
-    mode_array = [[2,2],[2,1],[3,2],[3,3],[4,4]]
+    if args.hom == 1:
+        mode_array = [[2,2],[2,1],[3,2],[3,3],[4,4]]
+    elif args.hom == 0:
+        mode_array = [[2,2]]
     logger.info(f"mode_array = {mode_array}")
 
     litle_extra_time = 400
@@ -252,9 +263,9 @@ if __name__ == "__main__":
             chi=1,
             epsilon=0.05,
             fiducial_parameters=injection_parameters,
-            earth_rotation_time_delay = True,
-            earth_rotation_beam_patterns = True,
-            finite_size = True,
+            earth_rotation_time_delay = args.earth,
+            earth_rotation_beam_patterns = args.earth,
+            finite_size = args.fsr,
         )
         pickle.dump(likelihood_RB, open(path_to_likelihood, "wb"))
     else:
@@ -284,69 +295,73 @@ if __name__ == "__main__":
     
     # Make a sky map
     result.plot_skymap(maxpts=2_000, jobs=5)
-    
-    ### Tests
-    logger.info(f"Evaluating correct likelihood for a subset of posterior samples")
 
-    def _init_worker():
-        global _likelihood
-        ifos = bilby.gw.detector.InterferometerList(ifo_list)
-        for data_filename, ifo in zip(data_filenames, ifos):
-            data = pd.read_csv(data_filename, sep = ' ', names = ['f', 'real_h(f)', 'imag_h(f)'], skiprows=1)
-            strain = data['real_h(f)'] + 1j * data['imag_h(f)']
-            ifo.set_strain_data_from_frequency_domain_strain(
-                strain,
-                start_time=start_time,
-                frequency_array=frequencies
-                )
-            ifo.minimum_frequency = minimum_frequency
-            ifo.maximum_frequency = maximum_frequency
-    
-        wfg = bilby.gw.WaveformGenerator(
-            duration=duration,
-            sampling_frequency=sampling_frequency,
-            frequency_domain_source_model=bilby.gw.source.lal_binary_black_hole_individual_modes,
-            parameter_conversion=bilby.gw.conversion.convert_to_lal_binary_black_hole_parameters,
-            waveform_arguments=dict(
-                waveform_approximant=waveform_approximant,
-                reference_frequency=reference_frequency,
-                minimum_frequency=minimum_frequency,
-                mode_array=mode_array
-            )
-        )
-        _likelihood = bilby.gw.likelihood.GravitationalWaveTransientNextGeneration(
-            interferometers=ifos,
-            waveform_generator=wfg,
-            priors=priors,
-            distance_marginalization=False,
-            phase_marginalization=False,
-            time_reference='geocent',
-            earth_rotation_time_delay=True,
-            earth_rotation_beam_patterns=True,
-            finite_size=True,
-        )
-
-    def _eval_one(params):
-        global _likelihood
-        converted, _ = _likelihood.waveform_generator.parameter_conversion(params)
-        _likelihood.parameters.update(deepcopy(converted))
-        return _likelihood.log_likelihood()
-    
-    result_subset = deepcopy(result)
-    result_subset.posterior = result.posterior.sample(n=500, random_state=42).reset_index(drop=True)
-    param_records = result_subset.posterior.to_dict(orient="records")
-    n = len(param_records)
-    
-    with multiprocessing.Pool(processes=npool, initializer=_init_worker) as pool:
-        new_lnl = list(tqdm(
-            pool.imap(_eval_one, param_records, chunksize=max(1, n // npool)),
-            total=n,
-            desc="Computing likelihoods"
-        ))
-    
-    new_lnl = np.array(new_lnl)
-    result_subset.posterior['log_likelihood_new'] = new_lnl
-    
     save_path = f"{outdir}/{label}_reweight_result_subset.json"
-    result_subset.save_to_file(filename=save_path)
-    logger.info(f"Samples saved to {save_path}.")
+    if os.path.exists(save_path):
+        logger.info(f"Reweight result already exists at {save_path}, skipping exact likelihood evaluation.")
+    else:
+        ### Tests
+        logger.info(f"Evaluating correct likelihood for a subset of posterior samples")
+
+        def _init_worker():
+            global _likelihood
+            ifos = bilby.gw.detector.InterferometerList(ifo_list)
+            for data_filename, ifo in zip(data_filenames, ifos):
+                data = pd.read_csv(data_filename, sep = ' ', names = ['f', 'real_h(f)', 'imag_h(f)'], skiprows=1)
+                strain = data['real_h(f)'] + 1j * data['imag_h(f)']
+                ifo.set_strain_data_from_frequency_domain_strain(
+                    strain,
+                    start_time=start_time,
+                    frequency_array=frequencies
+                    )
+                ifo.minimum_frequency = minimum_frequency
+                ifo.maximum_frequency = maximum_frequency
+        
+            wfg = bilby.gw.WaveformGenerator(
+                duration=duration,
+                sampling_frequency=sampling_frequency,
+                frequency_domain_source_model=bilby.gw.source.lal_binary_black_hole_individual_modes,
+                parameter_conversion=bilby.gw.conversion.convert_to_lal_binary_black_hole_parameters,
+                waveform_arguments=dict(
+                    waveform_approximant=waveform_approximant,
+                    reference_frequency=reference_frequency,
+                    minimum_frequency=minimum_frequency,
+                    mode_array=mode_array
+                )
+            )
+            _likelihood = bilby.gw.likelihood.GravitationalWaveTransientNextGeneration(
+                interferometers=ifos,
+                waveform_generator=wfg,
+                priors=priors,
+                distance_marginalization=False,
+                phase_marginalization=False,
+                time_reference='geocent',
+                earth_rotation_time_delay=args.earth,
+                earth_rotation_beam_patterns=args.earth,
+                finite_size=args.fsr,
+            )
+    
+        def _eval_one(params):
+            global _likelihood
+            converted, _ = _likelihood.waveform_generator.parameter_conversion(params)
+            _likelihood.parameters.update(deepcopy(converted))
+            return _likelihood.log_likelihood()
+        
+        result_subset = deepcopy(result)
+        result_subset.posterior = result.posterior.sample(n=500, random_state=42).reset_index(drop=True)
+        param_records = result_subset.posterior.to_dict(orient="records")
+        n = len(param_records)
+    
+        processes = 6
+        with multiprocessing.Pool(processes=processes, initializer=_init_worker) as pool:
+            new_lnl = list(tqdm(
+                pool.imap(_eval_one, param_records, chunksize=1),
+                total=n,
+                desc="Computing likelihoods"
+            ))
+        
+        new_lnl = np.array(new_lnl)
+        result_subset.posterior['log_likelihood_new'] = new_lnl
+        
+        result_subset.save_to_file(filename=save_path)
+        logger.info(f"Samples saved to {save_path}.")

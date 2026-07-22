@@ -58,18 +58,8 @@ def effect_comparison_plot():
     minimum_frequency = 6.
     maximum_frequency = 4096
     sampling_frequency = maximum_frequency * 2
-    reference_frequency = 5.
-    # waveform_approximant = 'TEOBResumSPA'
-    waveform_approximant = 'IMRPhenomXPHM'
-    mode_array = [
-        [2,2], 
-        [2,1], 
-        [3,1],
-        [3,2],
-        [3,3],
-        [4,4]
-    ]
-
+    waveform_approximant = 'TEOBResumSPA'
+    #waveform_approximant = 'IMRPhenomXPHM'
 
     # np.random.seed(141)
     # params = priors.sample() | {
@@ -110,17 +100,34 @@ def effect_comparison_plot():
     #     injection_parameters.pop(key, None)
     
     start_time = 0.
-    
-    waveform_generator = bilby.gw.WaveformGenerator(
-        duration=duration, 
-        sampling_frequency=sampling_frequency,
-        frequency_domain_source_model=teobresums_spa_bilby_wrapper,
-        parameter_conversion=convert_to_teob_params,
-        waveform_arguments=dict(waveform_approximant='TEOBResumSPA',
-                                reference_frequency=reference_frequency,
-                                minimum_frequency=minimum_frequency,
-                                mode_array=mode_array))
 
+    if waveform_approximant=='TEOBResumSPA':
+        #mode_array = [[2,2],[2,1],[3,1],[3,2],[3,3],[4,4]]
+        mode_array = [[2,2],[2,1],[3,2],[3,3],[4,4]]
+        reference_frequency = 5.
+        waveform_generator = bilby.gw.WaveformGenerator(
+            duration=duration, 
+             sampling_frequency=sampling_frequency,
+             frequency_domain_source_model=teobresums_spa_bilby_wrapper,
+             parameter_conversion=convert_to_teob_params,
+            waveform_arguments=dict(waveform_approximant=waveform_approximant,
+                                    reference_frequency=reference_frequency,
+                                    minimum_frequency=minimum_frequency,
+                                    mode_array=mode_array))
+
+
+    elif waveform_approximant=='IMRPhenomXPHM':
+        mode_array = [[2,2],[2,1],[3,2],[3,3],[4,4]]
+        reference_frequency = 20.
+        waveform_generator = bilby.gw.WaveformGenerator(
+            duration=duration, 
+             sampling_frequency=sampling_frequency,
+             frequency_domain_source_model=bilby.gw.source.lal_binary_black_hole_individual_modes,
+             parameter_conversion=bilby.gw.conversion.convert_to_lal_binary_black_hole_parameters,
+             waveform_arguments=dict(waveform_approximant=waveform_approximant,
+                                     reference_frequency=reference_frequency,
+                                     minimum_frequency=minimum_frequency,
+                                     mode_array=mode_array))
 
     freqs = np.sort(np.unique(
         np.concatenate((
@@ -130,34 +137,26 @@ def effect_comparison_plot():
         ))
     ))
     waveform_generator.frequency_array = freqs
-
-    # waveform_generator = bilby.gw.WaveformGenerator(
-    #     duration=duration, 
-    #     sampling_frequency=sampling_frequency,
-    #     frequency_domain_source_model=bilby.gw.source.lal_binary_black_hole_individual_modes,
-    #     parameter_conversion=bilby.gw.conversion.convert_to_lal_binary_black_hole_parameters,
-    #     waveform_arguments=dict(waveform_approximant=waveform_approximant,
-    #                             reference_frequency=reference_frequency,
-    #                             minimum_frequency=minimum_frequency,
-    #                             mode_array=mode_array))
-    
-    # freqs = waveform_generator.frequency_array
     
     injection_parameters = dict(
         mass_1_source = 1.48, #Msun # median of GW170817
         mass_2_source = 1.28, #Msun # median of GW170817
         ra = 3.44616, #rad # median of GW170817
         dec = -0.408084, #rad # median of GW170817
-        theta_jn = 1.3490658503988659, #rad
+        theta_jn = 0.3490658503988659, #rad
         psi = 1.57, #rad
         phase = 1.57, #rad
         geocent_time = 1187008882.4, #s # GW170817
-        luminosity_distance = 400., #Mpc
+        luminosity_distance = 600., #Mpc
         chi_1 = 0.0029, # median of GW170817
         chi_2 = 0.0014, # median of GW170817
-        lambda_1 = 300.,
-        lambda_2 = 300.,
     )
+
+    if waveform_approximant == 'TEOBResumSPA':
+        injection_parameters['lambda_1'] = 0.
+        injection_parameters['lambda_2'] = 0.
+        #injection_parameters['lambda_1'] = 300.
+        #injection_parameters['lambda_2'] = 300.
     
     injection_parameters['mass_ratio'] = bilby.gw.conversion.component_masses_to_mass_ratio(injection_parameters['mass_1_source'], injection_parameters['mass_2_source'])
     
@@ -413,11 +412,11 @@ def effect_comparison_plot():
         ax.grid(False)
         ax.set_ylabel(r'Characteristic strain')
         ax_phase.set_xlabel(r'Frequency [Hz]')
-        ax.legend(loc='lower left')
-        ax_phase.legend(loc='upper left')
+        ax.legend(loc='lower left', ncols = 2)
+        ax_phase.legend(loc='upper left', ncols = 3)
         fig.tight_layout()
         ax.set_xlim(5, freqs[-1])
-        ax.set_ylim(1e-24, 1e-21)
+        ax.set_ylim(2e-24, 2e-21)
         fig.align_ylabels([ax, ax_phase])
     
 

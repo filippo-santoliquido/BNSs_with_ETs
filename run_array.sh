@@ -11,7 +11,7 @@ source ~/miniforge3/etc/profile.d/conda.sh
 conda activate bilby_xg
 
 LINE=$(sed -n "${SLURM_ARRAY_TASK_ID}p" params.txt)
-read OUTDIR DETECTORS DL THETA_JN RA DEC FSR EARTH HOM <<< "${LINE}"
+read OUTDIR DETECTORS DL THETA_JN RA DEC FSR EARTH HOM ASD<<< "${LINE}"
 
 if [ -f "${OUTDIR}/BNS_reweight_result_subset.json" ]; then
     exit 0
@@ -28,5 +28,6 @@ python ET_BNS_PE.py \
     --fsr ${FSR} \
     --earth ${EARTH} \
     --hom ${HOM} \
+    --asd ${ASD} \
     --outdir ${OUTDIR} \
     --npool ${SLURM_CPUS_PER_TASK} > ${OUTDIR}/${SLURM_JOB_ID}.log 2>&1

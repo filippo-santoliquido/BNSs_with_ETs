@@ -39,6 +39,9 @@ if __name__ == "__main__":
     parser.add_argument("--hom", type=int, required=True,
                         help="Higher-order modes: 1 = [(2,2),(2,1),(3,2),(3,3),(4,4)], "
                          "0 = (2,2) only")
+    parser.add_argument("--asd", type=str, required=True, choices=["HF", "HFLF"],
+                        help=("ASD model to use. 'HF': high-frequency ASD only (sets f_min = 6 Hz). "
+                            "'HFLF': high- and low-frequency ASD (sets f_min = 3 Hz)."),)
     parser.add_argument("--outdir", type=str, required=True,
                         help="Output directory name")
     parser.add_argument("--npool", type=int, default=36,
@@ -50,6 +53,8 @@ if __name__ == "__main__":
 
     detectors = args.detectors # either '2L_MisA' or 'Delta'
     # update version in outidr
+
+    logger.info(f"Using bilby from {bilby.__file__}")
     
     # Specify the output directory and the name of the simulation.
     outdir = args.outdir
@@ -74,19 +79,20 @@ if __name__ == "__main__":
         chi_2 = 0.0014, # median of GW170817
     )
 
+    # --> TO BE REMOVED
     # update sky position
-    update_sky_position = False
-    if update_sky_position:
-        sky_positions = pd.read_csv('random_sky_positions.txt', sep="\t")
-        v = 9
-        injection_parameters['ra']  = sky_positions['ra'].iloc[v]
-        injection_parameters['dec'] = sky_positions['dec'].iloc[v]
+    #update_sky_position = False
+    #if update_sky_position:
+    #    sky_positions = pd.read_csv('random_sky_positions.txt', sep="\t")
+    #    v = 9
+    #    injection_parameters['ra']  = sky_positions['ra'].iloc[v]
+    #    injection_parameters['dec'] = sky_positions['dec'].iloc[v]
 
     # update polarization and phase 
-    update_polarization_and_phase = False
-    if update_polarization_and_phase:
-        injection_parameters['psi']  = 2.212 # same as in Baral+25 (Table 1)
-        injection_parameters['phase'] = 5.180 # same as in Baral+25 (Table 1)
+    #update_polarization_and_phase = False
+    #if update_polarization_and_phase:
+    #    injection_parameters['psi']  = 2.212 # same as in Baral+25 (Table 1)
+    #    injection_parameters['phase'] = 5.180 # same as in Baral+25 (Table 1)
     
     
     injection_parameters['mass_ratio'] = bilby.gw.conversion.component_masses_to_mass_ratio(injection_parameters['mass_1_source'], injection_parameters['mass_2_source'])
@@ -102,8 +108,12 @@ if __name__ == "__main__":
     
     injection_parameters['chirp_mass'] = bilby.gw.conversion.component_masses_to_chirp_mass(injection_parameters['mass_1'], injection_parameters['mass_2'])
     
-     
-    minimum_frequency = 6
+    if args.asd == 'HF':
+        minimum_frequency = 6
+        little_extra_time = 512
+    elif args.asd == 'HFLF':
+        minimum_frequency = 3
+        little_extra_time = 2048
     maximum_frequency = 4096
     sampling_frequency = maximum_frequency * 2
     reference_frequency = 20
@@ -114,15 +124,14 @@ if __name__ == "__main__":
         mode_array = [[2,2]]
     logger.info(f"mode_array = {mode_array}")
 
-    litle_extra_time = 400
     duration = bilby.gw.detector.get_safe_signal_duration(mass_1 = injection_parameters['mass_1'], 
                                                           mass_2 = injection_parameters['mass_2'], 
                                                           a_1 = np.abs(injection_parameters['chi_1']),
                                                           a_2 = np.abs(injection_parameters['chi_2']), 
                                                           tilt_1 = np.arccos(np.sign(injection_parameters['chi_1'])), 
                                                           tilt_2 = np.arccos(np.sign(injection_parameters['chi_2'])), 
-                                                          flow=minimum_frequency) + litle_extra_time
-    logger.info(f"Source duration = {duration} s + {litle_extra_time} s")
+                                                          flow=minimum_frequency) + little_extra_time
+    logger.info(f"Source duration = {duration} s (incl. {little_extra_time} s padding)")
     
     for key in ['total_mass', 'mass_1', 'mass_1_source', 'mass_2', 'mass_2_source']:
         injection_parameters.pop(key, None)
@@ -151,7 +160,9 @@ if __name__ == "__main__":
         data_filenames.append(f"{outdir}/{ifo.name}_frequency_domain_data.dat")
         # uncomment to use CoBA High-Frequency PSD
         #ifo.power_spectral_density = bilby.gw.detector.PowerSpectralDensity(psd_file='bilby-x-g/bilby/gw/detector/noise_curves/ET_10_HF_psd.txt')
-    
+        if args.asd == 'HFLF':
+            ifo.power_spectral_density = bilby.gw.detector.PowerSpectralDensity(
+                psd_file=f"psd_et_{int(ifo.length)}km_tf_baseline.txt")
     frequencies = waveform_generator.frequency_array
     
     if all(os.path.exists(f) for f in data_filenames):
@@ -196,7 +207,7 @@ if __name__ == "__main__":
                 h, start_time=start_time, frequency_array=frequencies
             )
 
-        logger.info(f"Saving data")
+        logger.info("Saving data")
         ifos.save_data(outdir)
 
     network_snr = 0
@@ -212,7 +223,11 @@ if __name__ == "__main__":
 
         plot_data_file = f"{outdir}/{ifo.name}_{label}_frequency_domain_data.png"
         if not os.path.exists(plot_data_file):
-            ifo.plot_data(signal=ifo.frequency_domain_strain, outdir=outdir, label=label)
+            if args.asd == 'HF':
+                ifo.plot_data(signal=ifo.frequency_domain_strain, outdir=outdir, label=label)
+            elif args.asd == 'HFLF':
+                logger.info(f"Skipping data plot for {ifo.name}: "
+                    f"{len(frequencies):,} frequency points is too many to render")
         
     logger.info(f"Network optimal SNR is {np.sqrt(network_snr):.1f}.")
     
@@ -224,10 +239,10 @@ if __name__ == "__main__":
     chirp_mass_min = injection_parameters["chirp_mass"] - 0.001
     chirp_mass_max = injection_parameters["chirp_mass"] + 0.001
     
-    priors["chirp_mass"] = bilby.core.prior.Uniform(name='chirp_mass', minimum=chirp_mass_min, maximum=chirp_mass_max, unit = 'M$_\odot$')
+    priors["chirp_mass"] = bilby.core.prior.Uniform(name='chirp_mass', minimum=chirp_mass_min, maximum=chirp_mass_max, unit = r'M$_\odot$')
     priors["mass_ratio"] = bilby.core.prior.Uniform(name='mass_ratio', minimum=0.5, maximum=1)
     priors["luminosity_distance"] = bilby.gw.prior.UniformSourceFrame(minimum=25, maximum=4000.0, cosmology=cosmology,
-                                                                      name='luminosity_distance', latex_label='$D_\mathrm{L}$',
+                                                                      name='luminosity_distance', latex_label=r'$D_\mathrm{L}$',
                                                                       unit='Mpc', boundary=None)
     
     priors["chi_1"] = bilby.gw.prior.AlignedSpin(name='chi_1', a_prior=bilby.core.prior.Uniform(minimum=0, maximum=0.05))
@@ -235,7 +250,7 @@ if __name__ == "__main__":
 
     priors['geocent_time'] = bilby.core.prior.Uniform(minimum=injection_parameters['geocent_time'] - 0.1,
                                                       maximum=injection_parameters['geocent_time'] + 0.1,
-                                                      name='geocent_time', latex_label='$t_{\mathrm{geocent}}$', unit='$s$')
+                                                      name='geocent_time', latex_label=r'$t_{\mathrm{geocent}}$', unit='$s$')
     priors['fiducial'] = 0 #If fiducial=0, waveform evaluated at waveform_kwargs[“frequency_bin_edges”] is returned.
 
     logger.info(f'validate_prior = {priors.validate_prior(duration, minimum_frequency)}')
@@ -270,7 +285,7 @@ if __name__ == "__main__":
         pickle.dump(likelihood_RB, open(path_to_likelihood, "wb"))
     else:
         likelihood_RB = pickle.load(open(path_to_likelihood, "rb"))
-        logger.info(f"Uploaded pickled likelihood")
+        logger.info("Loaded pickled likelihood")
     
     npool = args.npool
     
@@ -309,6 +324,9 @@ if __name__ == "__main__":
             for data_filename, ifo in zip(data_filenames, ifos):
                 data = pd.read_csv(data_filename, sep = ' ', names = ['f', 'real_h(f)', 'imag_h(f)'], skiprows=1)
                 strain = data['real_h(f)'] + 1j * data['imag_h(f)']
+                if args.asd == 'HFLF':
+                    ifo.power_spectral_density = bilby.gw.detector.PowerSpectralDensity(
+                        psd_file=f"psd_et_{int(ifo.length)}km_tf_baseline.txt")
                 ifo.set_strain_data_from_frequency_domain_strain(
                     strain,
                     start_time=start_time,
@@ -352,7 +370,7 @@ if __name__ == "__main__":
         param_records = result_subset.posterior.to_dict(orient="records")
         n = len(param_records)
     
-        processes = 6
+        processes = 6 if args.asd == 'HF' else 1
         with multiprocessing.Pool(processes=processes, initializer=_init_worker) as pool:
             new_lnl = list(tqdm(
                 pool.imap(_eval_one, param_records, chunksize=1),

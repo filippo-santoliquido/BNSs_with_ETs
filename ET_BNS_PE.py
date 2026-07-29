@@ -110,7 +110,7 @@ if __name__ == "__main__":
     
     if args.asd == 'HF':
         minimum_frequency = 6
-        little_extra_time = 512
+        little_extra_time = 400
     elif args.asd == 'HFLF':
         minimum_frequency = 3
         little_extra_time = 2048

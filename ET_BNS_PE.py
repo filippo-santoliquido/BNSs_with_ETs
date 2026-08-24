@@ -14,7 +14,7 @@ import pickle
 from copy import deepcopy
 from tqdm import tqdm
 import multiprocessing
-
+import glob
 import argparse
 
 if __name__ == "__main__":
@@ -369,17 +369,50 @@ if __name__ == "__main__":
         result_subset.posterior = result.posterior.sample(n=500, random_state=42).reset_index(drop=True)
         param_records = result_subset.posterior.to_dict(orient="records")
         n = len(param_records)
+
+        cache_dir = os.path.join(outdir, "reweight_cache")
+        os.makedirs(cache_dir, exist_ok=True)
+
+        def _cache_path(i):
+            return os.path.join(cache_dir, f"lnl_{i:05d}.npy")
+
+        def _eval_and_cache(task):
+            i, params = task
+            cp = _cache_path(i)
+            if os.path.exists(cp):
+                return i
+            lnl = _eval_one(params)
+            tmp = f"{cp}.tmp.{os.getpid()}"
+            with open(tmp, "wb") as fh:
+                np.save(fh, np.asarray(lnl, dtype=float))
+            os.replace(tmp, cp)
+            return i
+
+        tasks = list(enumerate(param_records))
+        done = set()
+        for p in glob.glob(os.path.join(cache_dir, "lnl_*.npy")):
+            try:
+                done.add(int(os.path.basename(p)[4:-4]))
+            except ValueError:
+                pass
+        todo = [t for t in tasks if t[0] not in done]
+        logger.info(f"Reweight resume: {len(done)}/{n} already cached, {len(todo)} to compute")
     
         processes = 6 if args.asd == 'HF' else 1
-        with multiprocessing.Pool(processes=processes, initializer=_init_worker) as pool:
-            new_lnl = list(tqdm(
-                pool.imap(_eval_one, param_records, chunksize=1),
-                total=n,
-                desc="Computing likelihoods"
-            ))
+        if todo:
+            with multiprocessing.Pool(processes=processes, initializer=_init_worker) as pool:
+                for _ in tqdm(pool.imap_unordered(_eval_and_cache, todo, chunksize=1),
+                              total=n, initial=len(done), desc="Computing likelihoods"):
+                    pass
         
-        new_lnl = np.array(new_lnl)
-        result_subset.posterior['log_likelihood_new'] = new_lnl
-        
-        result_subset.save_to_file(filename=save_path)
-        logger.info(f"Samples saved to {save_path}.")
+        cached = [i for i, _ in tasks if os.path.exists(_cache_path(i))]
+        if len(cached) < n:
+            logger.warning(f"Only {len(cached)}/{n} evaluations cached - interrupted again. "
+                           f"Re-run to finish; not writing {save_path} yet.")
+        else:
+            new_lnl = np.array([float(np.load(_cache_path(i))) for i in range(n)])
+            result_subset.posterior['log_likelihood_new'] = new_lnl
+            result_subset.save_to_file(filename=save_path)
+            logger.info(f"Samples saved to {save_path}.")
+            for i in range(n):
+                os.remove(_cache_path(i))

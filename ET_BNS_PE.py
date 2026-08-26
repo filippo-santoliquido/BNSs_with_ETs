@@ -46,6 +46,15 @@ if __name__ == "__main__":
                         help="Output directory name")
     parser.add_argument("--npool", type=int, default=36,
                         help="Number of parallel processes")
+    parser.add_argument("--sampler-preset", type=str, default=None,
+                    choices=["gwprop", "augment"],
+                    help="Optional nessai settings variant. If omitted, the "
+                         "sampler is configured exactly as in the original script.")
+    parser.add_argument("--data-dir", type=str, default=None,
+                    help="Read pre-generated frequency-domain data from here "
+                         "(read-only). Defaults to --outdir.")
+    parser.add_argument("--nlive", type=int, default=2500,
+                    help="Number of live points. Defaults to 2500")
     args = parser.parse_args()
     
     # Set up a random seed for result reproducibility.
@@ -156,8 +165,9 @@ if __name__ == "__main__":
         ifo_list = ['ET_1L_IT','ET_1L_DE']
     ifos = bilby.gw.detector.InterferometerList(ifo_list)
     data_filenames = []
+    data_dir = args.data_dir or outdir
     for ifo in ifos:
-        data_filenames.append(f"{outdir}/{ifo.name}_frequency_domain_data.dat")
+        data_filenames.append(f"{data_dir}/{ifo.name}_frequency_domain_data.dat")
         # uncomment to use CoBA High-Frequency PSD
         #ifo.power_spectral_density = bilby.gw.detector.PowerSpectralDensity(psd_file='bilby-x-g/bilby/gw/detector/noise_curves/ET_10_HF_psd.txt')
         if args.asd == 'HFLF':
@@ -288,21 +298,27 @@ if __name__ == "__main__":
         logger.info("Loaded pickled likelihood")
     
     npool = args.npool
+
+    sampler_kwargs = {}
+    if args.sampler_preset == "gwprop":
+        sampler_kwargs = dict(flow_proposal_class="gwflowproposal", reset_flow=8)
+    elif args.sampler_preset == "augment":
+        sampler_kwargs = dict(flow_proposal_class="augmentedflowproposal",
+                              augment_dims=2, reset_flow=8)
     
     # sampling
     result = bilby.run_sampler(
         likelihood=likelihood_RB, 
         priors=priors, 
         sampler='nessai', 
-        #use_ratio=True,
-        #volume_fraction=0.98,
-        nlive=2_500, 
+        nlive=args.nlive, 
         npool=npool,
         injection_parameters=injection_parameters,
         outdir=outdir, 
         label=label,
         result_class=bilby.gw.result.CBCResult,
-        conversion_function=bilby.gw.conversion.generate_all_bbh_parameters)
+        conversion_function=bilby.gw.conversion.generate_all_bbh_parameters,
+        **sampler_kwargs)
     
     ### Make some plots
     # Make a corner plot.

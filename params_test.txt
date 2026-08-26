@@ -1,0 +1,5 @@
+ET_Delta_v72  Delta  200  0.3491  3.4462  -0.4081  1  1  1 HF
+ET_Delta_v73  Delta  400  0.3491  3.4462  -0.4081  1  1  1 HF
+ET_Delta_v99  Delta  40  0.3491  3.4462  -0.4081  0  1  1 HF
+ET_Delta_v100  Delta  40  0.3491  3.4462  -0.4081  1  0  1 HF
+ET_Delta_v101  Delta  40  0.3491  3.4462  -0.4081  1  1  0 HF

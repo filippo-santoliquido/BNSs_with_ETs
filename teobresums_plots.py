@@ -243,7 +243,7 @@ def effect_comparison_plot():
 
         ax_inset = ax.inset_axes(
             [0.75, 2/3, 0.25, 1/3],
-            xlim=(300, 320), ylim=(mean*0.97, mean*1.12),
+            xlim=(300, 320), ylim=(mean*0.98, mean*1.10),
             xticklabels=[],
         )
         f_idx = np.searchsorted(freqs, 20)
@@ -251,7 +251,7 @@ def effect_comparison_plot():
 
         ax_inset_2 = ax.inset_axes(
             [0.05, 2/3, 0.25, 1/3],
-            xlim=(20, 20.03), ylim=(mean*0.97, mean*1.05),
+            xlim=(20, 20.03), ylim=(mean*0.99, mean*1.01),
             xticklabels=[],
         )
 
@@ -260,7 +260,7 @@ def effect_comparison_plot():
         
         ax_inset_3 = ax.inset_axes(
             [0.4, 2/3, 0.25, 1/3],
-            xlim=(50, 50.2), ylim=(mean*0.97, mean*1.04),
+            xlim=(50, 50.2), ylim=(mean*0.99, mean*1.01),
             xticklabels=[],
         )
 

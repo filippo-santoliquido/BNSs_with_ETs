@@ -50,9 +50,9 @@ minimum_frequency = 6
 maximum_frequency = 4096
 sampling_frequency = maximum_frequency * 2
 reference_frequency = 20
-waveform_approximant = 'IMRPhenomXHM'
+waveform_approximant = 'IMRPhenomXPHM'
 mode_array = [[2, 2], [3, 2], [3, 3], [4, 4]]
-litle_extra_time = 400
+little_extra_time = 400
 
 
 # ----------------------------------------------------------------------------
@@ -171,7 +171,7 @@ if __name__ == "__main__":
         a_2=np.abs(base['chi_2']),
         tilt_1=np.arccos(np.sign(base['chi_1'])),
         tilt_2=np.arccos(np.sign(base['chi_2'])),
-        flow=minimum_frequency) + litle_extra_time
+        flow=minimum_frequency) + little_extra_time
     logger.info(f"Source duration = {duration} s")
 
     for key in ['mass_1', 'mass_1_source', 'mass_2', 'mass_2_source']:

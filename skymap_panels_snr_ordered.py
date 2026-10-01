@@ -40,9 +40,12 @@ plt.rcParams.update({
 # ----------------------------------------------------------------------
 # Configuration
 # ----------------------------------------------------------------------
-versions   = np.arange(36, 46)   # v36..v45 -> exactly 10 events
-print(f'versions = {versions}')
-order_by   = '2L'         # sort panels by this SNR: '2L', 'Delta', or 'mean'
+SET1 = np.arange(79, 89)   # v79..v88 -> 10 events (order is derived from THIS set)
+SET2 = np.arange(89, 99)   # v89..v98 -> 10 events (same injections, theta_jn = 60 deg)
+OFFSET = 10                # pairing: v(k) in SET1 <-> v(k+OFFSET) in SET2
+
+SHARED_COLORBAR = True     # True -> one SNR scale (norm) shared by both figures
+order_by   = '2L'          # sort SET1 panels by this SNR: '2L', 'Delta', or 'mean'
 projection = 'geo degrees mollweide'   # geographic frame -> continents + obstime
 ncols, nrows = 2, 5
 nslots = ncols * nrows
@@ -144,47 +147,6 @@ def load_injection(version):
                 print(f'could not read injection from {fpath}: {e}')
     return None
 
-# ----------------------------------------------------------------------
-# Probe availability per (version, config)
-# A config is plottable only if BOTH its SNR and its FITS exist.
-# ----------------------------------------------------------------------
-snr, avail = {}, {}
-for v in versions:
-    snr[v], avail[v] = {}, {}
-    for c in ('2L', 'Delta'):
-        s = read_snr(v, c)
-        fits_ok = os.path.exists(f'{DIRS[c]}_v{v}/BNS_skymap.fits')
-        snr[v][c]   = s
-        avail[v][c] = (s is not None) and fits_ok
-
-ready   = [v for v in versions if avail[v]['2L'] or avail[v]['Delta']]
-skipped = [v for v in versions if v not in ready]
-if skipped:
-    which = ', '.join(f'v{v}' for v in skipped)
-    print(f'Not ready yet, so leaving them out: {which}')
-partial = [v for v in ready if not (avail[v]['2L'] and avail[v]['Delta'])]
-if partial:
-    which = ', '.join(f'v{v}' for v in partial)
-    print(f'Only one configuration finished for {which}; plotting just that one.')
-
-# ----------------------------------------------------------------------
-# Order panels low -> high SNR (fall back to whatever config is available)
-# ----------------------------------------------------------------------
-def sort_key(v):
-    if order_by in ('2L', 'Delta') and avail[v][order_by]:
-        return snr[v][order_by]
-    have = [snr[v][c] for c in ('2L', 'Delta') if avail[v][c]]
-    return sum(have) / len(have)
-
-versions_sorted = sorted(ready, key=sort_key)
-if len(versions_sorted) > nslots:
-    print(f'{len(versions_sorted)} events are ready but the grid only holds '
-          f'{nslots} panels, so I am showing the {nslots} with the lowest SNR.')
-    versions_sorted = versions_sorted[:nslots]
-
-all_snr = [snr[v][c] for v in versions for c in ('2L', 'Delta') if avail[v][c]]
-norm = Normalize(vmin=min(all_snr), vmax=max(all_snr))
-
 def plot_land(ax, edgecolor='0.6', lw=0.4):
     """Draw grey coastline outlines only (no fill), kept subtle.
 
@@ -195,124 +157,217 @@ def plot_land(ax, edgecolor='0.6', lw=0.4):
             color=edgecolor, lw=lw, zorder=0.5)
 
 # ----------------------------------------------------------------------
-# Figure (always 2 x 5; empty slots left blank; compact spacing)
+# Probe availability per (version, config).
+# A config is plottable only if BOTH its SNR and its FITS exist.
 # ----------------------------------------------------------------------
-fig = plt.figure(figsize=(8, 11.5))
-fig.subplots_adjust(left=0.05, right=0.95, top=0.90, bottom=0.04,
-                    wspace=0.05, hspace=0.22)
-
-panel_summary = []
-panel_ra  = []   
-panel_dec = []   
-
-for slot in range(nslots):
-    if slot >= len(versions_sorted):
-        continue                      # leave this slot empty, layout unchanged
-    v = versions_sorted[slot]
-
-    # obstime: prefer the injection time; fall back to the FITS GPS time
-    inj = load_injection(v)
-    if inj is not None and 'geocent_time' in inj:
-        obstime = Time(inj['geocent_time'], format='gps')
-    else:
-        obstime = None
+def probe(versions):
+    snr, avail = {}, {}
+    for v in versions:
+        snr[v], avail[v] = {}, {}
         for c in ('2L', 'Delta'):
-            if avail[v][c]:
-                meta = fits.read_sky_map(
-                    f'{DIRS[c]}_v{v}/BNS_skymap.fits', moc=True).meta
-                if meta.get('gps_time') is not None:
-                    obstime = Time(meta['gps_time'], format='gps')
-                break
-        if obstime is None:
-            print(f'v{v}: no obstime found, continents may be misaligned')
+            s = read_snr(v, c)
+            fits_ok = os.path.exists(f'{DIRS[c]}_v{v}/BNS_skymap.fits')
+            snr[v][c]   = s
+            avail[v][c] = (s is not None) and fits_ok
+    return snr, avail
 
-    ax = fig.add_subplot(nrows, ncols, slot + 1,
-                         projection=projection, obstime=obstime)
+def make_sort_key(snr, avail):
+    """Return an SNR-based sort key closed over a specific set's snr/avail."""
+    def sort_key(v):
+        if order_by in ('2L', 'Delta') and avail[v][order_by]:
+            return snr[v][order_by]
+        have = [snr[v][c] for c in ('2L', 'Delta') if avail[v][c]]
+        return sum(have) / len(have)
+    return sort_key
 
-    # panel letter, bottom-left
-    label = chr(97 + slot)   # 'a', 'b', 'c', ...
-    ax.text(0.05, 0.05, f'({label})', transform=ax.transAxes,
-            fontsize=font_value / 2.6, 
-            ha='left', va='bottom', zorder=10,
-            bbox=dict(boxstyle='round,pad=0.15', facecolor='white',
-                      edgecolor='none', alpha=0.75))
-    
-    # SNR ratio for this event (2L / Delta)
-    if avail[v]['2L'] and avail[v]['Delta']:
-        ratio = snr[v]['2L'] / snr[v]['Delta']
-        panel_summary.append(f'({label}) {ratio:.2f}')
-    else:
-        panel_summary.append(f'({label}) n/a')
+# ----------------------------------------------------------------------
+# The figure builder. `slot_versions` is one entry per panel slot: a version
+# number, or None to leave that slot blank (keeps pairing aligned across sets).
+# ----------------------------------------------------------------------
+def build_figure(snr, avail, slot_versions, norms, outfile):
+    fig = plt.figure(figsize=(8, 11.5))
+    fig.subplots_adjust(left=0.05, right=0.95, top=0.90, bottom=0.04,
+                        wspace=0.05, hspace=0.22)
 
-    # RA/dec for this panel
-    if inj is not None and {'ra', 'dec'} <= set(inj):
-        panel_ra.append(inj['ra'])
-        panel_dec.append(inj['dec'])
-    else:
-        panel_ra.append(float('nan'))
-        panel_dec.append(float('nan'))
+    panel_summary = []
+    panel_ra  = []
+    panel_dec = []
 
-    legend_handles, legend_labels = [], []
-    for c in ('2L', 'Delta'):
-        if not avail[v][c]:
-            continue
-        table = load_cls_table(v, c)
-        color = to_hex(CMAP[c](norm(snr[v][c])))
-        ax.contour_hpx((table, 'ICRS'), colors=color,
-                       linewidths=1, levels=[50, 90], order='nearest-neighbor')
+    for slot in range(nslots):
+        if slot >= len(slot_versions) or slot_versions[slot] is None:
+            continue                      # leave this slot empty, layout unchanged
+        v = slot_versions[slot]
+        if not (avail[v]['2L'] or avail[v]['Delta']):
+            continue                      # nothing ready for this event
 
-        area = read_area90(v, c)
-        if area is not None:
-            label = (rf'{PREFIX[c]} ($\Delta \Omega_{{90\%}} = {area:.1f}$ '
-                     rf'deg$^2$, $\rho = {snr[v][c]:.1f}$)')
+        # obstime: prefer the injection time; fall back to the FITS GPS time
+        inj = load_injection(v)
+        if inj is not None and 'geocent_time' in inj:
+            obstime = Time(inj['geocent_time'], format='gps')
         else:
-            label = rf'{PREFIX[c]} ($\rho = {snr[v][c]:.1f}$)'
-        legend_handles.append(Line2D([0], [0], color=color, lw=2))
-        legend_labels.append(label)
+            obstime = None
+            for c in ('2L', 'Delta'):
+                if avail[v][c]:
+                    meta = fits.read_sky_map(
+                        f'{DIRS[c]}_v{v}/BNS_skymap.fits', moc=True).meta
+                    if meta.get('gps_time') is not None:
+                        obstime = Time(meta['gps_time'], format='gps')
+                    break
+            if obstime is None:
+                print(f'v{v}: no obstime found, continents may be misaligned')
 
-    # grey, shaded continents
-    plot_land(ax)
+        ax = fig.add_subplot(nrows, ncols, slot + 1,
+                             projection=projection, obstime=obstime)
 
-    # true location
-    if inj is not None and {'ra', 'dec'} <= set(inj):
-        c_true = SkyCoord(ra=inj['ra'], dec=inj['dec'], unit='rad', frame='icrs')
-        ax.scatter_coord(c_true, marker='*', s=80, color='limegreen',
-                         edgecolor='black', linewidths=0.4, zorder=5)
+        # panel letter, bottom-left
+        label = chr(97 + slot)   # 'a', 'b', 'c', ...
+        ax.text(0.05, 0.05, f'({label})', transform=ax.transAxes,
+                fontsize=font_value / 1.6,
+                ha='left', va='bottom', zorder=10,
+                bbox=dict(boxstyle='round,pad=0.15', facecolor='white',
+                          edgecolor='none', alpha=0.75))
 
-    ax.grid(True, color='grey', alpha=0.25, ls='--')
-    for coord in ax.coords:
-        coord.set_ticklabel(fontsize=font_value / 4)
-        coord.set_axislabel('')
+        # SNR ratio for this event (2L / Delta)
+        if avail[v]['2L'] and avail[v]['Delta']:
+            ratio = snr[v]['2L'] / snr[v]['Delta']
+            panel_summary.append(f'({label}) {ratio:.2f}')
+        else:
+            panel_summary.append(f'({label}) n/a')
 
-    # single-row legend above the panel, lines colored to match its contours
-    ax.legend(legend_handles, legend_labels,
-              ncol=len(legend_handles), loc='lower center',
-              bbox_to_anchor=(0.5, 1.0), frameon=False,
-              fontsize=font_value / 2.6, handlelength=1.2,
-              columnspacing=1.0, handletextpad=0.4)
+        # RA/dec for this panel
+        if inj is not None and {'ra', 'dec'} <= set(inj):
+            panel_ra.append(inj['ra'])
+            panel_dec.append(inj['dec'])
+        else:
+            panel_ra.append(float('nan'))
+            panel_dec.append(float('nan'))
 
-print('SNR ratio ρ_2L/ρ_Δ per panel:', '  '.join(panel_summary))
-print('RA  (rad), panel order:', '  '.join(f'{x:.4f}' for x in panel_ra))
-print('Dec (rad), panel order:', '  '.join(f'{x:.4f}' for x in panel_dec))
+        legend_handles, legend_labels = [], []
+        for c in ('2L', 'Delta'):
+            if not avail[v][c]:
+                continue
+            table = load_cls_table(v, c)
+            color = to_hex(CMAP[c](norms[c](snr[v][c])))
+            ax.contourf_hpx((table, 'ICRS'), colors=[color],
+                            levels=[0, 50], alpha=0.3,
+                            order='nearest-neighbor', zorder=0.4)
+            ax.contour_hpx((table, 'ICRS'), colors=color,
+                           linewidths=1, levels=[50, 90], order='nearest-neighbor')
+
+            area = read_area90(v, c)
+            if area is not None:
+                lab = (rf'{PREFIX[c]} ($\Delta \Omega_{{90\%}} = {area:.1f}$ '
+                       rf'deg$^2$, $\rho = {snr[v][c]:.1f}$)')
+            else:
+                lab = rf'{PREFIX[c]} ($\rho = {snr[v][c]:.1f}$)'
+            legend_handles.append(Line2D([0], [0], color=color, lw=2))
+            legend_labels.append(lab)
+
+        # grey, shaded continents
+        plot_land(ax)
+
+        # true location
+        if inj is not None and {'ra', 'dec'} <= set(inj):
+            c_true = SkyCoord(ra=inj['ra'], dec=inj['dec'], unit='rad', frame='icrs')
+            ax.scatter_coord(c_true, marker='*', s=80, color='limegreen',
+                             edgecolor='black', linewidths=0.4, zorder=5)
+
+        ax.grid(True, color='grey', alpha=0.25, ls='--')
+        for coord in ax.coords:
+            coord.set_ticklabel(fontsize=font_value / 4)
+            coord.set_axislabel('')
+
+        # single-row legend above the panel, lines colored to match its contours
+        ax.legend(legend_handles, legend_labels,
+                  ncol=len(legend_handles), loc='lower center',
+                  bbox_to_anchor=(0.5, 1.0), frameon=False,
+                  fontsize=font_value / 2.6, handlelength=1.2,
+                  columnspacing=1.0, handletextpad=0.4)
+
+    print(f'--- {outfile} ---')
+    print('SNR ratio rho_2L/rho_Delta per panel:', '  '.join(panel_summary))
+    print('RA  (rad), panel order:', '  '.join(f'{x:.4f}' for x in panel_ra))
+    print('Dec (rad), panel order:', '  '.join(f'{x:.4f}' for x in panel_dec))
+
+    # ------------------------------------------------------------------
+    # Two SNR colorbars on top (shade = SNR)
+    # ------------------------------------------------------------------
+    cax_2L    = fig.add_axes([0.12, 0.93, 0.34, 0.010])
+    cax_delta = fig.add_axes([0.54, 0.93, 0.34, 0.010])
+
+    cb1 = fig.colorbar(ScalarMappable(norm=norms['2L'], cmap=cmap_2L),
+                       cax=cax_2L, orientation='horizontal')
+    cb2 = fig.colorbar(ScalarMappable(norm=norms['Delta'], cmap=cmap_delta),
+                       cax=cax_delta, orientation='horizontal')
+    cb1.set_label(r'2L - optimal SNR ($\rho$)', fontsize=font_value / 1.8)
+    cb2.set_label(r'$\Delta$ - optimal SNR ($\rho$)', fontsize=font_value / 1.8)
+    for cb in (cb1, cb2):
+        cb.ax.xaxis.set_ticks_position('top')
+        cb.ax.xaxis.set_label_position('top')
+        cb.ax.tick_params(labelsize=font_value / 2.2)
+
+    plt.savefig(outfile, format='pdf', bbox_inches='tight', pad_inches=0.02)
+    plt.show()
+    plt.close()
 
 # ----------------------------------------------------------------------
-# Two SNR colorbars on top (shade = SNR)
+# Driver: derive the order from SET1, reuse it (paired) for SET2,
+# and (optionally) share one SNR normalization across both figures.
 # ----------------------------------------------------------------------
-cax_2L    = fig.add_axes([0.12, 0.93, 0.34, 0.010])
-cax_delta = fig.add_axes([0.54, 0.93, 0.34, 0.010])
+snr1, avail1 = probe(SET1)
+snr2, avail2 = probe(SET2)
 
-cb1 = fig.colorbar(ScalarMappable(norm=norm, cmap=cmap_2L),
-                   cax=cax_2L, orientation='horizontal')
-cb2 = fig.colorbar(ScalarMappable(norm=norm, cmap=cmap_delta),
-                   cax=cax_delta, orientation='horizontal')
-cb1.set_label(r'2L - optimal SNR ($\rho$)', fontsize=font_value / 1.8)
-cb2.set_label(r'$\Delta$ - optimal SNR ($\rho$)', fontsize=font_value / 1.8)
-for cb in (cb1, cb2):
-    cb.ax.xaxis.set_ticks_position('top')
-    cb.ax.xaxis.set_label_position('top')
-    cb.ax.tick_params(labelsize=font_value / 2.2)
+# report which events are missing, per set
+for name, versions, avail in (('SET1', SET1, avail1), ('SET2', SET2, avail2)):
+    ready   = [v for v in versions if avail[v]['2L'] or avail[v]['Delta']]
+    skipped = [v for v in versions if v not in ready]
+    if skipped:
+        print(f'{name}: not ready yet, leaving out: '
+              + ', '.join(f'v{v}' for v in skipped))
+    partial = [v for v in ready if not (avail[v]['2L'] and avail[v]['Delta'])]
+    if partial:
+        print(f'{name}: only one configuration finished for '
+              + ', '.join(f'v{v}' for v in partial))
 
-plt.savefig('skymap_panels_snr_ordered.pdf', format='pdf',
-            bbox_inches='tight', pad_inches=0.02)
-plt.show()
-plt.close()
+# ---- ordering: derived ONLY from SET1, low -> high SNR ----
+ready1 = [v for v in SET1 if avail1[v]['2L'] or avail1[v]['Delta']]
+order1 = sorted(ready1, key=make_sort_key(snr1, avail1))
+if len(order1) > nslots:
+    print(f'SET1: {len(order1)} events ready but grid holds {nslots}; '
+          f'showing the {nslots} lowest-SNR.')
+    order1 = order1[:nslots]
+
+# slot lists (length up to nslots); None keeps a slot blank so pairing stays aligned
+slots1 = list(order1)
+slots2 = []
+for v in order1:
+    w = v + OFFSET
+    if w in set(SET2.tolist()) and (avail2[w]['2L'] or avail2[w]['Delta']):
+        slots2.append(w)
+    else:
+        slots2.append(None)   # paired SET2 event not ready -> blank that slot
+
+# ---- normalization: one norm PER CONFIG (Delta runs lower than 2L, so each
+#      colormap gets its own min/max and uses its full shade range). With
+#      SHARED_COLORBAR the per-config ranges are shared across the two figures.
+snr1_2L    = [snr1[v]['2L']    for v in SET1 if avail1[v]['2L']]
+snr1_delta = [snr1[v]['Delta'] for v in SET1 if avail1[v]['Delta']]
+snr2_2L    = [snr2[v]['2L']    for v in SET2 if avail2[v]['2L']]
+snr2_delta = [snr2[v]['Delta'] for v in SET2 if avail2[v]['Delta']]
+
+def _norm(vals):
+    return Normalize(vmin=min(vals), vmax=max(vals))
+
+if SHARED_COLORBAR:
+    n_2L    = _norm(snr1_2L    + snr2_2L)
+    n_delta = _norm(snr1_delta + snr2_delta)
+    norms1 = norms2 = {'2L': n_2L, 'Delta': n_delta}
+else:
+    norms1 = {'2L': _norm(snr1_2L),    'Delta': _norm(snr1_delta)}
+    norms2 = {'2L': _norm(snr2_2L),    'Delta': _norm(snr2_delta)}
+
+# ---- build both figures ----
+build_figure(snr1, avail1, slots1, norms1,
+             f'skymap_panels_snr_ordered_v{SET1[0]}-{SET1[-1]}.pdf')
+build_figure(snr2, avail2, slots2, norms2,
+             f'skymap_panels_snr_ordered_v{SET2[0]}-{SET2[-1]}.pdf')

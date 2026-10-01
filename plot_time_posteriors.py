@@ -1,10 +1,7 @@
 """
 Two stacked arrival-time posterior panels for the ET Delta BNS runs.
-
-Reproduces the bottom-left and bottom-right panels of the original 3x3 figure
-(Delta detector-time posteriors), stacked vertically:
-    top    -> version 6  (was bottom-left)
-    bottom -> version 4  (was bottom-right)
+    top    -> version 74  
+    bottom -> version 70  
 """
 
 import numpy as np
@@ -27,7 +24,7 @@ plt.rcParams.update({
 })
 
 # ----------------------------- user settings -----------------------------
-versions = [6, 4]          # top panel, bottom panel
+versions = [74, 70]          # top panel, bottom panel
 
 delta = dict(prefix='ET_Delta', cmap='Oranges',
              ifo_names=['ET-EMR'],
@@ -97,7 +94,7 @@ for row, version in enumerate(versions):
     ax.set_xlim(bins[0], bins[-1])
     ax.set_ylabel(r'$p(t_d)$')
     ax.set_xlabel(r'$t - t^\mathrm{inj}_\mathrm{geocent}$ [ms]')
-    if version == 6:
+    if version == 74:
         ax.legend(fontsize=font_value / 1.2)
         label = 'Figure 1 (top)'
     else:

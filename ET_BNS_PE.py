@@ -292,7 +292,7 @@ if __name__ == "__main__":
             earth_rotation_beam_patterns = args.earth,
             finite_size = args.fsr,
         )
-        pickle.dump(likelihood_RB, open(path_to_likelihood, "wb"))
+        #pickle.dump(likelihood_RB, open(path_to_likelihood, "wb"))
     else:
         likelihood_RB = pickle.load(open(path_to_likelihood, "rb"))
         logger.info("Loaded pickled likelihood")

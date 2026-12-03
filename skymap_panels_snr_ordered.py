@@ -269,8 +269,8 @@ def build_figure(snr, avail, slot_versions, norms, outfile):
         # true location
         if inj is not None and {'ra', 'dec'} <= set(inj):
             c_true = SkyCoord(ra=inj['ra'], dec=inj['dec'], unit='rad', frame='icrs')
-            ax.scatter_coord(c_true, marker='*', s=80, color='limegreen',
-                             edgecolor='black', linewidths=0.4, zorder=5)
+            ax.scatter_coord(c_true, marker='*', s=80, facecolor='none',
+                 edgecolor='limegreen', linewidths=1, zorder=5)
 
         ax.grid(True, color='grey', alpha=0.25, ls='--')
         for coord in ax.coords:

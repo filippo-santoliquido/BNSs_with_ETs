@@ -71,3 +71,12 @@ ET_2L_MisA/
 /arrival_times_Delta_v76.pdf
 /arrival_times_Delta_v78.pdf
 /arrival_times_Delta_v102.pdf
+/injections_right_v2.pdf
+
+# paper figures (PNG): tracked despite *.png
+!/skymap_contours_v74.png
+!/skymap_contours_v78.png
+!/skymap_contours_v102.png
+!/comparison_topdown_v74.png
+!/comparison_topdown_v78.png
+!/comparison_topdown_v102.png

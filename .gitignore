@@ -43,3 +43,9 @@ ET_2L_MisA/
 /ET_Delta_betterRB/
 /ET_Delta_betterRB_fmin_6Hz/
 /ET_Delta_fmin_6Hz/
+
+*_dev.ipynb
+/PlotInterferometerWaveformPosterior.ipynb
+/CheckWaveforms.ipynb
+/CheckRelativeBinning.ipynb
+/CheckAntennaPatterns.ipynb

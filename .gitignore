@@ -49,3 +49,25 @@ ET_2L_MisA/
 /CheckWaveforms.ipynb
 /CheckRelativeBinning.ipynb
 /CheckAntennaPatterns.ipynb
+
+# old figures not produced by the current MakeSkymaps (kept locally)
+/2L_ra_dec_dL_i_high_snr_check_approx.pdf
+/Delta_ra_dec_dL_i_high_snr_check_approx.pdf
+/high_snr_check_approx.pdf
+/2L_v6_XPHM_vs_XHM.pdf
+/Delta_ra_dec_high_snr_check_approx.pdf
+/Delta_ra_dec_mid_snr_check_approx_v2.pdf
+/low_snr_Delta_check_ASD.pdf
+/low_snr_check_modes.pdf
+/ra_dec_high_snr.pdf
+/ra_dec_high_snr_check_approx.pdf
+/ra_dec_mid_snr_check_approx.pdf
+/arrival_times_Delta_v3.pdf
+/arrival_times_Delta_v6.pdf
+/arrival_times_Delta_v47.pdf
+/arrival_times_Delta_v61.pdf
+/arrival_times_Delta_v71.pdf
+/arrival_times_Delta_v74.pdf
+/arrival_times_Delta_v76.pdf
+/arrival_times_Delta_v78.pdf
+/arrival_times_Delta_v102.pdf

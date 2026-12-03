@@ -33,3 +33,9 @@ results.zip
 __pycache__/
 GIOTTO/
 data/
+
+# PE run folders (kept locally, not tracked)
+ET_Delta_v*/
+ET_2L_v*/
+ET_2L_MisA_v*/
+ET_2L_MisA/

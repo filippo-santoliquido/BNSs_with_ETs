@@ -1,6 +1,6 @@
 # Localizing binary neutron stars with the Einstein Telescope: a full Bayesian comparison of the triangular and 2L configurations
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25232454.svg)](https://doi.org/10.5281/zenodo.25232454)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25232454.svg?v=1)](https://doi.org/10.5281/zenodo.25232454)
 
 Code to run the binary neutron star (BNS) injections and to reproduce the figures of
 [arXiv:2610.27081](https://arxiv.org/abs/2610.27081), which compares the sky localization of a

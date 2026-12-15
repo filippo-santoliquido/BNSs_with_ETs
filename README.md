@@ -1,4 +1,6 @@
-# BNSs_with_ETs
+# Localizing binary neutron stars with the Einstein Telescope: a full Bayesian comparison of the triangular and 2L configurations
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25232454.svg)](https://doi.org/10.5281/zenodo.25232454)
 
 Code to run the binary neutron star (BNS) injections and to reproduce the figures of
 [arXiv:2610.27081](https://arxiv.org/abs/2610.27081), which compares the sky localization of a
@@ -13,6 +15,8 @@ that models the frequency-dependent detector response (Earth rotation and finite
 with higher-order modes, and includes Bilby
 [PR #1016](https://github.com/bilby-dev/bilby/pull/1016), which corrects the triangular detector geometry.
 Sampling is done with [nessai](https://github.com/mj-will/nessai).
+
+The results of all the runs used in the paper (posterior samples, sky maps, logs and diagnostic plots) are available on Zenodo at [10.5281/zenodo.25232454](https://doi.org/10.5281/zenodo.25232454). With them you can reproduce all the figures without running the parameter estimation, as described in [Reproducing the figures](#reproducing-the-figures).
 
 ## Requirements
 
@@ -160,6 +164,15 @@ done
 
 ## Reproducing the figures
 
+You can either run the injections yourself, as described above, or download the results from Zenodo into the top folder of this repository:
+
+```bash
+wget -O results.zip "https://zenodo.org/records/25232454/files/results.zip?download=1"
+unzip results.zip
+```
+
+This creates the run folders `ET_Delta_v*` and `ET_2L_MisA_v*` where the notebooks and scripts expect them, already including `out.dat`, so step 5 above is not needed. The archive contains only the runs used in the paper, v47 and v70–v102, with the Δ runs v72, v99 and v100 available only with 2000, 1750 and 1750 live points (`_nl2000`, `_nl1750`). The injected frequency-domain data are not included, and `skymap_nlive_v72.pdf` and the summary of v103–v108 in `collect_results.ipynb` still require running those injections.
+
 Run the notebooks and scripts from the top folder of this repository, after the runs they need are finished.
 
 | Figure | Made by | Runs needed |
@@ -202,3 +215,20 @@ cd ../..
 
 The paper compares the TEOBResumS runs `ET_Delta_v47` and `ET_2L_MisA_v47` with the IMRPhenomXPHM runs v74.
 There is no dedicated SLURM script; use the same resources as `run_array.sh`. 
+
+
+## Citation
+
+If you use this code or the data, please cite the paper ([arXiv:2610.27081](https://arxiv.org/abs/2610.27081)) and the dataset:
+
+```bibtex
+@dataset{santoliquido_2026_25232454,
+  author    = {Santoliquido, Filippo and Tissino, Jacopo and Branchesi, Marica and Dupletsa, Ulyana},
+  title     = {Localizing binary neutron stars with the Einstein Telescope: a full Bayesian comparison of the triangular and 2L configurations},
+  month     = dec,
+  year      = 2026,
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25232454},
+  url       = {https://doi.org/10.5281/zenodo.25232454},
+}
+```
